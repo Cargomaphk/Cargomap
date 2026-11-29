@@ -19,12 +19,18 @@
             --color-green: #00b894;
             --color-red: #d63031;
             --color-purple: #8e44ad;
+            --font-scale: 1;
             --cargo-slot-height: 70px;
+            --pmc-input-size: 16px;
+            --pmc-slot-id-size: 9px;
+            --pmc-loc-tag-size: 10px;
             --loc-main: #e3f2fd;
             --loc-lower: #f1f8e9;
             --loc-door: #f2b479;
-            --loc-slot-w: 80px; 
-            --loc-slot-h: 64px; 
+            --loc-slot-w: 80px;
+            --loc-slot-h: 64px;
+            --loc-name-size: 13px;
+            --loc-tracker-size: 11px;
             --pmc-num-size: 13px;
         }
 
@@ -52,7 +58,10 @@
 
         /* 防止 iOS Safari 在點擊輸入框時自動放大 */
         @media screen and (max-width: 768px) {
-            input.pmc-input, input#searchBox, .sync-input-group input, textarea#manifestText {
+            input.pmc-input {
+                font-size: var(--pmc-input-size, 16px) !important;
+            }
+            input#searchBox, .sync-input-group input, textarea#manifestText {
                 font-size: 16px !important;
             }
         }
@@ -101,28 +110,30 @@
         }
 
         .nav-buttons {
-            display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; width: 100%;
+            display: flex; flex-wrap: nowrap; gap: 4px; margin-bottom: 8px; width: 100%;
         }
         .tab-btn, .reset-action-btn, .toggle-fmt-btn, .dropdown-toggle, .sync-btn, .sync-refresh-btn {
-            flex: 1; min-width: 48px; 
-            padding: 8px 2px;
+            flex: 1; min-width: 0;
+            padding: 9px 2px;
             border-radius: 8px;
             font-weight: bold; cursor: pointer; transition: 0.2s; border: 2px solid #0984e3;
-            background: white; color: #0984e3; 
-            font-size: 11px;
+            background: white; color: #0984e3;
+            font-size: 12px;
+            white-space: nowrap;
             display: flex; align-items: center; justify-content: center;
             -webkit-appearance: none;
             box-sizing: border-box;
         }
         .tab-btn.active, .dropdown-toggle.active { background: #0984e3; color: white; }
-        .tab-btn.btn-pmc { border-color: #00b894; color: #00b894; }
+        .tab-btn.btn-pmc { border-color: #00b894; color: #00b894; flex: 0.9; }
         .tab-btn.btn-pmc.active { background: #00b894; color: white; }
-        .toggle-fmt-btn { border-color: #e67e22; color: #e67e22; flex: 1.1; }
-        .toggle-fmt-btn.active { background: #e67e22; color: white; }
-        .reset-action-btn { border-color: #eb4d4b; color: #eb4d4b; flex: 1; }
+        .dropdown-toggle.settings-toggle { border-color: #e67e22; color: #e67e22; }
+        .dropdown-container.open .dropdown-toggle.settings-toggle,
+        .dropdown-toggle.settings-toggle.active { background: #e67e22; color: white; }
+        .reset-action-btn { border-color: #eb4d4b; color: #eb4d4b; flex: 1.15; }
         .reset-action-btn:active { background: #eb4d4b; color: white; }
-        
-        .sync-btn { border-color: #8e44ad; color: #8e44ad; flex: 1.2; }
+
+        .sync-btn { border-color: #8e44ad; color: #8e44ad; flex: 1.05; }
         .sync-btn.host { background: #8e44ad; color: white; }
         .sync-btn.viewer { background: #27ae60; border-color: #27ae60; color: white; }
         /* === [新增功能 3] 離線與待補傳狀態樣式 === */
@@ -198,7 +209,6 @@
             text-align: center; pointer-events: none;
         }
 
-        
         .sync-refresh-btn {
             min-width: 32px; flex: 0.4; border-color: #2980b9; color: #2980b9; font-size: 13px;
         }
@@ -206,8 +216,11 @@
 
         .dropdown-container {
             position: relative;
-            flex: 1.1;
-            min-width: 75px;
+            flex: 1.25;
+            min-width: 0;
+        }
+        .dropdown-container.settings-container {
+            flex: 0.95;
         }
         .dropdown-toggle {
             width: 100%;
@@ -218,20 +231,33 @@
         .dropdown-menu {
             display: none;
             position: absolute;
-            top: 100%; left: 0; width: 100%;
+            top: 100%; left: 0; min-width: 100%;
             background: white; border: 2px solid #0984e3;
             border-radius: 10px; margin-top: 4px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
             z-index: 1001; overflow: hidden; flex-direction: column;
+        }
+        .dropdown-menu.settings-menu {
+            left: 50%; transform: translateX(-50%);
+            min-width: 122px;
+            border-color: #e67e22;
         }
         .dropdown-container.open .dropdown-menu { display: flex; }
         .dropdown-item {
-            padding: 8px 4px; font-size: 12px; font-weight: bold;
+            padding: 11px 6px; font-size: 13px; font-weight: bold;
             color: #0984e3; text-align: center; cursor: pointer;
             border-bottom: 1px solid #f0f0f0; transition: background 0.2s;
+            white-space: nowrap;
         }
         .dropdown-item:last-child { border-bottom: none; }
         .dropdown-item:hover, .dropdown-item.active { background: #0984e3; color: white; }
+        .dropdown-menu.settings-menu .dropdown-item {
+            color: #d35400;
+        }
+        .dropdown-menu.settings-menu .dropdown-item:hover,
+        .dropdown-menu.settings-menu .dropdown-item.active {
+            background: #e67e22; color: white;
+        }
 
         .search-container {
             display: flex; margin-bottom: 8px;
@@ -258,7 +284,7 @@
         }
 
         .paste-btn {
-            margin-left: 6px; background: #8e44ad; color: white; border: none; 
+            margin-left: 6px; background: #8e44ad; color: white; border: none;
             border-radius: 8px; padding: 0 10px; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 12px;
         }
 
@@ -439,7 +465,7 @@
         .rear-row-wrapper { width: 100%; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
         .row-tag-top { background: #f1f2f6; border-radius: 4px; padding: 4px 0; text-align: center; font-size: 12px; font-weight: bold; cursor: pointer; }
         .horizontal-row { display: flex; gap: 4px; width: 100%; }
-        
+
         .lane-column.collapsed .c-slot { display: none; }
         .rear-row-wrapper.collapsed .horizontal-row { display: none; }
         .lane-tag::after, .row-tag-top::after { content: "▼"; font-size: 9px; margin-left: 4px; display: inline-block; }
@@ -457,9 +483,9 @@
         .c-slot.bd-red { border-color: var(--color-red) !important; border-width: 2.5px; }
         .c-slot.matched-pmc { border: 2.5px solid var(--color-purple) !important; }
 
-        .slot-id { position: absolute; top: 2px; left: 3px; font-size: 9px; color: #95a5a6; font-weight: 900; }
-        .pmc-loc-tag { position: absolute; top: 2px; right: 3px; font-size: 10px; color: var(--color-red); font-weight: 900; pointer-events: none; }
-        .pmc-input { width: 95%; border: none; background: transparent; text-align: center; font-weight: bold; font-size: 13px; margin-top: 10px; color: inherit; outline: none; -webkit-appearance: none; }
+        .slot-id { position: absolute; top: 2px; left: 3px; font-size: var(--pmc-slot-id-size); color: #95a5a6; font-weight: 900; }
+        .pmc-loc-tag { position: absolute; top: 2px; right: 3px; font-size: var(--pmc-loc-tag-size); color: var(--color-red); font-weight: 900; pointer-events: none; }
+        .pmc-input { width: 95%; border: none; background: transparent; text-align: center; font-weight: bold; font-size: var(--pmc-input-size); margin-top: 10px; color: inherit; outline: none; -webkit-appearance: none; }
 
         .locate-container { display: flex; flex-direction: row; gap: 5px; justify-content: center; align-items: flex-start; width: 100%; }
         .deck-section { background: #fff; padding: 2px 0px; border-radius: 4px; box-shadow: 0 2px 2px rgba(0,0,0,0.05); flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -467,9 +493,9 @@
         .locate-grid { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
         .locate-row { display: flex; gap: 3px; justify-content: center; width: 100%; }
         .locate-col { display: flex; flex-direction: column; gap: 3px; }
-        
+
         .cabin-divider { width: 90%; height: 2px; background-color: #d63031; margin: 4px auto; border-radius: 2px; position: relative; }
-        
+
         .l-slot {
             background: var(--loc-main); border: 1px solid #b0bec5; border-radius: 3px;
             width: var(--loc-slot-w); min-height: var(--loc-slot-h); height: auto;
@@ -527,7 +553,7 @@
         }
         .l-slot.matched-pmc { border: 2.5px solid var(--color-purple) !important; }
         .l-slot.bd-red { border: 2.5px solid var(--color-red) !important; }
-        
+
         .loc-seq-badge {
             position: absolute; top: 2px; right: 2px; background: #0288d1;
             color: #ffffff; font-size: 10px; font-weight: 900; border-radius: 50%;
@@ -536,10 +562,23 @@
             pointer-events: none; z-index: 2;
         }
 
-        .loc-name { font-size: 13px; font-weight: 800; color: #2c3e50; }
-        .loc-tracker-id { font-size: 11px; font-weight: 700; color: #2980b9; margin-top: 2px; }
+        .loc-name { font-size: var(--loc-name-size); font-weight: 800; color: #2c3e50; }
+        .loc-tracker-id { font-size: var(--loc-tracker-size); font-weight: 700; color: #2980b9; margin-top: 2px; }
         .loc-pmc-num { font-size: var(--pmc-num-size); font-weight: bold; color: #278F4C; margin-top: 2px; line-height: 1.1; }
-        
+
+        /* 字體大小選項按鈕樣式 */
+        .font-size-option-btn {
+            width: 100%; padding: 12px 14px; border-radius: 10px;
+            border: 2px solid #dfe6e9; background: #ffffff; color: #2d3436;
+            font-weight: bold; cursor: pointer; display: flex;
+            justify-content: space-between; align-items: center;
+            transition: 0.15s; box-sizing: border-box;
+        }
+        .font-size-option-btn.active {
+            border-color: #e67e22; background: #fff6ed; color: #d35400;
+        }
+        .font-size-option-btn:active { transform: scale(0.99); }
+
         .l-slot.loaded .loc-name { color: #ffffff; }
         .l-slot.loaded .loc-tracker-id { color: #bdc3c7; }
         .l-slot.loaded .loc-pmc-num { color: #ecf0f1; }
@@ -576,9 +615,9 @@
         .sync-actions-stack { display:flex; flex-direction:column; gap:7px; width:100%; margin-top:8px; }
         .sync-actions-secondary { display:flex; gap:6px; width:100%; }
         .sync-actions-secondary button { flex:1; min-width:0 !important; }
-         
+
          .page-view:not(.active) { content-visibility: auto; }
-         
+
          /* === 板位二次確認與使用說明書樣式 === */
         .loc-confirm-box {
             background: #f8f9fa;
@@ -615,28 +654,85 @@
         }
         .manual-text-content h4 { margin: 10px 0 4px 0; color: #0984e3; }
         .manual-text-content ul { margin: 0; padding-left: 20px; }
-         
+
+        /* === 登入首頁與主容器樣式 === */
+        #syncHome {
+            width: 100%;
+            max-width: 800px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px;
+            margin: auto;
+        }
+        .home-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+        }
+        .home-title {
+            text-align: center;
+            color: #263238;
+            font-size: 25px;
+            font-weight: 900;
+            margin: 0 0 8px;
+        }
+        .home-subtitle {
+            text-align: center;
+            color: #78909c;
+            font-size: 13px;
+            margin: 0 0 18px;
+        }
+        .home-action {
+            width: 100%;
+            padding: 14px 12px;
+            border: 0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .home-host {
+            background: #8e44ad;
+            color: white;
+        }
+        .home-viewer {
+            background: #0984e3;
+            color: white;
+            margin-top: 12px;
+        }
+        .home-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccd3d8;
+            border-radius: 8px;
+            font-size: 16px;
+            margin: 5px 0 10px;
+        }
+        #appRoot {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        .viewer-count {
+            font-size: 12px;
+            font-weight: bold;
+            color: #167c45;
+            background: #eaf8ef;
+            padding: 7px 9px;
+            border-radius: 7px;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
 
-
-    <style>
-        #syncHome {
-            width:100%; max-width:800px; min-height:100vh; box-sizing:border-box;
-            display:flex; flex-direction:column; justify-content:center; gap:16px;
-            padding:24px; margin:auto;
-        }
-        .home-card { background:#fff; border-radius:16px; padding:20px; box-shadow:0 4px 18px rgba(0,0,0,.08); }
-        .home-title { text-align:center; color:#263238; font-size:25px; font-weight:900; margin:0 0 8px; }
-        .home-subtitle { text-align:center; color:#78909c; font-size:13px; margin:0 0 18px; }
-        .home-action { width:100%; padding:14px 12px; border:0; border-radius:10px; font-size:16px; font-weight:800; cursor:pointer; }
-        .home-host { background:#8e44ad; color:white; }
-        .home-viewer { background:#0984e3; color:white; margin-top:12px; }
-        .home-input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #ccd3d8; border-radius:8px; font-size:16px; margin:5px 0 10px; }
-        #appRoot { width:100%; display:none; flex-direction:column; align-items:center; }
-        .viewer-count { font-size:12px; font-weight:bold; color:#167c45; background:#eaf8ef; padding:7px 9px; border-radius:7px; text-align:center; }
-    </style>
     <div id="syncHome">
         <div class="home-card">
             <h1 class="home-title">貨機裝載系統</h1>
@@ -658,22 +754,32 @@
     <div class="header-sticky">
         <div class="nav-buttons">
             <button class="tab-btn btn-pmc active" onclick="switchView('PMC', this)">抄板</button>
-            
+
             <div class="dropdown-container" id="aircraftDropdown">
                 <button class="dropdown-toggle" onclick="toggleAircraftDropdown(event)">
                     <span id="selectedAircraftText">機型選擇</span> ▾
                 </button>
                 <div class="dropdown-menu">
+                    <div class="dropdown-item" onclick="selectAircraft('智能', '智能')">智能</div>
                     <div class="dropdown-item" onclick="selectAircraft('74Y', 'B744')">B744</div>
                     <div class="dropdown-item" onclick="selectAircraft('74N', 'B748')">B748</div>
-                    <div class="dropdown-item" onclick="selectAircraft('333', 'A330')">A330</div>
-                    <div class="dropdown-item" onclick="selectAircraft('76F', 'B767')">B767</div>
                     <div class="dropdown-item" onclick="selectAircraft('77F', 'B77F')">B77F</div>
+                    <div class="dropdown-item" onclick="selectAircraft('76F', 'B76F')">B76F</div>
+                    <div class="dropdown-item" onclick="selectAircraft('333', 'A330')">A330</div>
                 </div>
             </div>
 
-            <button class="tab-btn" onclick="switchView('智能', this)">智能</button>
-            <button class="toggle-fmt-btn" id="toggleFmtBtn" onclick="togglePMCFormat()">完整顯示</button>
+            <div class="dropdown-container settings-container" id="settingsDropdown">
+                <button class="dropdown-toggle settings-toggle" onclick="toggleSettingsDropdown(event)">
+                    <span>設定</span> ▾
+                </button>
+                <div class="dropdown-menu settings-menu">
+                    <div class="dropdown-item" id="toggleFmtBtn" onclick="togglePMCFormat()">完整顯示</div>
+                    <div class="dropdown-item" id="fontSizeMenuBtn" onclick="openFontSizeModal()">字體大小</div>
+                    <div class="dropdown-item" onclick="openManualFromSettings()">使用說明書</div>
+                </div>
+            </div>
+
             <button class="sync-btn" id="syncStatusBtn" onclick="openSyncModal()">同步</button>
             <button class="sync-refresh-btn" id="syncRefreshBtn" onclick="manualRefreshSync()" title="手動刷新同步數據" style="display:none;">↻</button>
             <button class="reset-action-btn" id="mainResetBtn" onclick="handleSmartClear()">清除數據</button>
@@ -688,7 +794,7 @@
             <button class="paste-btn" id="pasteBtn" onclick="document.getElementById('pasteModal').style.display='flex'">艙單</button>
         </div>
     </div>
-     
+
     <div id="view-PMC" class="page-view active">
         <div class="section-box collapsed" id="sec-nose" style="border-top-color: #ff9f43;"><div class="section-title" onclick="toggleSection(this)">左 | 右 紅白格</div><div class="layout-container section-content" id="nose-area"></div></div>
         <div class="section-box" id="sec-front" style="border-top-color: #54a0ff;"><div class="section-title" onclick="toggleSection(this)">左 | 右 翼</div><div class="layout-container section-content" id="front-area"></div></div>
@@ -758,7 +864,7 @@
             </div>
         </div>
     </div>
-     
+
     <!-- B767 頁面 -->
     <div id="view-76F" class="page-view">
         <div class="locate-container">
@@ -982,12 +1088,12 @@
             <button onclick="closeMiniMapModal()" style="width:100%; padding:10px; border:none; background:#636e72; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:13px;">關閉小地圖</button>
         </div>
     </div>
-     
+
     <!-- Supabase 同步設定 Modal -->
     <div id="syncModal" class="modal-overlay">
         <div class="modal-content">
             <h3 style="margin:0; text-align:center; color: #8e44ad;">📡實時同步配對</h3>
-            
+
             <div class="sync-fields-stack">
                 <div class="sync-input-group">
                     <label for="sbRoomId">房間號碼 (Room ID)</label>
@@ -1048,7 +1154,7 @@
             </div>
         </div>
     </div>
-         
+
          <!-- === 機型板位二次確認彈窗（防雨天誤觸） === -->
     <div id="locConfirmModal" class="modal-overlay" onclick="if(event.target===this) closeLocConfirmModal()">
         <div class="modal-content" style="max-width: 340px; width: 88%; text-align: center; gap: 14px; padding: 18px 16px;">
@@ -1058,6 +1164,33 @@
                 <button type="button" id="locConfirmActionBtn" class="loc-confirm-btn" onclick="confirmToggleLocSlot()">確認</button>
                 <button type="button" class="loc-confirm-btn" style="background: #bdc3c7;" onclick="closeLocConfirmModal()">取消</button>
             </div>
+        </div>
+    </div>
+
+    <!-- === 字體大小設定 Modal === -->
+    <div id="fontSizeModal" class="modal-overlay" onclick="if(event.target===this) document.getElementById('fontSizeModal').style.display='none'">
+        <div class="modal-content" style="max-width: 350px; gap: 9px;">
+            <h3 style="margin:0; text-align:center; color: #e67e22;">🔤 字體大小設定</h3>
+            <p style="margin:0; font-size:12px; color:#636e72; text-align:center;">調整抄板與機型艙位圖的顯示字體大小</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <button type="button" class="font-size-option-btn" data-scale="1" onclick="setFontScale(1)">
+                    <span style="font-size:14px;">標準（預設）</span>
+                    <span style="font-size:12px; color:#7f8c8d;">100%</span>
+                </button>
+                <button type="button" class="font-size-option-btn" data-scale="1.15" onclick="setFontScale(1.15)">
+                    <span style="font-size:16px;">中大</span>
+                    <span style="font-size:12px; color:#7f8c8d;">115%</span>
+                </button>
+                <button type="button" class="font-size-option-btn" data-scale="1.3" onclick="setFontScale(1.3)">
+                    <span style="font-size:18px;">特大</span>
+                    <span style="font-size:12px; color:#7f8c8d;">130%</span>
+                </button>
+                <button type="button" class="font-size-option-btn" data-scale="1.45" onclick="setFontScale(1.45)">
+                    <span style="font-size:20px;">超大（高清晰）</span>
+                    <span style="font-size:12px; color:#7f8c8d;">145%</span>
+                </button>
+            </div>
+            <button type="button" onclick="document.getElementById('fontSizeModal').style.display='none'" style="width:100%; padding:11px; border:none; background:#636e72; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:14px; margin-top:2px;">完成</button>
         </div>
     </div>
 
@@ -1074,15 +1207,15 @@
                     <li><strong>拖曳調板功能</strong>：按住任意 PMC 儲存格拖曳到另一格放開，系統會自動對調並標記紅色邊框。</li>
                     <li><strong>小地圖與搜尋</strong>：點擊「地圖」可檢視各區抄板進度並一鍵跳轉；搜尋框輸入編號可閃爍黃色定位。</li>
                 </ul>
-                <h4>2. 艙單文字聯動機制</h4>
+                <h4>2. 機型選擇與艙單聯動</h4>
                 <ul>
+                    <li><strong>機型選擇選單</strong>：可切換「智能」自動適配佈局，或指定 B744、B748、B77F、B76F、A330 機型。</li>
                     <li><strong>貼上艙單文字</strong>：貼上包含「位置」及「PMC 編號（支援 5 位簡化或完整編碼）」的文字即自動聯動。</li>
-                    <li><strong>動態生成與智能佈局</strong>：下艙掃描到新位置會自動按貨艙代號重排；「智能」頁面會依艙單自動生成飛機佈局。</li>
                 </ul>
-                <h4>3. 機型佈局與防誤觸確認</h4>
+                <h4>3. 設定與防誤觸確認</h4>
                 <ul>
+                    <li><strong>設定選單</strong>：內含「完整顯示／簡化顯示」切換、「字體大小」調整及「使用說明書」。</li>
                     <li><strong>二次確認防誤觸</strong>：點擊機型平面圖板位時會彈出確認按鈕，避免雨天操作誤觸相鄰板位。</li>
-                    <li><strong>顯示切換與交接</strong>：頂部「完整顯示／簡化顯示」可切換編碼長度；裝載順序區可一鍵「匯出摘要」及截圖。</li>
                     <li><strong>實時同步與備份</strong>：透過「同步」可建立房間供多人唯讀檢視，系統亦內建三重自動備份保險箱。</li>
                 </ul>
             </div>
@@ -1100,7 +1233,7 @@
                 <img id="summaryScreenshotImg" alt="關艙交接畫面截圖" style="display:none; width:100%; height:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.12); -webkit-touch-callout:default !important; user-select:auto !important;">
                 <div id="summaryScreenshotTip" style="display:none; font-size:10px; color:#7f8c8d; margin-top:4px;">📱 手機可直接長按上方圖片儲存至相簿，或按下方按鈕下載/分享</div>
             </div>
-            
+
             <textarea id="summaryOutputText" rows="10" readonly style="width:100%; min-height:15vh; padding:8px; border:1px solid #ccc; border-radius:6px; resize:none; box-sizing:border-box; font-family:monospace; font-size:11.5px; line-height:1.2; background:#f8f9fa; color:#2d3436;"></textarea>
             <div style="display:flex; gap:8px;">
                 <button onclick="copySummaryText()" style="flex:1.2; padding:10px 6px; border:none; background:#0984e3; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">📋 複製文字</button>
@@ -1110,7 +1243,6 @@
         </div>
     </div>
 
-    
     <!-- === 開房同步數據來源選擇 Modal（內容整合進4個選擇按鈕） === -->
     <div id="syncConflictModal" class="modal-overlay">
         <div class="modal-content" style="max-width: 410px; max-height: 92vh; overflow-y: auto; gap: 9px;">
@@ -1153,7 +1285,7 @@
         <div class="modal-content" style="max-width: 440px; max-height: 92vh; overflow-y: auto;">
             <h3 style="margin:0; text-align:center; color:#16a085;">數據管理保險箱</h3>
             <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center; line-height:1.4;">
-                系統自動將抄板與裝載數據同步寫入「主存儲 + 鏡像備份 + 離線資料庫」，防止當機或同步異常導致數據遺失。
+                localStorage 僅保留輕量校驗碼，完整抄板主體與歷史快照統一非同步儲存於「離線資料庫 (IndexedDB)」，釋放主執行緒並防止容量爆倉。
             </p>
             <div class="vault-status-grid" id="vaultStatusGrid">
                 <div class="vault-layer-box" id="vaultLayer1">主存儲<br>檢測中…</div>
@@ -1182,23 +1314,24 @@
     </div><!-- /appRoot -->
 
     <script>
-        
+
         /* =====================================================================
-           [數據管理三重冗餘保護系統 + 開房數據防覆蓋/選擇機制]
+           [數據管理瘦身冗餘系統 + 開房數據防覆蓋/選擇機制]
            Layer 1: Primary localStorage (cargo_v8_9 / cargo_v3_status_v2 / ...)
-           Layer 2: Mirror Shadow localStorage (cargo_mirror_* + FNV-1a 校驗)
-           Layer 3: IndexedDB 獨立離線資料庫 (CargoMapRedundancyDB)
-           + 滾動時間點快照池 (開房前、採用房間前、清除數據前、定時檢查點)
+           Layer 2: Lightweight Metadata in localStorage (cargo_mirror_meta_v1: Hash + 統計)
+           Layer 3: IndexedDB 獨立離線資料庫 (CargoMapRedundancyDB: 完整狀態 + 滾動快照池)
            ===================================================================== */
         const REDUNDANCY_KEYS = {
-            mirrorCargo: 'cargo_mirror_v8_9',
-            mirrorLocate: 'cargo_mirror_v3_status_v2',
-            mirrorSeq: 'cargo_mirror_loaded_sequence_v1',
-            mirrorManifest: 'cargo_mirror_manifest_text_v1',
             mirrorMeta: 'cargo_mirror_meta_v1',
-            snapshots: 'cargo_redundancy_snapshots_v1',
             intentionalClearTs: 'cargo_intentional_clear_ts_v1'
         };
+        const LEGACY_LOCALSTORAGE_KEYS = [
+            'cargo_mirror_v8_9',
+            'cargo_mirror_v3_status_v2',
+            'cargo_mirror_loaded_sequence_v1',
+            'cargo_mirror_manifest_text_v1',
+            'cargo_redundancy_snapshots_v1'
+        ];
         const MAX_REDUNDANCY_SNAPSHOTS = 10;
         let redundancyDbPromise = null;
         let lastAutoSnapshotHash = '';
@@ -1211,6 +1344,26 @@
                 h = Math.imul(h, 16777619);
             }
             return (h >>> 0).toString(16);
+        }
+
+        function serializeStateForHash(state) {
+            return JSON.stringify({
+                c: (state && state.cargo_data) || {},
+                l: (state && state.locate_data) || {},
+                s: (state && state.sequence_data) || {},
+                m: (state && state.manifest_text) || ''
+            });
+        }
+
+        function getLightweightMirrorMeta() {
+            try {
+                const raw = localStorage.getItem(REDUNDANCY_KEYS.mirrorMeta);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === 'object') ? parsed : null;
+            } catch (e) {
+                return null;
+            }
         }
 
         function showRedundancyToast(msg, durationMs = 3600) {
@@ -1271,6 +1424,44 @@
                     req.onerror = () => resolve(null);
                 } catch (e) {
                     resolve(null);
+                }
+            });
+        }
+
+        async function deleteIDBRecord(id) {
+            const db = await openRedundancyIDB();
+            if (!db) return false;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction('backups', 'readwrite');
+                    tx.objectStore('backups').delete(id);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        async function getAllIDBSnapshots() {
+            const db = await openRedundancyIDB();
+            if (!db) return [];
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction('backups', 'readonly');
+                    const store = tx.objectStore('backups');
+                    const req = store.getAll();
+                    req.onsuccess = () => {
+                        const rows = Array.isArray(req.result) ? req.result : [];
+                        const snaps = rows
+                            .filter(r => r && typeof r.id === 'string' && r.id.startsWith('snap_') && r.snapshot)
+                            .map(r => r.snapshot)
+                            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                        resolve(snaps);
+                    };
+                    req.onerror = () => resolve([]);
+                } catch (e) {
+                    resolve([]);
                 }
             });
         }
@@ -1349,7 +1540,7 @@
             };
         }
 
-        /* 將狀態同時寫入主存儲、鏡像冗餘與 IndexedDB（含防空值誤覆蓋保護） */
+        /* localStorage 僅存主存儲與輕量 Metadata，完整狀態統一非同步寫入 IndexedDB */
         function persistRedundantState(state, opts = {}) {
             const { allowEmptyOverwrite = false, backupReasonOnOverwrite = '異常覆蓋前自動保護' } = opts;
             if (!state || typeof state !== 'object') return;
@@ -1357,19 +1548,30 @@
             const newStats = summarizeCargoState(state);
             const isNewEmpty = newStats.pmcCount === 0 && newStats.manifestCount === 0 && newStats.loadedCount === 0;
 
-            // 防空值誤覆蓋保護：若現有鏡像有資料，但即將寫入全空資料且非使用者主動清除，先自動建立快照！
+            // 防空值誤覆蓋保護：若現有 Metadata 顯示先前有資料，從 IndexedDB 搶救並建立快照
             if (isNewEmpty && !allowEmptyOverwrite) {
-                try {
-                    const existingMirror = JSON.parse(localStorage.getItem(REDUNDANCY_KEYS.mirrorCargo) || '{}');
-                    const existingStats = summarizeCargoState({
-                        cargo_data: existingMirror,
-                        manifest_text: localStorage.getItem(REDUNDANCY_KEYS.mirrorManifest) || ''
+                const prevMeta = getLightweightMirrorMeta();
+                if (prevMeta && (prevMeta.pmcCount > 0 || prevMeta.manifestCount > 0 || prevMeta.loadedCount > 0)) {
+                    readIDBRecord('latest_state').then(idbRec => {
+                        if (idbRec && idbRec.state) {
+                            const idbStats = summarizeCargoState(idbRec.state);
+                            if (idbStats.pmcCount > 0 || idbStats.manifestCount > 0 || idbStats.loadedCount > 0) {
+                                createRedundantSnapshot(backupReasonOnOverwrite, idbRec.state);
+                            }
+                        }
                     });
-                    if (existingStats.pmcCount > 0 || existingStats.manifestCount > 0) {
-                        createRedundantSnapshot(backupReasonOnOverwrite, getMirrorStateObject());
-                    }
-                } catch (e) { /* ignore */ }
+                }
             }
+
+            const serializedCore = serializeStateForHash(state);
+            const hash = computeStateHash(serializedCore);
+            const metaObj = {
+                updatedAt: Date.now(),
+                hash: hash,
+                pmcCount: newStats.pmcCount,
+                manifestCount: newStats.manifestCount,
+                loadedCount: newStats.loadedCount
+            };
 
             try {
                 localStorage.setItem('cargo_v8_9', JSON.stringify(state.cargo_data || {}));
@@ -1377,88 +1579,46 @@
                 localStorage.setItem('cargo_loaded_sequence_v1', JSON.stringify(state.sequence_data || loadedSequence));
                 localStorage.setItem('cargo_manifest_text_v1', state.manifest_text || '');
 
-                // Layer 2: Mirror Shadow 寫入
-                const serializedCore = JSON.stringify({
-                    c: state.cargo_data || {},
-                    l: state.locate_data || {},
-                    s: state.sequence_data || {},
-                    m: state.manifest_text || ''
-                });
-                const hash = computeStateHash(serializedCore);
-                localStorage.setItem(REDUNDANCY_KEYS.mirrorCargo, JSON.stringify(state.cargo_data || {}));
-                localStorage.setItem(REDUNDANCY_KEYS.mirrorLocate, JSON.stringify(state.locate_data || {}));
-                localStorage.setItem(REDUNDANCY_KEYS.mirrorSeq, JSON.stringify(state.sequence_data || {}));
-                localStorage.setItem(REDUNDANCY_KEYS.mirrorManifest, state.manifest_text || '');
-                localStorage.setItem(REDUNDANCY_KEYS.mirrorMeta, JSON.stringify({
-                    updatedAt: Date.now(),
-                    hash: hash,
-                    pmcCount: newStats.pmcCount,
-                    manifestCount: newStats.manifestCount,
-                    loadedCount: newStats.loadedCount
-                }));
+                // localStorage 僅保留輕量 Metadata（移除 mirrorCargo 與大快照，避免主執行緒阻塞與 5MB 爆倉）
+                localStorage.setItem(REDUNDANCY_KEYS.mirrorMeta, JSON.stringify(metaObj));
                 if (!isNewEmpty) {
                     localStorage.removeItem(REDUNDANCY_KEYS.intentionalClearTs);
                 }
             } catch (err) {
-                console.warn('Primary/Mirror localStorage write warning:', err);
+                console.warn('Primary/Meta localStorage write warning:', err);
             }
 
-            // Layer 3: IndexedDB 非同步備份
+            // 非同步寫入完整狀態至 IndexedDB
             writeIDBRecord({
                 id: 'latest_state',
-                updatedAt: Date.now(),
+                updatedAt: metaObj.updatedAt,
+                hash: hash,
+                meta: metaObj,
                 state: state
             });
         }
 
-        function getMirrorStateObject() {
-            try {
-                return {
-                    show_full_pmc: showFullPMC,
-                    cargo_data: JSON.parse(localStorage.getItem(REDUNDANCY_KEYS.mirrorCargo) || '{}') || {},
-                    locate_data: JSON.parse(localStorage.getItem(REDUNDANCY_KEYS.mirrorLocate) || '{}') || {},
-                    sequence_data: JSON.parse(localStorage.getItem(REDUNDANCY_KEYS.mirrorSeq) || '{}') || {},
-                    manifest_text: localStorage.getItem(REDUNDANCY_KEYS.mirrorManifest) || ''
-                };
-            } catch (e) {
-                return null;
-            }
+        async function getRedundancySnapshots() {
+            const snaps = await getAllIDBSnapshots();
+            return snaps.slice(0, MAX_REDUNDANCY_SNAPSHOTS);
         }
 
-        function getRedundancySnapshots() {
-            try {
-                const arr = JSON.parse(localStorage.getItem(REDUNDANCY_KEYS.snapshots) || '[]');
-                if (!Array.isArray(arr)) return [];
-                if (arr.length > MAX_REDUNDANCY_SNAPSHOTS) {
-                    const trimmed = arr.slice(0, MAX_REDUNDANCY_SNAPSHOTS);
-                    try { localStorage.setItem(REDUNDANCY_KEYS.snapshots, JSON.stringify(trimmed)); } catch (e) {}
-                    return trimmed;
-                }
-                return arr;
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function createRedundantSnapshot(reason = '自動備份', customState = null, forceKeep = false) {
+        async function createRedundantSnapshot(reason = '自動備份', customState = null, forceKeep = false) {
             const state = customState || captureCurrentLocalState();
             const stats = summarizeCargoState(state);
             if (!forceKeep && stats.pmcCount === 0 && stats.manifestCount === 0 && stats.loadedCount === 0) {
                 return null;
             }
 
-            const rawJson = JSON.stringify({
-                c: state.cargo_data || {},
-                l: state.locate_data || {},
-                s: state.sequence_data || {},
-                m: state.manifest_text || ''
-            });
+            const rawJson = serializeStateForHash(state);
             const hash = computeStateHash(rawJson);
-            const snapshots = getRedundancySnapshots();
 
-            // 避免重複建立完全相同的連續快照（除非強制保留或原因不同）
-            if (!forceKeep && snapshots.length > 0 && snapshots[0].hash === hash && snapshots[0].reason === reason) {
-                return snapshots[0];
+            // 避免重複建立完全相同的連續快照（除非強制保留）
+            if (!forceKeep && lastAutoSnapshotHash === hash) {
+                const existing = await getAllIDBSnapshots();
+                if (existing.length > 0 && existing[0].hash === hash && existing[0].reason === reason) {
+                    return existing[0];
+                }
             }
 
             const snap = {
@@ -1474,33 +1634,56 @@
                 state: state
             };
 
-            snapshots.unshift(snap);
-            if (snapshots.length > MAX_REDUNDANCY_SNAPSHOTS) {
-                snapshots.length = MAX_REDUNDANCY_SNAPSHOTS;
-            }
-
-            try {
-                localStorage.setItem(REDUNDANCY_KEYS.snapshots, JSON.stringify(snapshots));
-            } catch (e) {
-                // 若 localStorage 容量緊張，縮減保留筆數後重試
-                try {
-                    localStorage.setItem(REDUNDANCY_KEYS.snapshots, JSON.stringify(snapshots.slice(0, 6)));
-                } catch (e2) { console.warn('Snapshot localStorage save error:', e2); }
-            }
-
-            writeIDBRecord({
+            await writeIDBRecord({
                 id: snap.id,
                 updatedAt: snap.timestamp,
                 snapshot: snap
             });
 
+            // 僅保留最新 MAX_REDUNDANCY_SNAPSHOTS 筆快照於 IndexedDB
+            const allSnaps = await getAllIDBSnapshots();
+            if (allSnaps.length > MAX_REDUNDANCY_SNAPSHOTS) {
+                const stale = allSnaps.slice(MAX_REDUNDANCY_SNAPSHOTS);
+                await Promise.all(stale.map(s => deleteIDBRecord(s.id)));
+            }
+
             lastAutoSnapshotHash = hash;
             return snap;
         }
 
-        /* 啟動時自動檢測主存儲是否受損或遭異常清空，若異常則從鏡像或 IndexedDB 自動修復 */
+        /* 遷移舊版 localStorage 大鏡像與快照至 IndexedDB 並清空殘留大鍵，釋放 localStorage 空間 */
+        async function migrateAndPurgeLegacyLocalStorage() {
+            try {
+                const legacySnapsRaw = localStorage.getItem('cargo_redundancy_snapshots_v1');
+                if (legacySnapsRaw) {
+                    const legacySnaps = JSON.parse(legacySnapsRaw);
+                    if (Array.isArray(legacySnaps)) {
+                        for (const snap of legacySnaps.slice(0, MAX_REDUNDANCY_SNAPSHOTS)) {
+                            if (snap && snap.id && snap.state) {
+                                await writeIDBRecord({
+                                    id: snap.id,
+                                    updatedAt: snap.timestamp || Date.now(),
+                                    snapshot: snap
+                                });
+                            }
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Legacy snapshot migration warning:', e);
+            }
+
+            LEGACY_LOCALSTORAGE_KEYS.forEach(k => {
+                try { localStorage.removeItem(k); } catch (e) {}
+            });
+        }
+
+        /* 啟動時執行 computeStateHash(raw) === meta.hash 完整性校驗，異常時從 IndexedDB 自動還原 */
         async function verifyAndRecoverStorageOnBoot() {
+            await migrateAndPurgeLegacyLocalStorage();
+
             const isIntentionalClear = !!localStorage.getItem(REDUNDANCY_KEYS.intentionalClearTs);
+            const meta = getLightweightMirrorMeta();
             let primaryState = null;
             let primaryCorrupt = false;
             try {
@@ -1514,33 +1697,29 @@
                 primaryCorrupt = true;
             }
 
+            const raw = primaryState ? serializeStateForHash(primaryState) : '';
             const primaryStats = primaryState ? summarizeCargoState(primaryState) : { pmcCount: 0, manifestCount: 0, loadedCount: 0 };
             const isPrimaryEmpty = primaryCorrupt || (primaryStats.pmcCount === 0 && primaryStats.manifestCount === 0 && primaryStats.loadedCount === 0);
 
-            if (isPrimaryEmpty && !isIntentionalClear) {
-                // 嘗試 Layer 2: Mirror Shadow
-                const mirrorState = getMirrorStateObject();
-                const mirrorStats = mirrorState ? summarizeCargoState(mirrorState) : { pmcCount: 0, manifestCount: 0, loadedCount: 0 };
-                if (mirrorState && (mirrorStats.pmcCount > 0 || mirrorStats.manifestCount > 0 || mirrorStats.loadedCount > 0)) {
-                    persistRedundantState(mirrorState);
-                    loadAllSavedData();
-                    showRedundancyToast(`🛡️ 系統故障自動修復：已從鏡像備份還原 ${mirrorStats.pmcCount} 板抄板數據！`, 4800);
-                    return;
-                }
+            const hasValidMeta = !!(meta && typeof meta.hash === 'string' && meta.hash.length > 0);
+            const isHashValid = !primaryCorrupt && (!hasValidMeta || computeStateHash(raw) === meta.hash);
 
-                // 嘗試 Layer 3: IndexedDB
+            if (!isIntentionalClear && (!isHashValid || isPrimaryEmpty)) {
                 const idbRec = await readIDBRecord('latest_state');
                 if (idbRec && idbRec.state) {
+                    const idbRaw = serializeStateForHash(idbRec.state);
+                    const idbHashOk = !idbRec.hash || computeStateHash(idbRaw) === idbRec.hash;
                     const idbStats = summarizeCargoState(idbRec.state);
-                    if (idbStats.pmcCount > 0 || idbStats.manifestCount > 0 || idbStats.loadedCount > 0) {
+                    if (idbHashOk && (idbStats.pmcCount > 0 || idbStats.manifestCount > 0 || idbStats.loadedCount > 0)) {
                         persistRedundantState(idbRec.state);
                         loadAllSavedData();
-                        showRedundancyToast(`🛡️ 系統故障自動修復：已從離線備份庫還原 ${idbStats.pmcCount} 板抄板數據！`, 4800);
+                        const reasonLabel = !isHashValid ? '校驗碼不一致' : '主存儲異常清空';
+                        showRedundancyToast(`🛡️ 系統自動修復（${reasonLabel}）：已從離線資料庫還原 ${idbStats.pmcCount} 板抄板數據！`, 4800);
                         return;
                     }
                 }
-            } else if (!isPrimaryEmpty) {
-                // 主存儲正常，確保鏡像與 IndexedDB 同步更新
+            } else if (!primaryCorrupt && !isPrimaryEmpty) {
+                // 主存儲校驗通過，確保 Metadata 與 IndexedDB 同步
                 persistRedundantState(captureCurrentLocalState());
             }
         }
@@ -1551,7 +1730,7 @@
                 const state = captureCurrentLocalState();
                 const stats = summarizeCargoState(state);
                 if (stats.pmcCount === 0 && stats.manifestCount === 0) return;
-                const h = computeStateHash(JSON.stringify({ c: state.cargo_data, m: state.manifest_text, l: state.locate_data }));
+                const h = computeStateHash(serializeStateForHash(state));
                 if (h !== lastAutoSnapshotHash) {
                     createRedundantSnapshot('定時自動備份', state);
                 }
@@ -1661,25 +1840,22 @@
                 return;
             }
 
-            // 任何選擇前，先把「本地數據」與「原有房間數據」各自存一份快照到冗餘保險箱！
-            createRedundantSnapshot('開房前本地數據備份', ctx.localState, true);
-            createRedundantSnapshot(`原有房間(${ctx.roomId})數據備份`, ctx.roomState, true);
+            // 任何選擇前，先把「本地數據」與「原有房間數據」各自存一份快照到 IndexedDB 保險箱！
+            await createRedundantSnapshot('開房前本地數據備份', ctx.localState, true);
+            await createRedundantSnapshot(`原有房間(${ctx.roomId})數據備份`, ctx.roomState, true);
 
             if (choice === 'local') {
-                // 保留本地數據並覆蓋上傳到房間
                 persistRedundantState(ctx.localState);
                 await broadcastFullState(true);
                 setSyncMessage(`已連線 ${ctx.roomId}：保留本地數據並同步至房間！`);
                 showRedundancyToast('✅ 已保留本地抄板數據並同步至房間！');
             } else if (choice === 'room') {
-                // 採用原有房間數據（本地數據已存於保險箱隨時可還原）
                 applyRemotePayload(ctx.roomData, { replace: true, adoptDisplay: true });
                 persistRedundantState(captureCurrentLocalState());
                 await broadcastFullState(true);
                 setSyncMessage(`已連線 ${ctx.roomId}：已載入原有房間數據（本地數據已備份於保險箱）`);
                 showRedundancyToast('☁️ 已載入原有房間數據（本地版本已存於「備份」隨時可還原）');
             } else if (choice === 'merge') {
-                // 智能合併兩者
                 const merged = mergeCargoStates(ctx.localState, ctx.roomState);
                 applyRemotePayload(merged, { replace: true, adoptDisplay: false });
                 persistRedundantState(captureCurrentLocalState());
@@ -1725,12 +1901,11 @@
             }
         }
 
-        /* === 三重冗餘保險箱 UI 與操作 === */
+        /* === 瘦身冗餘保險箱 UI 與操作（IndexedDB 驅動） === */
         async function openBackupModal() {
             const current = captureCurrentLocalState();
             const cStats = summarizeCargoState(current);
-            const mirror = getMirrorStateObject();
-            const mStats = mirror ? summarizeCargoState(mirror) : { pmcCount: 0 };
+            const meta = getLightweightMirrorMeta();
             const idbRec = await readIDBRecord('latest_state');
             const iStats = (idbRec && idbRec.state) ? summarizeCargoState(idbRec.state) : { pmcCount: 0 };
 
@@ -1738,9 +1913,17 @@
             const l2 = document.getElementById('vaultLayer2');
             const l3 = document.getElementById('vaultLayer3');
             if (l1) l1.innerHTML = `1. 主存儲<br>✅ ${cStats.pmcCount} 板 / 艙單 ${cStats.manifestCount}`;
-            if (l2) l2.innerHTML = `2. 鏡像冗餘<br>✅ ${mStats.pmcCount} 板已同步`;
+            if (l2) {
+                if (meta && meta.hash) {
+                    l2.className = 'vault-layer-box';
+                    l2.innerHTML = `2. 輕量校驗碼<br>✅ #${meta.hash.slice(0, 6)}`;
+                } else {
+                    l2.className = 'vault-layer-box warn';
+                    l2.innerHTML = `2. 輕量校驗碼<br>⏳ 待寫入`;
+                }
+            }
             if (l3) {
-                if (idbRec) {
+                if (idbRec && idbRec.state) {
                     l3.className = 'vault-layer-box';
                     l3.innerHTML = `3. 離線庫(IDB)<br>✅ ${iStats.pmcCount} 板已保護`;
                 } else {
@@ -1749,19 +1932,19 @@
                 }
             }
 
-            renderBackupSnapshotList();
+            await renderBackupSnapshotList();
             document.getElementById('backupModal').style.display = 'flex';
         }
 
-        function renderBackupSnapshotList() {
+        async function renderBackupSnapshotList() {
             const listEl = document.getElementById('backupSnapshotList');
             const badgeEl = document.getElementById('snapshotCountBadge');
-            const snapshots = getRedundancySnapshots();
+            const snapshots = await getRedundancySnapshots();
             if (badgeEl) badgeEl.textContent = `${snapshots.length} / ${MAX_REDUNDANCY_SNAPSHOTS} 筆`;
             if (!listEl) return;
 
             if (snapshots.length === 0) {
-                listEl.innerHTML = '<div style="text-align:center; color:#95a5a6; font-size:12px; padding:16px 0;">尚無歷史快照，可按上方「立即建立備份」手動存檔</div>';
+                listEl.innerHTML = '<div style="text-align:center; color:#95a5a6; font-size:12px; padding:16px 0;">尚無歷史快照，可按上方「建立備份」手動存檔</div>';
                 return;
             }
 
@@ -1783,11 +1966,11 @@
             }).join('');
         }
 
-        function createManualBackupNow() {
+        async function createManualBackupNow() {
             const state = captureCurrentLocalState();
             persistRedundantState(state);
-            const snap = createRedundantSnapshot('手動備份', state, true);
-            renderBackupSnapshotList();
+            const snap = await createRedundantSnapshot('手動備份', state, true);
+            await renderBackupSnapshotList();
             showRedundancyToast(`💾 已建立手動備份（抄板 ${snap.pmcCount} 板）`);
         }
 
@@ -1796,24 +1979,22 @@
                 alert('閱讀者模式下不可覆蓋數據，請先登出回到主控者模式。');
                 return;
             }
-            const snapshots = getRedundancySnapshots();
+            const snapshots = await getRedundancySnapshots();
             const target = snapshots.find(s => s.id === snapId);
             if (!target || !target.state) {
                 alert('找不到指定的備份快照。');
                 return;
             }
-            if (!confirm(`確定要還原「${target.reason}」（抄板 ${target.pmcCount} 板、艙單 ${target.manifestCount} 條）嗎？
-
-還原前系統會先自動備份您目前的畫面數據。`)) {
+            if (!confirm(`確定要還原「${target.reason}」（抄板 ${target.pmcCount} 板、艙單 ${target.manifestCount} 條）嗎？\n\n還原前系統會先自動備份您目前的畫面數據。`)) {
                 return;
             }
 
             // 還原前先自動備份當前狀態，實現 100% 無損往返切換
-            createRedundantSnapshot('還原快照前自動備份', captureCurrentLocalState(), true);
+            await createRedundantSnapshot('還原快照前自動備份', captureCurrentLocalState(), true);
 
             applyRemotePayload(target.state, { replace: true, adoptDisplay: false });
             persistRedundantState(captureCurrentLocalState());
-            renderBackupSnapshotList();
+            await renderBackupSnapshotList();
             document.getElementById('backupModal').style.display = 'none';
 
             if (isSyncActive && syncRole === 'host') {
@@ -1824,11 +2005,11 @@
             }
         }
 
-        function exportBackupJsonFile() {
+        async function exportBackupJsonFile() {
             const payload = {
                 exportedAt: new Date().toISOString(),
                 current: captureCurrentLocalState(),
-                snapshots: getRedundancySnapshots()
+                snapshots: await getRedundancySnapshots()
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -1864,10 +2045,10 @@
                         alert('備份檔案格式不正確，無法還原。');
                         return;
                     }
-                    createRedundantSnapshot('匯入檔案前自動備份', captureCurrentLocalState(), true);
+                    await createRedundantSnapshot('匯入檔案前自動備份', captureCurrentLocalState(), true);
                     applyRemotePayload(stateToLoad, { replace: true, adoptDisplay: false });
                     persistRedundantState(captureCurrentLocalState());
-                    renderBackupSnapshotList();
+                    await renderBackupSnapshotList();
                     document.getElementById('backupModal').style.display = 'none';
                     if (isSyncActive && syncRole === 'host') {
                         await broadcastFullState(true);
@@ -1880,11 +2061,12 @@
             reader.readAsText(file, 'utf-8');
         }
 
-        const SUPABASE_URL = "https://yhqsktzofpfdswruzziu.supabase.co"; 
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlocXNrdHpvZnBmZHN3cnV6eml1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1ODA4NzAsImV4cCI6MjEwOTE1Njg3MH0.gA8ycmAl3I45O86_jF-jgjmqqTLFqJHIY3sOYieIwT4";       
-         
+        const SUPABASE_URL = "https://yhqsktzofpfdswruzziu.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlocXNrdHpvZnBmZHN3cnV6eml1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1ODA4NzAsImV4cCI6MjEwOTE1Njg3MH0.gA8ycmAl3I45O86_jF-jgjmqqTLFqJHIY3sOYieIwT4";
+
         let currentView = 'PMC';
         let showFullPMC = false;
+        let currentFontScale = 1;
 
         let supabaseClient = null;
         let syncChannel = null;
@@ -1906,37 +2088,37 @@
         let currentSummaryImageFilename = 'Cargo_Summary.png';
         let currentSummaryImageDataUrl = '';
 
-        const doorPositions = { 
-            '74Y': ['PL','PR','QL','QR','12P','12L','12R','13L','13R','44L','44R','42P','52'], 
-            '74N': ['RL','RR','12P','12L','12R','13L','13R','44L','44R','42P','52'], 
+        const doorPositions = {
+            '74Y': ['PL','PR','QL','QR','12P','12L','12R','13L','13R','44L','44R','42P','52'],
+            '74N': ['RL','RR','12P','12L','12R','13L','13R','44L','44R','42P','52'],
             '333': ['ABL','ABR','11L','11R','43L','43R'],
             '76F': ['A3L', 'A3R','A4L', 'A4R', '12P', '42'],
             '77F': ['KL','KR','LL','LR','ML','MR','12P','41P','52'],
-            '智能': ['PL','PR','QL','QR','RL','RR','12P','12L','12R','13L','13R','44L','44R','42P','52','ABL','ABR','11L','11R','43L','43R'] 
+            '智能': ['PL','PR','QL','QR','RL','RR','12P','12L','12R','13L','13R','44L','44R','42P','52','ABL','ABR','11L','11R','43L','43R']
         };
-        
+
         const defaultLocLayouts = {
-            '74Y': { 
+            '74Y': {
                 main: [
                     ['A1'],['A2'],['B1'],['CL','CR'],['DL','DR'],['EL','ER'],['FL','FR'],['GL','GR'],['HL','HR'],{ type: 'divider' },
                     ['JL','JR'],['KL','KR'],['LL','LR'],['ML','MR'],
                     ['PL','PR'],['QL','QR'],['RL','RR'],['SL','SR'],['T']
-                ], 
-                lower: [{group:['11P','12P','21P','22P','23P']},{group:['31P','32P','41P','42P',['45L','45R']]},{group:['52','53','54']}] 
+                ],
+                lower: [{group:['11P','12P','21P','22P','23P']},{group:['31P','32P','41P','42P',['45L','45R']]},{group:['52','53','54']}]
             },
-            '74N': { 
+            '74N': {
                 main: [
                     ['A1'],['A2'],['B1'],['CL','CR'],['DL','DR'],['EL','ER'],['FL','FR'],['GL','GR'],['HL','HR'],['JL','JR'],['KL','KR'],{ type: 'divider' },['LL','LR'],['ML','MR'],
                     ['PL','PR'],['RL','RR'],['SL','SR'],['TL','TR'],['UL','UR'],['X']
-                ], 
-                lower: [{group:['11P','12P','21P','22P','23P','24P','25P']},{group:['31P','32P','33P','41P','42P',['45L','45R']]},{group:['52','53','54']}] 
+                ],
+                lower: [{group:['11P','12P','21P','22P','23P','24P','25P']},{group:['31P','32P','33P','41P','42P',['45L','45R']]},{group:['52','53','54']}]
             },
-            '333': { 
+            '333': {
                 main: [
                     ['ABL','ABR'],['BCL','BCR'],['CEL','CER'],['EFL','EFR'],['FHL','FHR'],['HJL','HJR'],['JKL','JKR'],['KML','KMR'],
                     ['MPL','MPR'],['PSL','PSR'],['STL','STR'],['U'],['V'],['W'],['Y']
-                ], 
-                lower: [{group:[['11L','11R'],'12P','21P','22P','23P','24P']},{group:['31P','32P','33P','41P']},{group:[['43L','43R']]},{group:['51','52','53']}] 
+                ],
+                lower: [{group:[['11L','11R'],'12P','21P','22P','23P','24P']},{group:['31P','32P','33P','41P']},{group:[['43L','43R']]},{group:['51','52','53']}]
             },
             '76F': {
                 main: [
@@ -1966,7 +2148,7 @@
         let locLayouts = JSON.parse(JSON.stringify(defaultLocLayouts));
         let currentDynamicPositions = [];
         let loadedSequence = { '74Y': [], '74N': [], '333': [], '76F': [], '77F': [], '智能': [] };
-         
+
          const cSlotCache = new Map();
 const lSlotCache = new Map();
 let inputTimer = null;
@@ -1984,16 +2166,17 @@ function refreshLSlotCache() {
     });
 }
 
-        function init() { 
+        function init() {
             try {
                 const savedShowFull = localStorage.getItem('cargo_show_full_pmc');
                 if (savedShowFull !== null) {
                     showFullPMC = (savedShowFull === 'true');
                 }
+                loadSavedFontScale();
                 updatePMCFormatUI();
-                buildCargoTracker(); 
-                buildLocateMaps(); 
-                loadAllSavedData(); 
+                buildCargoTracker();
+                buildLocateMaps();
+                loadAllSavedData();
                 verifyAndRecoverStorageOnBoot();
                 startRedundancyCheckpointTimer();
                 loadSavedSyncConfig();
@@ -2001,11 +2184,15 @@ function refreshLSlotCache() {
             } catch (err) {
                 console.error("Initialization Error:", err);
             }
-            
+
             document.addEventListener('click', function(e) {
-                const dropdown = document.getElementById('aircraftDropdown');
-                if (dropdown && !dropdown.contains(e.target)) {
-                    dropdown.classList.remove('open');
+                const acDropdown = document.getElementById('aircraftDropdown');
+                if (acDropdown && !acDropdown.contains(e.target)) {
+                    acDropdown.classList.remove('open');
+                }
+                const setDropdown = document.getElementById('settingsDropdown');
+                if (setDropdown && !setDropdown.contains(e.target)) {
+                    setDropdown.classList.remove('open');
                 }
             });
 
@@ -2227,7 +2414,6 @@ function refreshLSlotCache() {
                 });
             } catch (e) { console.warn('Takeover broadcast failed:', e); }
         }
-
 
         function showApplication() {
             document.getElementById('syncHome').style.display = 'none';
@@ -2604,7 +2790,6 @@ function refreshLSlotCache() {
             });
         }
 
-
         function updateViewerPresenceCount() {
             if (!syncChannel) return;
             const state = syncChannel.presenceState();
@@ -2826,19 +3011,16 @@ function refreshLSlotCache() {
 
         function flashSyncNavigationButton(vid) {
             const aircraftNames = {
-                '74Y': 'B744', '74N': 'B748', '333': 'A330',
-                '76F': 'B767', '77F': 'B77F'
+                '智能': '智能', '74Y': 'B744', '74N': 'B748', '333': 'A330',
+                '76F': 'B76F', '77F': 'B77F'
             };
             let target = null;
             if (aircraftNames[vid]) {
-                target = document.querySelector('.dropdown-toggle');
+                target = document.querySelector('#aircraftDropdown .dropdown-toggle');
                 const selected = aircraftNames[vid];
-                const item = Array.from(document.querySelectorAll('.dropdown-item'))
+                const item = Array.from(document.querySelectorAll('#aircraftDropdown .dropdown-item'))
                     .find(el => el.textContent.trim() === selected);
                 if (item) item.classList.add('active');
-            } else if (vid === '智能') {
-                target = Array.from(document.querySelectorAll('.tab-btn'))
-                    .find(el => el.getAttribute('onclick') && el.getAttribute('onclick').includes("switchView('智能'"));
             }
             if (!target) return;
             target.classList.remove('sync-nav-flash');
@@ -3018,36 +3200,111 @@ function refreshLSlotCache() {
 
         function toggleAircraftDropdown(e) {
             e.stopPropagation();
+            document.getElementById('settingsDropdown')?.classList.remove('open');
+
+            // 抄板頁第一下點擊「機型選擇」直接進入智能模式，再點一下才展開選擇其他機型選項
+            if (currentView === 'PMC') {
+                selectAircraft('智能', '智能');
+                return;
+            }
+
             document.getElementById('aircraftDropdown').classList.toggle('open');
+        }
+
+        function toggleSettingsDropdown(e) {
+            e.stopPropagation();
+            document.getElementById('aircraftDropdown')?.classList.remove('open');
+            document.getElementById('settingsDropdown').classList.toggle('open');
         }
 
         function selectAircraft(vid, displayName) {
             document.getElementById('selectedAircraftText').innerText = displayName;
             document.getElementById('aircraftDropdown').classList.remove('open');
-            switchView(vid, document.querySelector('.dropdown-toggle'));
+            switchView(vid, document.querySelector('#aircraftDropdown .dropdown-toggle'));
 
-            document.querySelectorAll('.dropdown-item').forEach(item => {
-                item.classList.toggle('active', item.innerText === displayName);
+            document.querySelectorAll('#aircraftDropdown .dropdown-item').forEach(item => {
+                item.classList.toggle('active', item.innerText.trim() === displayName);
+            });
+        }
+
+        function openManualFromSettings() {
+            document.getElementById('settingsDropdown')?.classList.remove('open');
+            document.getElementById('manualModal').style.display = 'flex';
+        }
+
+        function openFontSizeModal() {
+            document.getElementById('settingsDropdown')?.classList.remove('open');
+            updateFontSizeModalUI();
+            document.getElementById('fontSizeModal').style.display = 'flex';
+        }
+
+        function loadSavedFontScale() {
+            const saved = parseFloat(localStorage.getItem('cargo_font_scale'));
+            if (!isNaN(saved) && [1, 1.15, 1.3, 1.45].includes(saved)) {
+                setFontScale(saved, true);
+            } else {
+                setFontScale(1, true);
+            }
+        }
+
+        function setFontScale(scale, isSilent = false) {
+            currentFontScale = scale;
+            localStorage.setItem('cargo_font_scale', String(scale));
+            const root = document.documentElement.style;
+            const presets = {
+                1:    { cargoH: '70px', pmcIn: '16px', slotId: '9px',   locTag: '10px', locH: '64px', locName: '13px', locTrk: '11px', label: '' },
+                1.15: { cargoH: '76px', pmcIn: '18px', slotId: '10.5px',locTag: '11.5px',locH: '70px', locName: '15px', locTrk: '12.5px', label: '中大' },
+                1.3:  { cargoH: '82px', pmcIn: '20px', slotId: '12px',  locTag: '13px', locH: '76px', locName: '17px', locTrk: '14px', label: '特大' },
+                1.45: { cargoH: '90px', pmcIn: '22px', slotId: '13px',  locTag: '14px', locH: '84px', locName: '19px', locTrk: '15.5px', label: '超大' }
+            };
+            const p = presets[scale] || presets[1];
+            root.setProperty('--font-scale', String(scale));
+            root.setProperty('--cargo-slot-height', p.cargoH);
+            root.setProperty('--pmc-input-size', p.pmcIn);
+            root.setProperty('--pmc-slot-id-size', p.slotId);
+            root.setProperty('--pmc-loc-tag-size', p.locTag);
+            root.setProperty('--loc-slot-h', p.locH);
+            root.setProperty('--loc-name-size', p.locName);
+            root.setProperty('--loc-tracker-size', p.locTrk);
+
+            const menuBtn = document.getElementById('fontSizeMenuBtn');
+            if (menuBtn) {
+                menuBtn.innerText = p.label ? `字體大小 (${p.label})` : '字體大小';
+                menuBtn.classList.toggle('active', scale !== 1);
+            }
+            updatePMCFormatUI();
+            updateFontSizeModalUI();
+            if (!isSilent) {
+                showRedundancyToast(`🔤 已切換字體大小：${p.label || '標準 (100%)'}`, 2200);
+            }
+        }
+
+        function updateFontSizeModalUI() {
+            document.querySelectorAll('.font-size-option-btn').forEach(btn => {
+                const s = parseFloat(btn.dataset.scale);
+                btn.classList.toggle('active', s === currentFontScale);
             });
         }
 
         function updatePMCFormatUI() {
             const btn = document.getElementById('toggleFmtBtn');
+            const basePmcSize = showFullPMC ? 11 : 13;
+            const scaledPmcSize = (basePmcSize * currentFontScale).toFixed(1) + 'px';
+            document.documentElement.style.setProperty('--pmc-num-size', scaledPmcSize);
             if (btn) {
                 if (showFullPMC) {
                     btn.innerText = '簡化顯示';
                     btn.classList.add('active');
-                    document.documentElement.style.setProperty('--pmc-num-size', '11px');
                 } else {
                     btn.innerText = '完整顯示';
                     btn.classList.remove('active');
-                    document.documentElement.style.setProperty('--pmc-num-size', '13px');
                 }
             }
         }
 
         function togglePMCFormat() {
             // 主控者與閱讀者皆可切換；閱讀者的選擇只影響自己的畫面，不會寫回房間。
+            document.getElementById('settingsDropdown')?.classList.remove('open');
             showFullPMC = !showFullPMC;
             localStorage.setItem('cargo_show_full_pmc', showFullPMC);
             updatePMCFormatUI();
@@ -3062,21 +3319,21 @@ function refreshLSlotCache() {
             document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
             const targetView = document.getElementById(`view-${vid}`);
             if (targetView) targetView.classList.add('active');
-            
+
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            
-            const dropdownBtn = document.querySelector('.dropdown-toggle');
-            const aircraftNames = { '74Y': 'B744', '74N': 'B748', '333': 'A330', '76F': 'B767', '77F': 'B77F' };
+
+            const dropdownBtn = document.querySelector('#aircraftDropdown .dropdown-toggle');
+            const aircraftNames = { '智能': '智能', '74Y': 'B744', '74N': 'B748', '77F': 'B77F', '76F': 'B76F', '333': 'A330' };
             if (aircraftNames[vid]) {
                 dropdownBtn.classList.add('active');
                 document.getElementById('selectedAircraftText').innerText = aircraftNames[vid];
-                document.querySelectorAll('.dropdown-item').forEach(i => {
+                document.querySelectorAll('#aircraftDropdown .dropdown-item').forEach(i => {
                     i.classList.toggle('active', i.textContent.trim() === aircraftNames[vid]);
                 });
             } else {
                 dropdownBtn.classList.remove('active');
                 document.getElementById('selectedAircraftText').innerText = '機型選擇';
-                document.querySelectorAll('.dropdown-item').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('#aircraftDropdown .dropdown-item').forEach(i => i.classList.remove('active'));
             }
 
             if (btn && !btn.classList.contains('dropdown-toggle')) {
@@ -3123,7 +3380,7 @@ function refreshLSlotCache() {
             };
             makeLane(['L3','L2','L1','R1','R2','R3'], 'nose-area');
             makeLane(['C','B','A','X','Y','Z'], 'front-area');
-            
+
             let rl = ''; ['11','21','31'].forEach(s => {
                 const isCollapsed = (s === '31') ? ' collapsed' : '';
                 rl += `<div class="rear-row-wrapper${isCollapsed}"><div class="row-tag-top" onclick="this.parentElement.classList.toggle('collapsed')">${s.charAt(0)}X</div><div class="horizontal-row">`;
@@ -3135,7 +3392,7 @@ function refreshLSlotCache() {
             });
             const elemRL = document.getElementById('rear-left-area');
             if(elemRL) elemRL.innerHTML = rl;
-            
+
             let rr = ''; ['51','61','71'].forEach(s => {
                 const isCollapsed = (s === '71') ? ' collapsed' : '';
                 rr += `<div class="rear-row-wrapper${isCollapsed}"><div class="row-tag-top" onclick="this.parentElement.classList.toggle('collapsed')">${s.charAt(0)}X</div><div class="horizontal-row">`;
@@ -3147,7 +3404,7 @@ function refreshLSlotCache() {
             });
             const elemRR = document.getElementById('rear-right-area');
             if(elemRR) elemRR.innerHTML = rr;
-            
+
          refreshCSlotCache();
             bindCargoEvents();
         }
@@ -3155,20 +3412,20 @@ function refreshLSlotCache() {
         function bindCargoEvents() {
             document.querySelectorAll('.c-slot').forEach(slot => {
                 const input = slot.querySelector('input');
-                slot.onclick = (e) => { 
+                slot.onclick = (e) => {
                     if (syncRole === 'viewer') return;
                     if (slot.classList.contains('highlight')) clearSearchText();
-                    if (e.target !== input) { slot.classList.toggle('loaded'); saveCargo(); } 
+                    if (e.target !== input) { slot.classList.toggle('loaded'); saveCargo(); }
                 };
                 if(input) {
-                    input.oninput = () => { 
+                    input.oninput = () => {
                         if (syncRole === 'viewer') return;
-                        slot.classList.remove('bd-red'); 
-                        updateSlotColor(slot, input.value); 
+                        slot.classList.remove('bd-red');
+                        updateSlotColor(slot, input.value);
                         clearTimeout(inputTimer);
                         inputTimer = setTimeout(() => {
-                            saveCargo(); 
-                            processManifest(true); 
+                            saveCargo();
+                            processManifest(true);
                         }, 200);
                     };
                 }
@@ -3210,7 +3467,7 @@ function refreshLSlotCache() {
             updateSlotColor(s1, i1.value); updateSlotColor(s2, i2.value);
             s1.classList.add('bd-red'); s2.classList.add('bd-red');
             saveCargo();
-            processManifest(true); 
+            processManifest(true);
         }
 
         function searchPMC() {
@@ -3224,7 +3481,7 @@ function refreshLSlotCache() {
                 if (q) {
                     if (q.length >= 4) { isMatch = (val === q); } else { isMatch = val.includes(q); }
                 }
-                
+
                 if(isMatch) {
                     s.classList.add('highlight');
                     if(!firstFound) firstFound = s;
@@ -3234,22 +3491,22 @@ function refreshLSlotCache() {
                 }
             });
             if(firstFound) { firstFound.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        }                                             
-                                                         
+        }
+
         function clearSearchText() {
             const b = document.getElementById('searchBox'); b.value = '';
             document.getElementById('clearSearchBtn').style.display = 'none';
-            searchPMC(); 
+            searchPMC();
         }
 
         function renderSlotHTML(id, ac) {
-            return `<div class="l-slot ${doorPositions[ac] && doorPositions[ac].includes(id)?'is-door':''} ${/^[A-Z]{3}$/.test(id)?'is-20ft':''}" data-acid="${ac}-${id}" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-seq-badge"></span><span class="loc-name">${id.includes('RR')?'RR':id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span></div>`;
+            return `<div class="l-slot ${doorPositions[ac] && doorPositions[ac].includes(id)?'is-door':''} ${/^[A-Z]{3}$/.test(id)?'is-20ft':''}" data-acid="${ac}-${id}" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-seq-badge"></span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span></div>`;
         }
 
         function buildLocateMaps() {
             Object.keys(locLayouts).forEach(ac => {
                 let mH = '';
-                locLayouts[ac].main.forEach(row => { 
+                locLayouts[ac].main.forEach(row => {
                     if (row.type === 'divider') {
                         mH += '<div class="cabin-divider"></div>';
                     } else if (row.type === '20ft-right') {
@@ -3257,12 +3514,12 @@ function refreshLSlotCache() {
                         let rightHtml = renderSlotHTML(row.right, ac);
                         mH += `<div class="locate-row"><div class="locate-col">${leftHtml}</div><div class="locate-col">${rightHtml}</div></div>`;
                     } else {
-                        mH += `<div class="locate-row">${row.map(id => renderSlotHTML(id, ac)).join('')}</div>`; 
+                        mH += `<div class="locate-row">${row.map(id => renderSlotHTML(id, ac)).join('')}</div>`;
                     }
                 });
                 const mainTarget = document.getElementById(`main-${ac}`);
                 if(mainTarget) mainTarget.innerHTML = mH;
-                
+
                 let lH = '';
                 locLayouts[ac].lower.forEach(sec => {
                     lH += '<div class="lower-group">';
@@ -3286,7 +3543,7 @@ function refreshLSlotCache() {
              refreshLSlotCache();
             bindLocateEvents();
         }
-             
+
         function bindLocateEvents() {
             document.querySelectorAll('.l-slot').forEach(slot => {
                 slot.ondragstart = (e) => { if(syncRole === 'viewer') e.preventDefault(); else e.dataTransfer.setData('text/plain', slot.dataset.acid); };
@@ -3304,7 +3561,7 @@ function refreshLSlotCache() {
         function swapLocSlots(sid, tid) {
             const [ac1, pos1] = sid.split('-');
             const [ac2, pos2] = tid.split('-');
-            if (ac1 !== ac2) return; 
+            if (ac1 !== ac2) return;
 
             const s1 = document.querySelector(`[data-acid="${sid}"]`);
             const s2 = document.querySelector(`[data-acid="${tid}"]`);
@@ -3316,7 +3573,7 @@ function refreshLSlotCache() {
 
             s1.classList.add('bd-red');
             s2.classList.add('bd-red');
-            saveLocate(); 
+            saveLocate();
 
             let text = document.getElementById('manifestText').value;
             let lines = text.split('\n');
@@ -3355,7 +3612,7 @@ function refreshLSlotCache() {
 
             alert(`⚠️ 提示：機型 ${ac1 === '智能' ? '智能佈局' : ac1} 貨板位置已完成調位！\n[ ${pos1} ] ↔ [ ${pos2} ]`);
         }
- 
+
             let pendingLocSlotEl = null;
 
         function toggleLocSlot(el) {
@@ -3369,7 +3626,7 @@ function refreshLSlotCache() {
             const trackerId = (el.querySelector('.loc-tracker-id')?.innerText || '').trim();
             const isLoaded = el.classList.contains('loaded');
 
-            const acNames = { '74Y': 'B744', '74N': 'B748', '333': 'A330', '76F': 'B767', '77F': 'B77F', '智能': '智能佈局' };
+            const acNames = { '74Y': 'B744', '74N': 'B748', '333': 'A330', '76F': 'B76F', '77F': 'B77F', '智能': '智能佈局' };
             const titleEl = document.getElementById('locConfirmTitle');
             const infoEl = document.getElementById('locConfirmInfo');
             const actionBtn = document.getElementById('locConfirmActionBtn');
@@ -3508,16 +3765,16 @@ function refreshLSlotCache() {
                     const data = JSON.parse(localStorage.getItem('cargo_v3_status_v2')) || {};
                     const prefix = `${currentView}-`;
                     document.querySelectorAll(`.l-slot[data-acid^="${prefix}"]`).forEach(s => {
-                        s.classList.remove('loaded','matched-pmc','bd-red'); 
+                        s.classList.remove('loaded','matched-pmc','bd-red');
                     });
                     Object.keys(data).forEach(k => { if(k.startsWith(prefix)) delete data[k]; });
                     localStorage.setItem('cargo_v3_status_v2', JSON.stringify(data));
-                    
+
                     loadedSequence[currentView] = [];
                     saveSequenceData();
                     renderSequenceUI(currentView);
 
-                    processManifest(true); 
+                    processManifest(true);
                 }
             }
         }
@@ -3544,18 +3801,15 @@ function refreshLSlotCache() {
                 await disconnectSyncSession(false, true);
             }
 
-            // 4. 清除本機三重存儲（主存儲、鏡像備份、IndexedDB）並標記為主動清除
+            // 4. 清除本機存儲（主存儲、輕量校驗碼、IndexedDB 最新狀態）並標記為主動清除
             localStorage.setItem(REDUNDANCY_KEYS.intentionalClearTs, String(Date.now()));
             localStorage.removeItem('cargo_v8_9');
             localStorage.removeItem('cargo_manifest_text_v1');
             localStorage.removeItem('cargo_loaded_sequence_v1');
             localStorage.removeItem('cargo_v3_status_v2');
-            localStorage.removeItem(REDUNDANCY_KEYS.mirrorCargo);
-            localStorage.removeItem(REDUNDANCY_KEYS.mirrorLocate);
-            localStorage.removeItem(REDUNDANCY_KEYS.mirrorSeq);
-            localStorage.removeItem(REDUNDANCY_KEYS.mirrorManifest);
             localStorage.removeItem(REDUNDANCY_KEYS.mirrorMeta);
-            await writeIDBRecord({ id: 'latest_state', updatedAt: Date.now(), state: null });
+            LEGACY_LOCALSTORAGE_KEYS.forEach(k => localStorage.removeItem(k));
+            await writeIDBRecord({ id: 'latest_state', updatedAt: Date.now(), hash: '', meta: null, state: null });
 
             // 5. 即時重設記憶體與畫面狀態（不重新整理頁面，直接留在抄板頁開始新開機流程）
             latestFlash = { acid: null, startedAt: 0 };
@@ -3602,9 +3856,9 @@ function refreshLSlotCache() {
 
         function saveCargo() {
             if (cSlotCache.size === 0) return;
-            const d = {}; 
-            cSlotCache.forEach(({ el, input }, id) => { 
-                d[id] = { v: input.value, l: el.classList.contains('loaded'), r: el.classList.contains('bd-red') }; 
+            const d = {};
+            cSlotCache.forEach(({ el, input }, id) => {
+                d[id] = { v: input.value, l: el.classList.contains('loaded'), r: el.classList.contains('bd-red') };
             });
             localStorage.setItem('cargo_v8_9', JSON.stringify(d));
             persistRedundantState(captureCurrentLocalState());
@@ -3614,8 +3868,8 @@ function refreshLSlotCache() {
         function saveLocate() {
             const slots = document.querySelectorAll('.l-slot');
             if (slots.length === 0) return;
-            const d = {}; 
-            slots.forEach(s => { 
+            const d = {};
+            slots.forEach(s => {
                 const isLoaded = s.classList.contains('loaded');
                 const isRed = s.classList.contains('bd-red');
                 if (isLoaded || isRed) {
@@ -3631,14 +3885,14 @@ function refreshLSlotCache() {
             const car = JSON.parse(localStorage.getItem('cargo_v8_9'));
             if(car) Object.keys(car).forEach(id => {
                 const s = document.querySelector(`.c-slot[data-id="${id}"]`);
-                if(s) { 
-                    s.querySelector('input').value = car[id].v; 
-                    if(car[id].l) s.classList.add('loaded'); 
-                    if(car[id].r) s.classList.add('bd-red'); 
-                    updateSlotColor(s, car[id].v); 
+                if(s) {
+                    s.querySelector('input').value = car[id].v;
+                    if(car[id].l) s.classList.add('loaded');
+                    if(car[id].r) s.classList.add('bd-red');
+                    updateSlotColor(s, car[id].v);
                 }
             });
-            
+
             const savedSeq = JSON.parse(localStorage.getItem('cargo_loaded_sequence_v1'));
             if (savedSeq) {
                 loadedSequence = Object.assign({ '74Y': [], '74N': [], '333': [], '76F': [], '77F': [], '智能': [] }, savedSeq);
@@ -3649,10 +3903,10 @@ function refreshLSlotCache() {
                 const manifestBox = document.getElementById('manifestText');
                 if(manifestBox) manifestBox.value = savedManifest;
             }
-            processManifest(true); 
+            processManifest(true);
 
             const loc = JSON.parse(localStorage.getItem('cargo_v3_status_v2')) || {};
-            document.querySelectorAll('.l-slot').forEach(s => { 
+            document.querySelectorAll('.l-slot').forEach(s => {
                 const item = loc[s.dataset.acid];
                 if (item) {
                     if (typeof item === 'boolean') {
@@ -3723,7 +3977,7 @@ function refreshLSlotCache() {
         function processManifest(isSilent = false) {
             const textElem = document.getElementById('manifestText');
             if(!textElem) return;
-            let text = textElem.value; 
+            let text = textElem.value;
 
             const autoCorrected = normalizeManifestPositions(text);
             if (autoCorrected !== text) {
@@ -3731,11 +3985,11 @@ function refreshLSlotCache() {
                 textElem.value = text;
             }
 
-            localStorage.setItem('cargo_manifest_text_v1', text); 
+            localStorage.setItem('cargo_manifest_text_v1', text);
             const lines = text.split('\n');
 
             let newDynamicPositions = new Set();
-            let allExtractedPositions = new Set(); 
+            let allExtractedPositions = new Set();
 
             lines.forEach(line => {
                 const lineUpper = line.toUpperCase();
@@ -3743,7 +3997,7 @@ function refreshLSlotCache() {
                 if (!pmcMatch) return;
 
                 const words = lineUpper.replace(/[^A-Z0-9\-]/g, ' ').split(/\s+/);
-                
+
                 words.forEach(w => {
                     if (/^[A-Z]{1,3}[0-9]?[LRC]?$/.test(w) || /^[1-9][0-9][A-Z]?$/.test(w)) {
                         allExtractedPositions.add(w);
@@ -3754,9 +4008,9 @@ function refreshLSlotCache() {
                     if (/^[1-9][0-9][A-Z]?$/.test(word)) {
                         let inDefault = false;
                         ['74Y', '74N', '333', '76F', '77F'].forEach(ac => {
-                            defaultLocLayouts[ac].main.forEach(row => { 
-                                if (row.type === 'divider') return; 
-                                if (Array.isArray(row) && row.includes(word)) inDefault = true; 
+                            defaultLocLayouts[ac].main.forEach(row => {
+                                if (row.type === 'divider') return;
+                                if (Array.isArray(row) && row.includes(word)) inDefault = true;
                                 else if (row.type === '20ft-right' && (row.left.includes(word) || row.right === word)) inDefault = true;
                             });
                             defaultLocLayouts[ac].lower.forEach(sec => {
@@ -3774,7 +4028,7 @@ function refreshLSlotCache() {
             let mainPositionsText = [];
             let autoLower = {};
             let has74Y = false, has74N = false;
-            
+
             allExtractedPositions.forEach(p => {
                 if (['QL', 'QR', 'T'].includes(p)) has74Y = true;
                 if (['UL', 'UR', 'X'].includes(p)) has74N = true;
@@ -3790,7 +4044,7 @@ function refreshLSlotCache() {
 
             let has76F = mainPositionsText.some(p => /^A(?:10|11|12|13)(?:L|R)?$/.test(p)) ||
                          ['A2L','A2R','A3L','A3R','A4L','A4R'].some(p => mainPositionsText.includes(p));
-            let has77F = mainPositionsText.some(p => /^(?:AL|AR|BL|BR|CL|CR|DL|DR|EL|ER|FL|FR|GL|GR|HL|HR|JL|JR|KL|KR|LL|LR|ML|MR|PL|PR|R)$/.test(p));
+            let has77F = mainPositionsText.some(p => /^(?:AL|AR|BL|BR|R)$/.test(p));
 
             let smartAcType = '智能';
             if (has74Y) {
@@ -3870,7 +4124,7 @@ function refreshLSlotCache() {
             });
 
             let autoMainHTML = `<div style="display: grid; grid-template-columns: repeat(2, var(--loc-slot-w)); grid-auto-rows: var(--loc-slot-h); gap: 3px; justify-content: center; width: 100%;">`;
-            
+
             // 先計算所有貨板的預定列，再按左右欄避開重疊並自動對齊左右同排廿尺貨板
             const smartSlotSpecs = Array.from(mainPosSet).sort().map(p => {
                 let start, end, col, isCenter = false, isSquare = false;
@@ -3979,7 +4233,7 @@ function refreshLSlotCache() {
                 const currentDoors = doorPositions['智能'];
                 const isDoorClass = currentDoors && currentDoors.includes(p) ? 'is-door' : '';
                 const is20ftClass = span > 1 ? 'is-20ft' : '';
-                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass}" data-acid="智能-${p}" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-seq-badge"></span><span class="loc-name">${p.includes('RR')?'RR':p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span></div>`;
+                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass}" data-acid="智能-${p}" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-seq-badge"></span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span></div>`;
             });
 
             if (actualDividerRow) {
@@ -3987,7 +4241,7 @@ function refreshLSlotCache() {
             }
 
             autoMainHTML += `</div>`;
-            
+
             const autoMainTarget = document.getElementById('main-智能');
             if(autoMainTarget) autoMainTarget.innerHTML = autoMainHTML;
 
@@ -4011,7 +4265,7 @@ function refreshLSlotCache() {
             if(autoLowerTarget) autoLowerTarget.innerHTML = buildGridHTML(autoLower, '智能');
 
             let dynamicArr = Array.from(newDynamicPositions).sort();
-            
+
             if (JSON.stringify(dynamicArr) !== JSON.stringify(currentDynamicPositions)) {
                 currentDynamicPositions = dynamicArr;
                 locLayouts = JSON.parse(JSON.stringify(defaultLocLayouts));
@@ -4042,7 +4296,7 @@ function refreshLSlotCache() {
 
                     let newLowerItems = [];
                     sortedKeys.forEach(key => {
-                        let items = grouped[key].sort(); 
+                        let items = grouped[key].sort();
                         if (items.length > 1) newLowerItems.push(items);
                         else newLowerItems.push(items[0]);
                     });
@@ -4071,10 +4325,10 @@ function refreshLSlotCache() {
 
             const currentPMCs = [];
             document.querySelectorAll('.c-slot').forEach(s => {
-                s.classList.remove('matched-pmc'); 
+                s.classList.remove('matched-pmc');
                 const locTag = s.querySelector('.pmc-loc-tag');
                 if (locTag) locTag.innerText = '';
-                
+
                 const val = s.querySelector('input').value.trim();
                 if (val) {
                     const parsed = parseULDCode(val);
@@ -4088,10 +4342,10 @@ function refreshLSlotCache() {
                     });
                 }
             });
-            
+
             const validPositions = [];
             document.querySelectorAll('.l-slot').forEach(slot => {
-                const pos = slot.dataset.acid.split('-').slice(1).join('-'); 
+                const pos = slot.dataset.acid.split('-').slice(1).join('-');
                 if (!validPositions.includes(pos)) validPositions.push(pos);
             });
 
@@ -4100,7 +4354,7 @@ function refreshLSlotCache() {
                 const pmcSpan = slot.querySelector('.loc-pmc-num');
                 if (trackerSpan) trackerSpan.innerText = '';
                 if (pmcSpan) pmcSpan.innerText = '';
-                slot.classList.remove('matched-pmc'); 
+                slot.classList.remove('matched-pmc');
             });
 
             const counterData = {
@@ -4198,16 +4452,16 @@ function refreshLSlotCache() {
                         const cached = lSlotCache.get(acid);
                         if (cached) {
                             const { el: slot, trackerSpan, pmcSpan } = cached;
-                            counterData[ac].total++; 
+                            counterData[ac].total++;
                             if (isCollision) counterData[ac].collisions++;
-                            if (pmcSpan) pmcSpan.innerText = isCollision ? `⚠️${displayCode}` : displayCode;          
-                            
+                            if (pmcSpan) pmcSpan.innerText = isCollision ? `⚠️${displayCode}` : displayCode;
+
                             if (matchedPMC) {
-                                if (trackerSpan) trackerSpan.innerText = matchedPMC.slotId; 
+                                if (trackerSpan) trackerSpan.innerText = matchedPMC.slotId;
                                 slot.classList.add('matched-pmc');
-                                counterData[ac].matched++; 
+                                counterData[ac].matched++;
                             } else {
-                                if (trackerSpan) trackerSpan.innerText = ''; 
+                                if (trackerSpan) trackerSpan.innerText = '';
                             }
                             isMarkedGlobal = true;
                         }
@@ -4228,7 +4482,7 @@ function refreshLSlotCache() {
                 }
                 renderSequenceUI(ac);
             });
-            
+
             if (!isSilent) {
                 alert(`載入完成！當前艙單共成功綁定 ${totalMatchedGlobal} 個貨板位置。`);
                 document.getElementById('pasteModal').style.display = 'none';
@@ -4244,7 +4498,7 @@ function refreshLSlotCache() {
                 '74Y': 'B747-400 (B744)',
                 '74N': 'B747-800 (B748)',
                 '333': 'A330',
-                '76F': 'B767',
+                '76F': 'B76F',
                 '77F': 'B77F',
                 '智能': '智能動態佈局'
             };
@@ -4604,10 +4858,10 @@ function refreshLSlotCache() {
         }
 
         function copyAndRedirect() {
-            const defaultTextToCopy = "預設每次只提供貨板位置和完整的貨板號碼 根據字母順序排序 例如：A1 PMC12345R9 不用額外提供其他文字"; 
-            
+            const defaultTextToCopy = "預設每次只提供貨板位置和完整的貨板號碼 根據字母順序排序 例如：A1 PMC12345R9 不用額外提供其他文字";
+
             navigator.clipboard.writeText(defaultTextToCopy).then(() => {
-                window.open('https://gemini.google.com/app?hl=zh-TW', '_blank'); 
+                window.open('https://gemini.google.com/app?hl=zh-TW', '_blank');
             }).catch(err => {
                 console.error('複製失敗:', err);
                 alert('無法自動複製，請確認瀏覽器權限設定。');
@@ -4616,5 +4870,5 @@ function refreshLSlotCache() {
 
         init();
     </script>
-</body> 
+</body>
 </html>
