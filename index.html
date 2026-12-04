@@ -61,7 +61,9 @@
             input.pmc-input {
                 font-size: var(--pmc-input-size, 16px) !important;
             }
-            input#searchBox, .sync-input-group input, textarea#manifestText {
+            input#searchBox, .sync-input-group input, textarea#manifestText,
+            #manifestVersionInput, #manifestCompareVersionSelect, #tempPosInput, #tempPmcInput,
+            .custom-lane-input, .custom-count-input {
                 font-size: 16px !important;
             }
         }
@@ -729,6 +731,459 @@
             border-radius: 7px;
             text-align: center;
         }
+
+        /* === V133 新增樣式：小地圖自定義行列、艙單版本對比、臨時新增板位、2位數字板位規範 === */
+        .minimap-actions-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+        .minimap-custom-btn {
+            flex: 1;
+            padding: 10px 6px;
+            border: none;
+            background: #8e44ad;
+            color: #ffffff;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .minimap-custom-btn:active { background: #732d91; }
+        .minimap-close-btn {
+            flex: 1;
+            padding: 10px 6px;
+            border: none;
+            background: #636e72;
+            color: #ffffff;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .minimap-cols {
+            flex-wrap: wrap;
+        }
+        .minimap-chip {
+            min-width: 38px;
+        }
+
+        /* 自定義行列 Modal */
+        .custom-layout-modal-box {
+            max-width: 450px !important;
+            width: 94% !important;
+            max-height: 92vh;
+            overflow-y: auto;
+            gap: 8px !important;
+        }
+        .custom-zone-card {
+            background: #f8f9fa;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .custom-zone-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 900;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e6ed;
+            padding-bottom: 4px;
+        }
+        .custom-add-lane-btn {
+            background: #0984e3;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .custom-lane-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .custom-lane-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #ffffff;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            padding: 4px 6px;
+        }
+        .custom-lane-input {
+            flex: 1;
+            min-width: 55px;
+            padding: 5px 6px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .custom-count-input {
+            width: 48px;
+            padding: 5px 4px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .custom-slot-preview {
+            font-size: 10.5px;
+            color: #0984e3;
+            font-weight: bold;
+            min-width: 68px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .custom-del-lane-btn {
+            background: #eb4d4b;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            width: 24px;
+            height: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        /* 艙單頂部 Version 版本號 & 對比結果面板 */
+        .paste-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .paste-modal-close-x {
+            background: #dfe6e9;
+            color: #2d3436;
+            border: none;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .manifest-version-bar {
+            background: #eef6ff;
+            border: 1.5px solid #b8daff;
+            border-radius: 8px;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .manifest-version-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .manifest-version-label {
+            font-size: 12px;
+            font-weight: 900;
+            color: #0056b3;
+            white-space: nowrap;
+        }
+        .version-badge-input {
+            width: 74px;
+            padding: 5px 6px;
+            border: 1.5px solid #0984e3;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 900;
+            color: #0984e3;
+            text-align: center;
+            text-transform: uppercase;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+        .version-bump-btn {
+            padding: 5px 8px;
+            border: none;
+            background: #0984e3;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .version-bump-btn:active { background: #0769b5; }
+        .version-compare-select {
+            flex: 1;
+            min-width: 96px;
+            padding: 5px 6px;
+            border: 1px solid #b8daff;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: bold;
+            color: #2d3436;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+        .version-load-btn {
+            padding: 5px 7px;
+            border: 1px solid #6c5ce7;
+            background: #f5f3ff;
+            color: #6c5ce7;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .manifest-diff-panel {
+            background: #ffffff;
+            border: 1px solid #d6e4f0;
+            border-radius: 6px;
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .diff-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .diff-summary-pills {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .diff-pill {
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+        .diff-pill.added { background: #d4edda; color: #155724; }
+        .diff-pill.changed { background: #fff3cd; color: #856404; }
+        .diff-pill.removed { background: #f8d7da; color: #721c24; }
+        .diff-pill.same { background: #e8f4fd; color: #0984e3; }
+        .diff-clear-btn {
+            border: none;
+            background: #b2bec3;
+            color: #ffffff;
+            border-radius: 5px;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .diff-chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-height: 84px;
+            overflow-y: auto;
+        }
+        .diff-chip {
+            font-size: 10.5px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            line-height: 1.3;
+        }
+        .diff-chip.added { background: #eafaf1; border-color: #2ecc71; color: #1e8449; }
+        .diff-chip.changed { background: #fef5e7; border-color: #f39c12; color: #b9770e; }
+        .diff-chip.removed { background: #fdedec; border-color: #e74c3c; color: #c0392b; }
+
+        /* 臨時新增板位面板 */
+        .temp-slot-panel {
+            background: #f9f5ff;
+            border: 1px solid #d7bde2;
+            border-radius: 8px;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .temp-slot-title {
+            font-size: 11.5px;
+            font-weight: 900;
+            color: #6c3483;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .temp-slot-inputs {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .temp-slot-inputs input {
+            padding: 6px 7px;
+            border: 1px solid #c39bd3;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            box-sizing: border-box;
+        }
+        #tempPosInput { width: 34%; min-width: 78px; }
+        #tempPmcInput { flex: 1; min-width: 105px; }
+        .temp-add-btn {
+            padding: 6px 10px;
+            border: none;
+            background: #8e44ad;
+            color: #ffffff;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .temp-add-btn:active { background: #732d91; }
+        .temp-slot-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .temp-slot-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #ffffff;
+            border: 1px solid #af7ac5;
+            color: #5b2c6f;
+            border-radius: 12px;
+            padding: 2px 7px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .temp-slot-chip button {
+            background: #e74c3c;
+            color: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            font-size: 9px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 機型平面圖 & 抄板格 版本更改標示與臨時板位標示 */
+        .aircraft-diff-banner {
+            display: none;
+            width: 100%;
+            box-sizing: border-box;
+            background: #fff8e7;
+            border: 1.5px solid #f39c12;
+            border-radius: 8px;
+            padding: 5px 8px;
+            margin-bottom: 6px;
+            font-size: 11.5px;
+            font-weight: bold;
+            color: #7e5109;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .l-slot.diff-added {
+            box-shadow: inset 0 0 0 2.5px #00b894, 0 0 6px rgba(0,184,148,0.35);
+        }
+        .l-slot.diff-changed {
+            box-shadow: inset 0 0 0 2.5px #f39c12, 0 0 6px rgba(243,156,18,0.35);
+        }
+        .l-slot.diff-removed {
+            border: 2px dashed #d63031 !important;
+            background: #fff0f0 !important;
+        }
+        .l-slot.loaded.diff-removed {
+            background: #7f3a3a !important;
+        }
+        .loc-diff-badge {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 1px 4px;
+            border-radius: 4px;
+            color: #ffffff;
+            line-height: 1.1;
+            pointer-events: none;
+            z-index: 3;
+            display: none;
+        }
+        .l-slot.diff-added .loc-diff-badge { display: inline-block; background: #00b894; }
+        .l-slot.diff-changed .loc-diff-badge { display: inline-block; background: #e67e22; }
+        .l-slot.diff-removed .loc-diff-badge { display: inline-block; background: #d63031; }
+        .loc-diff-old {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #c0392b;
+            line-height: 1.05;
+            display: none;
+        }
+        .l-slot.loaded .loc-diff-old { color: #ffd6d6; }
+        .l-slot.diff-changed .loc-diff-old,
+        .l-slot.diff-removed .loc-diff-old,
+        .l-slot.diff-added .loc-diff-old { display: block; }
+        .l-slot.is-temp-slot .loc-name::after {
+            content: "臨";
+            display: inline-block;
+            margin-left: 2px;
+            font-size: 8.5px;
+            background: #8e44ad;
+            color: #ffffff;
+            padding: 0 3px;
+            border-radius: 3px;
+            vertical-align: top;
+        }
+
+        .slot-id, .pmc-loc-tag { white-space: nowrap; }
+        .pmc-diff-tag {
+            position: absolute;
+            bottom: 1px;
+            right: 3px;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 0 3px;
+            border-radius: 3px;
+            color: #ffffff;
+            display: none;
+            pointer-events: none;
+            line-height: 1.2;
+        }
+        .c-slot.diff-added .pmc-diff-tag { display: inline-block; background: #00b894; }
+        .c-slot.diff-changed .pmc-diff-tag { display: inline-block; background: #e67e22; }
+        .c-slot.diff-added { box-shadow: inset 0 0 0 2px #00b894; }
+        .c-slot.diff-changed { box-shadow: inset 0 0 0 2px #f39c12; }
+
     </style>
 </head>
 <body>
@@ -776,6 +1231,7 @@
                 <div class="dropdown-menu settings-menu">
                     <div class="dropdown-item" id="toggleFmtBtn" onclick="togglePMCFormat()">完整顯示</div>
                     <div class="dropdown-item" id="fontSizeMenuBtn" onclick="openFontSizeModal()">字體大小</div>
+                     <div class="dropdown-item" id="fontSizeMenuBtn" onclick="openCustomPmcLayoutModal()">自定義行列</div>
                     <div class="dropdown-item" onclick="openManualFromSettings()">使用說明書</div>
                 </div>
             </div>
@@ -791,7 +1247,7 @@
                 <input type="text" id="searchBox" placeholder="🔍 搜尋 PMC ..." autocomplete="off">
                 <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearchText()">✖</button>
             </div>
-            <button class="paste-btn" id="pasteBtn" onclick="document.getElementById('pasteModal').style.display='flex'">艙單</button>
+            <button class="paste-btn" id="pasteBtn" onclick="openPasteModal()">艙單</button>
         </div>
     </div>
 
@@ -804,15 +1260,16 @@
 
     <!-- B744 頁面 -->
     <div id="view-74Y" class="page-view">
+        <div class="aircraft-diff-banner" id="diff-banner-74Y"></div>
         <div class="locate-container">
             <div class="deck-section main"><div class="deck-title">B747-400 MAIN</div><div class="locate-grid" id="main-74Y"></div></div>
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-74Y"></div>
-                <div class="missing-counter-bar" id="counter-74Y">📊 艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-74Y">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
-                        <span class="seq-title">📋 裝載順序</span>
+                        <span class="seq-title">裝載順序</span>
                         <div class="seq-actions">
                             <button class="btn-export-seq" onclick="exportHandoverSummary('74Y')">匯出摘要</button>
                         </div>
@@ -825,15 +1282,16 @@
 
     <!-- B748 頁面 -->
     <div id="view-74N" class="page-view">
+        <div class="aircraft-diff-banner" id="diff-banner-74N"></div>
         <div class="locate-container">
             <div class="deck-section main"><div class="deck-title">B747-800 MAIN</div><div class="locate-grid" id="main-74N"></div></div>
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-74N"></div>
-                <div class="missing-counter-bar" id="counter-74N">📊 艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-74N">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
-                        <span class="seq-title">📋 裝載順序</span>
+                        <span class="seq-title">裝載順序</span>
                         <div class="seq-actions">
                             <button class="btn-export-seq" onclick="exportHandoverSummary('74N')">匯出摘要</button>
                         </div>
@@ -846,15 +1304,16 @@
 
     <!-- A330 頁面 -->
     <div id="view-333" class="page-view">
+        <div class="aircraft-diff-banner" id="diff-banner-333"></div>
         <div class="locate-container">
             <div class="deck-section main"><div class="deck-title">A330 MAIN</div><div class="locate-grid" id="main-333"></div></div>
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-333"></div>
-                <div class="missing-counter-bar" id="counter-333">📊 艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-333">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
-                        <span class="seq-title">📋 已裝載順序</span>
+                        <span class="seq-title">已裝載順序</span>
                         <div class="seq-actions">
                             <button class="btn-export-seq" onclick="exportHandoverSummary('333')">匯出摘要</button>
                         </div>
@@ -867,15 +1326,16 @@
 
     <!-- B767 頁面 -->
     <div id="view-76F" class="page-view">
+        <div class="aircraft-diff-banner" id="diff-banner-76F"></div>
         <div class="locate-container">
             <div class="deck-section main"><div class="deck-title">B767 MAIN</div><div class="locate-grid" id="main-76F"></div></div>
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-76F"></div>
-                <div class="missing-counter-bar" id="counter-76F">📊 艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-76F">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
-                        <span class="seq-title">📋 裝載順序</span>
+                        <span class="seq-title">裝載順序</span>
                         <div class="seq-actions">
                             <button class="btn-export-seq" onclick="exportHandoverSummary('76F')">匯出摘要</button>
                         </div>
@@ -888,15 +1348,16 @@
 
     <!-- B77F 頁面 -->
     <div id="view-77F" class="page-view">
+        <div class="aircraft-diff-banner" id="diff-banner-77F"></div>
         <div class="locate-container">
             <div class="deck-section main"><div class="deck-title">B77F MAIN</div><div class="locate-grid" id="main-77F"></div></div>
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-77F"></div>
-                <div class="missing-counter-bar" id="counter-77F">📊 艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-77F">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
-                        <span class="seq-title">📋 裝載順序</span>
+                        <span class="seq-title">裝載順序</span>
                         <div class="seq-actions">
                             <button class="btn-export-seq" onclick="exportHandoverSummary('77F')">匯出摘要</button>
                         </div>
@@ -909,15 +1370,16 @@
 
     <!-- 智能適配 頁面 -->
     <div id="view-智能" class="page-view">
+        <div class="aircraft-diff-banner" id="diff-banner-智能"></div>
         <div class="locate-container">
             <div class="deck-section main"><div class="deck-title">AUTO MAIN</div><div class="locate-grid" id="main-智能"></div></div>
             <div class="deck-section lower">
                 <div class="deck-title">AUTO LOWER</div>
                 <div class="locate-grid" id="lower-智能"></div>
-                <div class="missing-counter-bar" id="counter-智能">📊 艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-智能">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
-                        <span class="seq-title">📋 裝載順序</span>
+                        <span class="seq-title">裝載順序</span>
                         <div class="seq-actions">
                             <button class="btn-export-seq" onclick="exportHandoverSummary('智能')">匯出摘要</button>
                         </div>
@@ -940,20 +1402,7 @@
                 <!-- 左紅白格 -->
                 <div class="minimap-zone zone-rw" style="grid-column: 1; grid-row: 1;">
                     <div class="minimap-zone-title">左紅白格</div>
-                    <div class="minimap-cols">
-                        <div class="minimap-chip" id="mm-chip-L3" onclick="jumpToPmcArea('lane', 'L3')">
-                            <span class="minimap-chip-name">L3行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-L3">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-L2" onclick="jumpToPmcArea('lane', 'L2')">
-                            <span class="minimap-chip-name">L2行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-L2">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-L1" onclick="jumpToPmcArea('lane', 'L1')">
-                            <span class="minimap-chip-name">L1行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-L1">0/6</span>
-                        </div>
-                    </div>
+                    <div class="minimap-cols" id="mm-zone-noseLeft"></div>
                 </div>
 
                 <!-- 中央飛機俯視圖 -->
@@ -988,96 +1437,31 @@
                 <!-- 右紅白格 -->
                 <div class="minimap-zone zone-rw" style="grid-column: 3; grid-row: 1;">
                     <div class="minimap-zone-title">右紅白格</div>
-                    <div class="minimap-cols">
-                        <div class="minimap-chip" id="mm-chip-R1" onclick="jumpToPmcArea('lane', 'R1')">
-                            <span class="minimap-chip-name">R1行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-R1">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-R2" onclick="jumpToPmcArea('lane', 'R2')">
-                            <span class="minimap-chip-name">R2行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-R2">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-R3" onclick="jumpToPmcArea('lane', 'R3')">
-                            <span class="minimap-chip-name">R3行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-R3">0/6</span>
-                        </div>
-                    </div>
+                    <div class="minimap-cols" id="mm-zone-noseRight"></div>
                 </div>
 
                 <!-- 左翼 -->
                 <div class="minimap-zone zone-wing" style="grid-column: 1; grid-row: 2;">
                     <div class="minimap-zone-title">左翼</div>
-                    <div class="minimap-cols">
-                        <div class="minimap-chip" id="mm-chip-C" onclick="jumpToPmcArea('lane', 'C')">
-                            <span class="minimap-chip-name">C行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-C">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-B" onclick="jumpToPmcArea('lane', 'B')">
-                            <span class="minimap-chip-name">B行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-B">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-A" onclick="jumpToPmcArea('lane', 'A')">
-                            <span class="minimap-chip-name">A行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-A">0/6</span>
-                        </div>
-                    </div>
+                    <div class="minimap-cols" id="mm-zone-frontLeft"></div>
                 </div>
 
                 <!-- 右翼 -->
                 <div class="minimap-zone zone-wing" style="grid-column: 3; grid-row: 2;">
                     <div class="minimap-zone-title">右翼</div>
-                    <div class="minimap-cols">
-                        <div class="minimap-chip" id="mm-chip-X" onclick="jumpToPmcArea('lane', 'X')">
-                            <span class="minimap-chip-name">X行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-X">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-Y" onclick="jumpToPmcArea('lane', 'Y')">
-                            <span class="minimap-chip-name">Y行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-Y">0/6</span>
-                        </div>
-                        <div class="minimap-chip" id="mm-chip-Z" onclick="jumpToPmcArea('lane', 'Z')">
-                            <span class="minimap-chip-name">Z行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-Z">0/6</span>
-                        </div>
-                    </div>
+                    <div class="minimap-cols" id="mm-zone-frontRight"></div>
                 </div>
 
                 <!-- 左後 -->
                 <div class="minimap-zone zone-rear" style="grid-column: 1; grid-row: 3;">
                     <div class="minimap-zone-title">左後</div>
-                    <div class="minimap-rows">
-                        <div class="minimap-chip minimap-row-chip" id="mm-chip-11" onclick="jumpToPmcArea('row', '11')">
-                            <span class="minimap-chip-name">11行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-11">0/6</span>
-                        </div>
-                        <div class="minimap-chip minimap-row-chip" id="mm-chip-21" onclick="jumpToPmcArea('row', '21')">
-                            <span class="minimap-chip-name">21行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-21">0/6</span>
-                        </div>
-                        <div class="minimap-chip minimap-row-chip" id="mm-chip-31" onclick="jumpToPmcArea('row', '31')">
-                            <span class="minimap-chip-name">31行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-31">0/6</span>
-                        </div>
-                    </div>
+                    <div class="minimap-rows" id="mm-zone-rearLeft"></div>
                 </div>
 
                 <!-- 右後 -->
                 <div class="minimap-zone zone-rear" style="grid-column: 3; grid-row: 3;">
                     <div class="minimap-zone-title">右後</div>
-                    <div class="minimap-rows">
-                        <div class="minimap-chip minimap-row-chip" id="mm-chip-51" onclick="jumpToPmcArea('row', '51')">
-                            <span class="minimap-chip-name">51行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-51">0/6</span>
-                        </div>
-                        <div class="minimap-chip minimap-row-chip" id="mm-chip-61" onclick="jumpToPmcArea('row', '61')">
-                            <span class="minimap-chip-name">61行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-61">0/6</span>
-                        </div>
-                        <div class="minimap-chip minimap-row-chip" id="mm-chip-71" onclick="jumpToPmcArea('row', '71')">
-                            <span class="minimap-chip-name">71行</span>
-                            <span class="minimap-chip-stat" id="mm-stat-71">0/6</span>
-                        </div>
-                    </div>
+                    <div class="minimap-rows" id="mm-zone-rearRight"></div>
                 </div>
             </div>
 
@@ -1085,14 +1469,34 @@
                 全場已抄入：0 板 ｜ 已裝載：0 板（點擊任一行可快速跳轉）
             </div>
 
-            <button onclick="closeMiniMapModal()" style="width:100%; padding:10px; border:none; background:#636e72; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:13px;">關閉小地圖</button>
+            <div class="minimap-actions-row">
+                <button type="button" id="openCustomPmcLayoutBtn" class="minimap-custom-btn" onclick="openCustomPmcLayoutModal()">自定義行列</button>
+                <button type="button" class="minimap-close-btn" onclick="closeMiniMapModal()">關閉小地圖</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- === 小地圖 / 抄板自定義行列 Modal === -->
+    <div id="customPmcLayoutModal" class="modal-overlay" onclick="if(event.target===this) closeCustomPmcLayoutModal()">
+        <div class="modal-content custom-layout-modal-box">
+            <h3 style="margin:0; text-align:center; color:#8e44ad;">自定義地圖與抄板行列</h3>
+            <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center; line-height:1.35;">
+                修改各區列/行名稱（例如將 <b>A</b> 改為 <b>S</b>，會同步更新小地圖與抄板區 A1~A6 → S1~S6）及格數，系統會自動保留原有格內抄板資料。
+            </p>
+            <div id="customPmcZonesContainer" style="display:flex; flex-direction:column; gap:8px; max-height:58vh; overflow-y:auto; padding-right:2px;"></div>
+            <div style="display:flex; gap:6px; margin-top:4px;">
+                <button type="button" onclick="resetCustomPmcLayoutEditor()" style="flex:0.9; padding:10px 6px; border:1.5px solid #e67e22; background:#fff6ed; color:#d35400; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">恢復預設</button>
+                <button type="button" onclick="closeCustomPmcLayoutModal()" style="flex:0.8; padding:10px 6px; border:none; background:#bdc3c7; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">取消</button>
+                <button type="button" onclick="applyCustomPmcLayout()" style="flex:1.3; padding:10px 6px; border:none; background:#00b894; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:13px;">套用更新</button>
+            </div>
         </div>
     </div>
 
     <!-- Supabase 同步設定 Modal -->
     <div id="syncModal" class="modal-overlay">
         <div class="modal-content">
-            <h3 style="margin:0; text-align:center; color: #8e44ad;">📡實時同步配對</h3>
+            <h3 style="margin:0; text-align:center; color: #8e44ad;">實時同步配對</h3>
 
             <div class="sync-fields-stack">
                 <div class="sync-input-group">
@@ -1115,17 +1519,51 @@
                     <button onclick="document.getElementById('syncModal').style.display='none'" style="padding:10px 4px; border:none; background:#bdc3c7; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">關閉</button>
                 </div>
                 <div class="sync-actions-secondary">
-                    <button type="button" onclick="openRoomDataCompareFromModal()" style="padding:8px 4px; border:1.5px solid #0984e3; background:#f2f8fe; color:#0984e3; border-radius:8px; font-weight:bold; cursor:pointer; font-size:11.5px;">🔄 選擇本地/房間數據</button>
+                    <button type="button" onclick="openRoomDataCompareFromModal()" style="padding:8px 4px; border:1.5px solid #0984e3; background:#f2f8fe; color:#0984e3; border-radius:8px; font-weight:bold; cursor:pointer; font-size:11.5px;">選擇本地/房間數據</button>
                     <button type="button" onclick="document.getElementById('syncModal').style.display='none'; openBackupModal();" style="padding:8px 4px; border:1.5px solid #16a085; background:#f1f8f5; color:#16a085; border-radius:8px; font-weight:bold; cursor:pointer; font-size:11.5px;">備份庫</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="pasteModal" class="modal-overlay">
-        <div class="modal-content" style="max-height: 92vh; overflow-y: auto;">
-            <h3 style="margin:0; text-align:center; color: #2d3436;">載入艙單資料</h3>
-            <p style="margin:0; font-size:12px; color:#636e72; text-align:center;">透過連結並複製AI內容，貼上包含「位置」與「PMC號碼」的文字<br>（貼上或編輯即自動連動，確認載入離開）</p>
+    <div id="pasteModal" class="modal-overlay" onclick="if(event.target===this) closePasteModal()">
+        <div class="modal-content" style="max-height: 92vh; overflow-y: auto; max-width: 440px;">
+            <div class="paste-modal-header">
+                <span style="width:26px;"></span>
+                <h3 style="margin:0; text-align:center; color: #2d3436;">載入艙單資料</h3>
+                <button type="button" class="paste-modal-close-x" onclick="closePasteModal()" title="關閉">✕</button>
+            </div>
+
+            <!-- Version 版本號與自動對比 -->
+            <div class="manifest-version-bar">
+                <div class="manifest-version-row">
+                    <span class="manifest-version-label">Version 版本號</span>
+                    <input type="text" id="manifestVersionInput" class="version-badge-input" value="V1" placeholder="V1" onchange="onManifestVersionChange()" onkeydown="if(event.key==='Enter'){this.blur();}">
+                    <button type="button" class="version-bump-btn" onclick="bumpManifestVersion()">+1 版本</button>
+                </div>
+                <div class="manifest-version-row">
+                    <select id="manifestCompareVersionSelect" class="version-compare-select" onchange="onCompareVersionChange()" title="選擇對比的舊版本">
+                        <option value="">不對比舊版</option>
+                    </select>
+                    <button type="button" class="version-load-btn" onclick="loadBaselineVersionIntoEditor()" title="把目前所選對比版本的文字載回編輯框">載入該版</button>
+                </div>
+                <div class="manifest-diff-panel" id="manifestDiffPanel"></div>
+            </div>
+
+            <!-- 臨時新增板位位置及號碼 -->
+            <div class="temp-slot-panel">
+                <div class="temp-slot-title">
+                    <span>臨時新增板位位置及號碼</span>
+                </div>
+                <div class="temp-slot-inputs">
+                    <input type="text" id="tempPosInput" maxlength="10" placeholder="板位" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
+                    <input type="text" id="tempPmcInput" maxlength="20" placeholder="號碼" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
+                    <button type="button" class="temp-add-btn" onclick="addTempManifestSlot()">新增</button>
+                </div>
+                <div class="temp-slot-chips" id="tempManifestChips"></div>
+            </div>
+
+            <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center;">透過連結並複製AI內容，貼上包含「位置」與「PMC號碼」的文字<br>（改變版本號自動對比更改板位；貼上或編輯即自動連動）</p>
             <div style="background:#f1f2f6; border:1px solid #dcdde1; border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:11px; font-weight:bold; color:#34495e;">AI 提示詞指令</span>
@@ -1133,7 +1571,7 @@
                 </div>
                 <textarea id="aiPromptText" rows="2" style="width:100%; padding:6px 8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box; font-size:12px; line-height:1.35; background:#ffffff; color:#2d3436;">預設每次只提供貨板位置和完整的貨板號碼 根據字母順序排序 例如：A1 PMC12345R9 不用額外提供其他文字</textarea>
             </div>
-            <textarea id="manifestText" rows="10" placeholder="例如：&#10;A1 67890 或 A1 PMC12345R9&#10;11P 12345" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box;" oninput="processManifest(true)"></textarea>
+            <textarea id="manifestText" rows="8" placeholder="例如：&#10;A1 67890 或 A1 PMC12345R9&#10;11P 12345&#10;12P PMC67890R9" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box;" oninput="onManifestTextInput()"></textarea>
             <div style="display:flex; gap:10px;">
                 <button onclick="clearManifestData()" style="flex:1; padding:12px; border:none; background:#d63031; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">清除艙單資料</button>
                 <button onclick="copyAndRedirect()" style="flex:1; padding:12px; border:none; background:#0984e3; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">AI連結並貼上</button>
@@ -1170,7 +1608,7 @@
     <!-- === 字體大小設定 Modal === -->
     <div id="fontSizeModal" class="modal-overlay" onclick="if(event.target===this) document.getElementById('fontSizeModal').style.display='none'">
         <div class="modal-content" style="max-width: 350px; gap: 9px;">
-            <h3 style="margin:0; text-align:center; color: #e67e22;">🔤 字體大小設定</h3>
+            <h3 style="margin:0; text-align:center; color: #e67e22;">字體大小設定</h3>
             <p style="margin:0; font-size:12px; color:#636e72; text-align:center;">調整抄板與機型艙位圖的顯示字體大小</p>
             <div style="display:flex; flex-direction:column; gap:8px;">
                 <button type="button" class="font-size-option-btn" data-scale="1" onclick="setFontScale(1)">
@@ -1212,7 +1650,14 @@
                     <li><strong>機型選擇選單</strong>：可切換「智能」自動適配佈局，或指定 B744、B748、B77F、B76F、A330 機型。</li>
                     <li><strong>貼上艙單文字</strong>：貼上包含「位置」及「PMC 編號（支援 5 位簡化或完整編碼）」的文字即自動聯動。</li>
                 </ul>
-                <h4>3. 設定與防誤觸確認</h4>
+                <h4>3. 自定義行列、版本對比與臨時板位</h4>
+                <ul>
+                    <li><strong>小地圖自定義行列</strong>：開啟小地圖點擊「自定義行列」，可自訂各區列名與格數（例如將 A 列改為 S 列），並自動保留格內資料與更新抄板區。</li>
+                    <li><strong>艙單版本號對比</strong>：艙單頂部可輸入或按「+1 版本」切換版本號，系統自動對比兩版之間板位並於機型圖與抄板格標示「+新 / 改 / 刪」。</li>
+                    <li><strong>臨時新增板位</strong>：在艙單視窗上方「臨時新增」欄位可直接補入板位與貨板號碼，即時產生對應板位。</li>
+                    <li><strong>純數字板位規範</strong>：所有純數字及數字開頭貨板位（如 11P、12P、25P）不超過 2 位數字；若出現 100 字頭的三位數字貨板位（如 111P、112P、125P），系統會自動修正為 11P、12P、25P。</li>
+                </ul>
+                <h4>4. 設定與防誤觸確認</h4>
                 <ul>
                     <li><strong>設定選單</strong>：內含「完整顯示／簡化顯示」切換、「字體大小」調整及「使用說明書」。</li>
                     <li><strong>二次確認防誤觸</strong>：點擊機型平面圖板位時會彈出確認按鈕，避免雨天操作誤觸相鄰板位。</li>
@@ -1229,15 +1674,15 @@
             <h3 style="margin:0; text-align:center; color:#00b894;">艙單交接摘要</h3>
             <!-- 畫面截圖預覽區塊 -->
             <div id="summaryScreenshotWrap" style="background:#f1f2f6; border:1px solid #dcdde1; border-radius:8px; padding:6px; text-align:center;">
-                <div id="summaryScreenshotStatus" style="font-size:11px; color:#636e72; padding:8px 0;">⏳ 正在生成艙位畫面截圖…</div>
+                <div id="summaryScreenshotStatus" style="font-size:11px; color:#636e72; padding:8px 0;">正在生成艙位畫面截圖…</div>
                 <img id="summaryScreenshotImg" alt="關艙交接畫面截圖" style="display:none; width:100%; height:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.12); -webkit-touch-callout:default !important; user-select:auto !important;">
-                <div id="summaryScreenshotTip" style="display:none; font-size:10px; color:#7f8c8d; margin-top:4px;">📱 手機可直接長按上方圖片儲存至相簿，或按下方按鈕下載/分享</div>
+                <div id="summaryScreenshotTip" style="display:none; font-size:10px; color:#7f8c8d; margin-top:4px;">手機可直接長按上方圖片儲存至相簿，或按下方按鈕下載/分享</div>
             </div>
 
             <textarea id="summaryOutputText" rows="10" readonly style="width:100%; min-height:15vh; padding:8px; border:1px solid #ccc; border-radius:6px; resize:none; box-sizing:border-box; font-family:monospace; font-size:11.5px; line-height:1.2; background:#f8f9fa; color:#2d3436;"></textarea>
             <div style="display:flex; gap:8px;">
-                <button onclick="copySummaryText()" style="flex:1.2; padding:10px 6px; border:none; background:#0984e3; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">📋 複製文字</button>
-                 <button id="btnDownloadScreenshot" onclick="downloadOrShareSummaryScreenshot()" disabled style="flex:1; padding:11px 6px; border:none; background:#8e44ad; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:13px; opacity:0.6;">📸 下載截圖</button>
+                <button onclick="copySummaryText()" style="flex:1.2; padding:10px 6px; border:none; background:#0984e3; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">複製文字</button>
+                 <button id="btnDownloadScreenshot" onclick="downloadOrShareSummaryScreenshot()" disabled style="flex:1; padding:11px 6px; border:none; background:#8e44ad; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:13px; opacity:0.6;">下載截圖</button>
                 <button onclick="document.getElementById('summaryModal').style.display='none'" style="flex:0.8; padding:10px 6px; border:none; background:#bdc3c7; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">關閉</button>
             </div>
         </div>
@@ -1246,14 +1691,14 @@
     <!-- === 開房同步數據來源選擇 Modal（內容整合進4個選擇按鈕） === -->
     <div id="syncConflictModal" class="modal-overlay">
         <div class="modal-content" style="max-width: 410px; max-height: 92vh; overflow-y: auto; gap: 9px;">
-            <h3 style="margin:0; text-align:center; color:#8e44ad;">⚖️ 選擇同步數據</h3>
+            <h3 style="margin:0; text-align:center; color:#8e44ad;">選擇同步數據</h3>
             <p id="syncConflictSubtitle" style="margin:0; font-size:12px; color:#636e72; text-align:center; line-height:1.35;">
                 房間已有資料，請直接點擊下方選項：
             </p>
             <div class="choice-btn-list">
                 <button type="button" id="btnChooseLocalData" class="choice-action-btn local-btn" onclick="resolveSyncDataChoice('local')">
                     <div class="choice-btn-head">
-                        <span>📱 保留本地數據（覆蓋房間）</span>
+                        <span>保留本地數據（覆蓋房間）</span>
                         <span class="choice-btn-badge">推薦開新班機</span>
                     </div>
                     <div class="choice-btn-stats" id="conflictLocalStats">抄板 0 板 ｜ 艙單 0 條 ｜ 裝載 0 格</div>
@@ -1261,7 +1706,7 @@
                 </button>
                 <button type="button" id="btnChooseRoomData" class="choice-action-btn room-btn" onclick="resolveSyncDataChoice('room')">
                     <div class="choice-btn-head">
-                        <span id="conflictRoomTitle">☁️ 採用房間數據</span>
+                        <span id="conflictRoomTitle">採用房間數據</span>
                         <span class="choice-btn-badge" id="conflictRoomTimeBadge">接手舊房間</span>
                     </div>
                     <div class="choice-btn-stats" id="conflictRoomStats">抄板 0 板 ｜ 艙單 0 條 ｜ 裝載 0 格</div>
@@ -1269,7 +1714,7 @@
                 </button>
                 <button type="button" id="btnChooseMergeData" class="choice-action-btn merge-btn" onclick="resolveSyncDataChoice('merge')">
                     <div class="choice-btn-head">
-                        <span>🔀 智能合併兩者</span>
+                        <span>智能合併兩者</span>
                     </div>
                     <div class="choice-btn-stats" style="font-weight:600; opacity:0.9;">保留本地抄板 + 補入房間資料（自動去重）</div>
                 </button>
@@ -1293,13 +1738,13 @@
                 <div class="vault-layer-box" id="vaultLayer3">離線庫(IDB)<br>檢測中…</div>
             </div>
             <div style="display:flex; gap:6px;">
-                <button type="button" onclick="createManualBackupNow()" style="flex:1.2; padding:9px 6px; border:none; background:#16a085; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">💾 建立備份</button>
-                <button type="button" onclick="exportBackupJsonFile()" style="flex:1; padding:9px 6px; border:1.5px solid #0984e3; background:#f2f8fe; color:#0984e3; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">📤 匯出檔案</button>
-                <button type="button" onclick="triggerImportBackupFile()" style="flex:1; padding:9px 6px; border:1.5px solid #8e44ad; background:#faf6fc; color:#8e44ad; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">📥 匯入還原</button>
+                <button type="button" onclick="createManualBackupNow()" style="flex:1.2; padding:9px 6px; border:none; background:#16a085; color:white; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">建立備份</button>
+                <button type="button" onclick="exportBackupJsonFile()" style="flex:1; padding:9px 6px; border:1.5px solid #0984e3; background:#f2f8fe; color:#0984e3; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">匯出檔案</button>
+                <button type="button" onclick="triggerImportBackupFile()" style="flex:1; padding:9px 6px; border:1.5px solid #8e44ad; background:#faf6fc; color:#8e44ad; border-radius:8px; font-weight:bold; cursor:pointer; font-size:12px;">匯入還原</button>
                 <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)">
             </div>
             <div style="font-size:11.5px; font-weight:bold; color:#2c3e50; display:flex; justify-content:space-between; align-items:center;">
-                <span>🕒 歷史時間點快照（包含開房前與房間備份）</span>
+                <span>歷史時間點快照（包含開房前與房間備份）</span>
                 <span id="snapshotCountBadge" style="color:#16a085;">0 / 10 筆</span>
             </div>
             <div class="snapshot-list" id="backupSnapshotList">
@@ -1351,7 +1796,10 @@
                 c: (state && state.cargo_data) || {},
                 l: (state && state.locate_data) || {},
                 s: (state && state.sequence_data) || {},
-                m: (state && state.manifest_text) || ''
+                m: (state && state.manifest_text) || '',
+                p: (state && state.pmc_layout) || null,
+                v: (state && state.manifest_versions) || null,
+                t: (state && state.temp_positions) || []
             });
         }
 
@@ -1473,11 +1921,12 @@
 
             const filledSlots = [];
             Object.keys(cargo).forEach(k => {
+                if (k === '__meta__') return;
                 const v = cargo[k] && typeof cargo[k].v === 'string' ? cargo[k].v.trim() : '';
                 if (v) filledSlots.push(`${k}:${v}`);
             });
 
-            const manifestLines = manifest.split('\n').filter(line => /([A-Z]{3}\d{4,5}[A-Z0-9]*|\d{4,5})/i.test(line));
+            const manifestLines = manifest.split('\n').filter(line => /\b([A-Z]{3}\d{4,5}[A-Z0-9]*|\d{4,5})\b/i.test(line));
             let loadedCount = 0;
             Object.keys(locate).forEach(k => {
                 const item = locate[k];
@@ -1507,6 +1956,7 @@
                 });
             } else {
                 try { cargoData = JSON.parse(localStorage.getItem('cargo_v8_9') || '{}') || {}; } catch (e) { cargoData = {}; }
+                if (cargoData && cargoData.__meta__) delete cargoData.__meta__;
             }
 
             let locateData = {};
@@ -1536,7 +1986,10 @@
                 cargo_data: cargoData,
                 locate_data: locateData,
                 sequence_data: seqData,
-                manifest_text: manifestText
+                manifest_text: manifestText,
+                pmc_layout: typeof pmcLayoutConfig !== 'undefined' ? JSON.parse(JSON.stringify(pmcLayoutConfig)) : null,
+                manifest_versions: typeof manifestVersionState !== 'undefined' ? JSON.parse(JSON.stringify(manifestVersionState)) : null,
+                temp_positions: typeof tempAddedPositions !== 'undefined' ? Array.from(tempAddedPositions) : []
             };
         }
 
@@ -1574,10 +2027,15 @@
             };
 
             try {
-                localStorage.setItem('cargo_v8_9', JSON.stringify(state.cargo_data || {}));
+                const cleanCargo = Object.assign({}, state.cargo_data || {});
+                delete cleanCargo.__meta__;
+                localStorage.setItem('cargo_v8_9', JSON.stringify(cleanCargo));
                 localStorage.setItem('cargo_v3_status_v2', JSON.stringify(state.locate_data || {}));
                 localStorage.setItem('cargo_loaded_sequence_v1', JSON.stringify(state.sequence_data || loadedSequence));
                 localStorage.setItem('cargo_manifest_text_v1', state.manifest_text || '');
+                if (state.pmc_layout) localStorage.setItem('cargo_pmc_layout_v1', JSON.stringify(state.pmc_layout));
+                if (state.manifest_versions) localStorage.setItem('cargo_manifest_versions_v1', JSON.stringify(state.manifest_versions));
+                if (Array.isArray(state.temp_positions)) localStorage.setItem('cargo_temp_positions_v1', JSON.stringify(state.temp_positions));
 
                 // localStorage 僅保留輕量 Metadata（移除 mirrorCargo 與大快照，避免主執行緒阻塞與 5MB 爆倉）
                 localStorage.setItem(REDUNDANCY_KEYS.mirrorMeta, JSON.stringify(metaObj));
@@ -1745,8 +2203,10 @@
 
         function mergeCargoStates(localState, roomState) {
             const mergedCargo = JSON.parse(JSON.stringify(roomState.cargo_data || {}));
+            delete mergedCargo.__meta__;
             const localCargo = localState.cargo_data || {};
             Object.keys(localCargo).forEach(slotId => {
+                if (slotId === '__meta__') return;
                 const lItem = localCargo[slotId];
                 const rItem = mergedCargo[slotId];
                 const lVal = (lItem && typeof lItem.v === 'string') ? lItem.v.trim() : '';
@@ -1791,12 +2251,21 @@
             const lLines = (localState.manifest_text || '').split('\n').map(s => s.trim()).filter(Boolean);
             const mergedManifest = Array.from(new Set([...lLines, ...rLines])).join('\n');
 
+            const mergedTemp = Array.from(new Set([
+                ...(Array.isArray(localState.temp_positions) ? localState.temp_positions : []),
+                ...(Array.isArray(roomState.temp_positions) ? roomState.temp_positions : []),
+                ...(roomState.cargo_data && roomState.cargo_data.__meta__ && Array.isArray(roomState.cargo_data.__meta__.tempPositions) ? roomState.cargo_data.__meta__.tempPositions : [])
+            ]));
+
             return {
                 show_full_pmc: localState.show_full_pmc,
                 cargo_data: mergedCargo,
                 locate_data: mergedLocate,
                 sequence_data: mergedSeq,
-                manifest_text: mergedManifest
+                manifest_text: mergedManifest,
+                pmc_layout: localState.pmc_layout || (roomState.cargo_data && roomState.cargo_data.__meta__ && roomState.cargo_data.__meta__.pmcLayout) || null,
+                manifest_versions: localState.manifest_versions || null,
+                temp_positions: mergedTemp
             };
         }
 
@@ -1848,20 +2317,20 @@
                 persistRedundantState(ctx.localState);
                 await broadcastFullState(true);
                 setSyncMessage(`已連線 ${ctx.roomId}：保留本地數據並同步至房間！`);
-                showRedundancyToast('✅ 已保留本地抄板數據並同步至房間！');
+                showRedundancyToast('已保留本地抄板數據並同步至房間！');
             } else if (choice === 'room') {
                 applyRemotePayload(ctx.roomData, { replace: true, adoptDisplay: true });
                 persistRedundantState(captureCurrentLocalState());
                 await broadcastFullState(true);
                 setSyncMessage(`已連線 ${ctx.roomId}：已載入原有房間數據（本地數據已備份於保險箱）`);
-                showRedundancyToast('☁️ 已載入原有房間數據（本地版本已存於「備份」隨時可還原）');
+                showRedundancyToast('已載入原有房間數據（本地版本已存於「備份」隨時可還原）');
             } else if (choice === 'merge') {
                 const merged = mergeCargoStates(ctx.localState, ctx.roomState);
                 applyRemotePayload(merged, { replace: true, adoptDisplay: false });
                 persistRedundantState(captureCurrentLocalState());
                 await broadcastFullState(true);
                 setSyncMessage(`已連線 ${ctx.roomId}：已完成本地與房間數據智能合併！`);
-                showRedundancyToast('🔀 已合併本地與原有房間數據並同步！');
+                showRedundancyToast('已合併本地與原有房間數據並同步！');
             }
         }
 
@@ -1912,23 +2381,23 @@
             const l1 = document.getElementById('vaultLayer1');
             const l2 = document.getElementById('vaultLayer2');
             const l3 = document.getElementById('vaultLayer3');
-            if (l1) l1.innerHTML = `1. 主存儲<br>✅ ${cStats.pmcCount} 板 / 艙單 ${cStats.manifestCount}`;
+            if (l1) l1.innerHTML = `1. 主存儲<br> ${cStats.pmcCount} 板 / 艙單 ${cStats.manifestCount}`;
             if (l2) {
                 if (meta && meta.hash) {
                     l2.className = 'vault-layer-box';
-                    l2.innerHTML = `2. 輕量校驗碼<br>✅ #${meta.hash.slice(0, 6)}`;
+                    l2.innerHTML = `2. 輕量校驗碼<br> #${meta.hash.slice(0, 6)}`;
                 } else {
                     l2.className = 'vault-layer-box warn';
-                    l2.innerHTML = `2. 輕量校驗碼<br>⏳ 待寫入`;
+                    l2.innerHTML = `2. 輕量校驗碼<br>待寫入`;
                 }
             }
             if (l3) {
                 if (idbRec && idbRec.state) {
                     l3.className = 'vault-layer-box';
-                    l3.innerHTML = `3. 離線庫(IDB)<br>✅ ${iStats.pmcCount} 板已保護`;
+                    l3.innerHTML = `3. 離線庫(IDB)<br> ${iStats.pmcCount} 板已保護`;
                 } else {
                     l3.className = 'vault-layer-box warn';
-                    l3.innerHTML = `3. 離線庫(IDB)<br>⏳ 待首次寫入`;
+                    l3.innerHTML = `3. 離線庫(IDB)<br>待首次寫入`;
                 }
             }
 
@@ -2147,7 +2616,67 @@
 
         let locLayouts = JSON.parse(JSON.stringify(defaultLocLayouts));
         let currentDynamicPositions = [];
+        let currentDynamicMainPositions = [];
         let loadedSequence = { '74Y': [], '74N': [], '333': [], '76F': [], '77F': [], '智能': [] };
+
+        /* === v133 小地圖/抄板自定義行列、版本對比、臨時板位、2位數字板位規範 === */
+        const DEFAULT_PMC_LAYOUT_CONFIG = {
+            noseLeft: [
+                { name: 'L3', count: 6 },
+                { name: 'L2', count: 6 },
+                { name: 'L1', count: 6 }
+            ],
+            noseRight: [
+                { name: 'R1', count: 6 },
+                { name: 'R2', count: 6 },
+                { name: 'R3', count: 6 }
+            ],
+            frontLeft: [
+                { name: 'C', count: 6 },
+                { name: 'B', count: 6 },
+                { name: 'A', count: 6 }
+            ],
+            frontRight: [
+                { name: 'X', count: 6 },
+                { name: 'Y', count: 6 },
+                { name: 'Z', count: 6 }
+            ],
+            rearLeft: [
+                { name: '11', count: 6 },
+                { name: '21', count: 6 },
+                { name: '31', count: 6 }
+            ],
+            rearRight: [
+                { name: '51', count: 6 },
+                { name: '61', count: 6 },
+                { name: '71', count: 6 }
+            ]
+        };
+        const PMC_ZONE_META = [
+            { key: 'noseLeft', title: '左紅白格（直列）', isRear: false },
+            { key: 'noseRight', title: '右紅白格（直列）', isRear: false },
+            { key: 'frontLeft', title: '左翼（直列）', isRear: false },
+            { key: 'frontRight', title: '右翼（直列）', isRear: false },
+            { key: 'rearLeft', title: '左後（橫排）', isRear: true },
+            { key: 'rearRight', title: '右後（橫排）', isRear: true }
+        ];
+        let pmcLayoutConfig = JSON.parse(JSON.stringify(DEFAULT_PMC_LAYOUT_CONFIG));
+
+        let manifestVersionState = {
+            currentVersion: 'V1',
+            compareVersion: '',
+            dismissedDiffKey: '',
+            versions: {}
+        };
+        let modalOpenManifestSnapshot = null;
+        let currentManifestDiff = null;
+        let tempAddedPositions = new Set();
+
+        const ULD_TYPE_WORDS = new Set([
+            'PMC', 'PAG', 'PAJ', 'PLA', 'P1P', 'P6P', 'PQP', 'PGA',
+            'AKE', 'AKH', 'AKN', 'AKW', 'ALP', 'AMJ', 'AAP', 'AVA',
+            'DPE', 'DQF', 'FLA', 'FQA', 'LD3', 'LD7', 'ULD', 'PCS', 'POS', 'TEMP'
+        ]);
 
          const cSlotCache = new Map();
 const lSlotCache = new Map();
@@ -2174,6 +2703,9 @@ function refreshLSlotCache() {
                 }
                 loadSavedFontScale();
                 updatePMCFormatUI();
+                loadSavedPmcLayoutConfig();
+                loadSavedManifestVersions();
+                loadSavedTempPositions();
                 buildCargoTracker();
                 buildLocateMaps();
                 loadAllSavedData();
@@ -2211,47 +2743,97 @@ function refreshLSlotCache() {
             });
         }
 
-        /* === 小地圖開啟、即時資訊計算與一鍵跳轉 === */
-        function openMiniMapModal() {
-            const laneKeys = ['L3', 'L2', 'L1', 'R1', 'R2', 'R3', 'C', 'B', 'A', 'X', 'Y', 'Z'];
-            const rowKeys = ['11', '21', '31', '51', '61', '71'];
+        /* === 小地圖、抄板區自定義行列工具 === */
+        function sanitizePmcLayoutConfig(raw) {
+            const base = JSON.parse(JSON.stringify(DEFAULT_PMC_LAYOUT_CONFIG));
+            if (!raw || typeof raw !== 'object') return base;
+            const out = {};
+            PMC_ZONE_META.forEach(({ key }) => {
+                const arr = Array.isArray(raw[key]) ? raw[key] : base[key];
+                out[key] = arr
+                    .map(item => {
+                        if (!item || typeof item !== 'object') return null;
+                        const name = String(item.name || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                        if (!name) return null;
+                        const count = Math.max(1, Math.min(12, parseInt(item.count, 10) || 6));
+                        return { name, count };
+                    })
+                    .filter(Boolean);
+            });
+            return out;
+        }
+
+        function loadSavedPmcLayoutConfig() {
+            try {
+                const raw = localStorage.getItem('cargo_pmc_layout_v1');
+                if (raw) pmcLayoutConfig = sanitizePmcLayoutConfig(JSON.parse(raw));
+            } catch (e) {
+                pmcLayoutConfig = JSON.parse(JSON.stringify(DEFAULT_PMC_LAYOUT_CONFIG));
+            }
+        }
+
+        function getSlotIdsForLaneItem(item, isRear) {
+            const name = String(item.name || '').trim().toUpperCase();
+            const count = Math.max(1, Math.min(12, parseInt(item.count, 10) || 6));
+            const ids = [];
+            if (isRear && /^\d+$/.test(name)) {
+                const start = parseInt(name, 10);
+                for (let i = 0; i < count; i++) ids.push(String(start + i));
+            } else {
+                for (let i = 1; i <= count; i++) ids.push(`${name}${i}`);
+            }
+            return ids;
+        }
+
+        function getRearRowTag(item) {
+            const name = String(item.name || '').trim().toUpperCase();
+            if (/^\d+$/.test(name)) {
+                if (name.length >= 2 && name.endsWith('1')) return `${name.slice(0, -1)}X`;
+                return name;
+            }
+            return name;
+        }
+
+        function renderMiniMapBoard() {
             let totalFilled = 0;
             let totalLoaded = 0;
 
-            const updateChipStat = (key, slotIds) => {
-                let filled = 0;
-                let loaded = 0;
-                slotIds.forEach(id => {
-                    const slot = document.querySelector(`.c-slot[data-id="${id}"]`);
-                    if (!slot) return;
-                    const val = (slot.querySelector('input')?.value || '').trim();
-                    const isLoaded = slot.classList.contains('loaded');
-                    if (val) filled++;
-                    if (isLoaded) loaded++;
+            PMC_ZONE_META.forEach(({ key, isRear }) => {
+                const container = document.getElementById(`mm-zone-${key}`);
+                if (!container) return;
+                const items = pmcLayoutConfig[key] || [];
+                if (items.length === 0) {
+                    container.innerHTML = '<div style="font-size:10px;color:#95a5a6;text-align:center;width:100%;padding:4px 0;">（無）</div>';
+                    return;
+                }
+                let html = '';
+                items.forEach((item, idx) => {
+                    const slotIds = getSlotIdsForLaneItem(item, isRear);
+                    let filled = 0;
+                    let loaded = 0;
+                    slotIds.forEach(id => {
+                        const cached = cSlotCache.get(id);
+                        const slot = cached ? cached.el : document.querySelector(`.c-slot[data-id="${id}"]`);
+                        if (!slot) return;
+                        const val = (slot.querySelector('input')?.value || '').trim();
+                        if (val) filled++;
+                        if (slot.classList.contains('loaded')) loaded++;
+                    });
+                    totalFilled += filled;
+                    totalLoaded += loaded;
+
+                    const totalCount = slotIds.length;
+                    const statText = loaded > 0 ? `${filled}/${totalCount} (✓${loaded})` : `${filled}/${totalCount}`;
+                    const stateCls = (filled > 0 && loaded >= filled) ? 'all-loaded' : (filled > 0 ? 'has-cargo' : '');
+                    const rowCls = isRear ? 'minimap-row-chip' : '';
+                    html += `
+                        <div class="minimap-chip ${rowCls} ${stateCls}" onclick="jumpToPmcArea('${key}', ${idx})">
+                            <span class="minimap-chip-name">${item.name}行</span>
+                            <span class="minimap-chip-stat">${statText}</span>
+                        </div>
+                    `;
                 });
-                totalFilled += filled;
-                totalLoaded += loaded;
-
-                const chip = document.getElementById(`mm-chip-${key}`);
-                const statEl = document.getElementById(`mm-stat-${key}`);
-                if (statEl) {
-                    statEl.textContent = loaded > 0 ? `${filled}/6 (✓${loaded})` : `${filled}/6`;
-                }
-                if (chip) {
-                    chip.classList.toggle('has-cargo', filled > 0 && loaded < filled);
-                    chip.classList.toggle('all-loaded', filled > 0 && loaded >= filled);
-                }
-            };
-
-            laneKeys.forEach(lane => {
-                const ids = [1, 2, 3, 4, 5, 6].map(n => `${lane}${n}`);
-                updateChipStat(lane, ids);
-            });
-
-            rowKeys.forEach(startStr => {
-                const startNum = parseInt(startStr, 10);
-                const ids = [0, 1, 2, 3, 4, 5].map(offset => String(startNum + offset));
-                updateChipStat(startStr, ids);
+                container.innerHTML = html;
             });
 
             const summaryBar = document.getElementById('miniMapSummaryBar');
@@ -2259,6 +2841,15 @@ function refreshLSlotCache() {
                 summaryBar.textContent = `全場已抄入：${totalFilled} 板 ｜ 已裝載：${totalLoaded} 板（點擊任一行可快速跳轉）`;
             }
 
+            const customBtn = document.getElementById('openCustomPmcLayoutBtn');
+            if (customBtn) {
+                customBtn.style.display = (syncRole === 'viewer') ? 'none' : 'block';
+            }
+        }
+
+        /* === 小地圖開啟、即時資訊計算與一鍵跳轉 === */
+        function openMiniMapModal() {
+            renderMiniMapBoard();
             document.getElementById('miniMapModal').style.display = 'flex';
         }
 
@@ -2266,30 +2857,32 @@ function refreshLSlotCache() {
             document.getElementById('miniMapModal').style.display = 'none';
         }
 
-        function jumpToPmcArea(type, key) {
+        function jumpToPmcArea(zoneKey, laneIdx) {
             closeMiniMapModal();
+            const sectionMap = {
+                noseLeft: 'sec-nose',
+                noseRight: 'sec-nose',
+                frontLeft: 'sec-front',
+                frontRight: 'sec-front',
+                rearLeft: 'sec-rear-left',
+                rearRight: 'sec-rear-right'
+            };
+            const sectionId = sectionMap[zoneKey];
+            const section = sectionId ? document.getElementById(sectionId) : null;
+            if (section) section.classList.remove('collapsed');
+
+            const isRear = zoneKey === 'rearLeft' || zoneKey === 'rearRight';
+            const item = (pmcLayoutConfig[zoneKey] || [])[laneIdx];
+            if (!item) return;
+            const slotIds = getSlotIdsForLaneItem(item, isRear);
+            const firstId = slotIds[0];
+            if (!firstId) return;
+
+            const firstSlot = document.querySelector(`.c-slot[data-id="${firstId}"]`);
             let targetEl = null;
-
-            if (type === 'lane') {
-                const sectionId = ['L3', 'L2', 'L1', 'R1', 'R2', 'R3'].includes(key) ? 'sec-nose' : 'sec-front';
-                const section = document.getElementById(sectionId);
-                if (section) section.classList.remove('collapsed');
-
-                const firstSlot = document.querySelector(`.c-slot[data-id="${key}1"]`);
-                if (firstSlot) {
-                    targetEl = firstSlot.closest('.lane-column');
-                    if (targetEl) targetEl.classList.remove('collapsed');
-                }
-            } else if (type === 'row') {
-                const sectionId = ['11', '21', '31'].includes(key) ? 'sec-rear-left' : 'sec-rear-right';
-                const section = document.getElementById(sectionId);
-                if (section) section.classList.remove('collapsed');
-
-                const firstSlot = document.querySelector(`.c-slot[data-id="${key}"]`);
-                if (firstSlot) {
-                    targetEl = firstSlot.closest('.rear-row-wrapper');
-                    if (targetEl) targetEl.classList.remove('collapsed');
-                }
+            if (firstSlot) {
+                targetEl = firstSlot.closest(isRear ? '.rear-row-wrapper' : '.lane-column');
+                if (targetEl) targetEl.classList.remove('collapsed');
             }
 
             if (targetEl) {
@@ -2299,6 +2892,175 @@ function refreshLSlotCache() {
                 targetEl.classList.add('lane-jump-highlight');
                 setTimeout(() => targetEl.classList.remove('lane-jump-highlight'), 1800);
             }
+        }
+
+        /* === 自定義小地圖與 view-PMC 行列編輯器 === */
+        function computePreviewRange(name, count, isRear) {
+            const clean = String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (!clean) return '無效名稱';
+            const ids = getSlotIdsForLaneItem({ name: clean, count }, isRear);
+            return ids.length > 1 ? `${ids[0]}~${ids[ids.length - 1]}` : ids[0];
+        }
+
+        function buildCustomLaneRowHTML(zoneKey, item, origIdx, isRear) {
+            const preview = computePreviewRange(item.name, item.count, isRear);
+            const origAttr = (origIdx !== null && origIdx !== undefined) ? `data-orig-zone="${zoneKey}" data-orig-idx="${origIdx}"` : '';
+            return `
+                <div class="custom-lane-row" ${origAttr}>
+                    <input type="text" class="custom-lane-input" maxlength="6" value="${item.name}" placeholder="名稱" oninput="updateCustomLaneRowPreview(this, ${isRear})">
+                    <input type="number" class="custom-count-input" min="1" max="12" value="${item.count}" oninput="updateCustomLaneRowPreview(this, ${isRear})">
+                    <span style="font-size:11px; color:#636e72;">格</span>
+                    <span class="custom-slot-preview">${preview}</span>
+                    <button type="button" class="custom-del-lane-btn" onclick="this.parentElement.remove()" title="刪除此行">✕</button>
+                </div>
+            `;
+        }
+
+        function updateCustomLaneRowPreview(inputEl, isRear) {
+            const row = inputEl.closest('.custom-lane-row');
+            if (!row) return;
+            const nameVal = row.querySelector('.custom-lane-input').value;
+            const countVal = parseInt(row.querySelector('.custom-count-input').value, 10) || 6;
+            const previewEl = row.querySelector('.custom-slot-preview');
+            if (previewEl) previewEl.textContent = computePreviewRange(nameVal, countVal, isRear);
+        }
+
+        function renderCustomPmcLayoutEditor(configToRender) {
+            const container = document.getElementById('customPmcZonesContainer');
+            if (!container) return;
+            container.innerHTML = PMC_ZONE_META.map(({ key, title, isRear }) => {
+                const items = configToRender[key] || [];
+                const rowsHtml = items.map((item, idx) => buildCustomLaneRowHTML(key, item, idx, isRear)).join('');
+                return `
+                    <div class="custom-zone-card" data-zone="${key}" data-rear="${isRear ? '1' : '0'}">
+                        <div class="custom-zone-head">
+                            <span>${title}</span>
+                            <button type="button" class="custom-add-lane-btn" onclick="addCustomLaneRow('${key}', ${isRear})">＋ 新增一列</button>
+                        </div>
+                        <div class="custom-lane-list" id="custom-list-${key}">
+                            ${rowsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addCustomLaneRow(zoneKey, isRear) {
+            const list = document.getElementById(`custom-list-${zoneKey}`);
+            if (!list) return;
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = buildCustomLaneRowHTML(zoneKey, { name: '', count: 6 }, null, isRear).trim();
+            const newRow = tempDiv.firstElementChild;
+            list.appendChild(newRow);
+            const inp = newRow.querySelector('.custom-lane-input');
+            if (inp) inp.focus();
+        }
+
+        function openCustomPmcLayoutModal() {
+            if (syncRole === 'viewer') return;
+            renderCustomPmcLayoutEditor(pmcLayoutConfig);
+            document.getElementById('customPmcLayoutModal').style.display = 'flex';
+        }
+
+        function closeCustomPmcLayoutModal() {
+            document.getElementById('customPmcLayoutModal').style.display = 'none';
+        }
+
+        function resetCustomPmcLayoutEditor() {
+            if (!confirm('確定將行列恢復為系統預設設定？（現有格內資料將依對應位置遷移）')) return;
+            renderCustomPmcLayoutEditor(DEFAULT_PMC_LAYOUT_CONFIG);
+        }
+
+        function applyCustomPmcLayout() {
+            if (syncRole === 'viewer') return;
+            const newConfig = {};
+            const allNewSlotIds = new Set();
+            const migrations = []; // { oldZone, oldIdx, newIds }
+
+            for (const { key, title, isRear } of PMC_ZONE_META) {
+                const list = document.getElementById(`custom-list-${key}`);
+                const rows = list ? Array.from(list.querySelectorAll('.custom-lane-row')) : [];
+                newConfig[key] = [];
+
+                for (const row of rows) {
+                    const nameRaw = row.querySelector('.custom-lane-input').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    const countRaw = parseInt(row.querySelector('.custom-count-input').value, 10);
+                    if (!nameRaw) {
+                        alert(`「${title}」中有空白名稱的行列，請填寫名稱或刪除該列。`);
+                        return;
+                    }
+                    const count = isNaN(countRaw) ? 6 : Math.max(1, Math.min(12, countRaw));
+                    const ids = getSlotIdsForLaneItem({ name: nameRaw, count }, isRear);
+                    for (const sid of ids) {
+                        if (isNumericPositionExceeding2Digits(sid)) {
+                            alert(`版位「${sid}」超過兩位純數字上限（最多2位數，如 11P、12P、25P），請修改「${nameRaw}」。`);
+                            return;
+                        }
+                        if (allNewSlotIds.has(sid)) {
+                            alert(`版位編號「${sid}」重複（來自「${nameRaw}」），請使用不重複的行列名稱。`);
+                            return;
+                        }
+                        allNewSlotIds.add(sid);
+                    }
+                    const newItem = { name: nameRaw, count };
+                    newConfig[key].push(newItem);
+
+                    const origZone = row.dataset.origZone;
+                    const origIdx = row.dataset.origIdx !== undefined ? parseInt(row.dataset.origIdx, 10) : -1;
+                    if (origZone && origIdx >= 0) {
+                        migrations.push({ origZone, origIdx, newIds: ids });
+                    }
+                }
+            }
+
+            // 先快照目前每個格子的資料，按原來 (zone, laneIdx, slotIdx) 無損遷移到新 ID
+            const currentCargoMap = {};
+            document.querySelectorAll('.c-slot').forEach(slot => {
+                const inp = slot.querySelector('input');
+                currentCargoMap[slot.dataset.id] = {
+                    v: inp ? inp.value : '',
+                    l: slot.classList.contains('loaded'),
+                    r: slot.classList.contains('bd-red')
+                };
+            });
+
+            const migratedCargoData = {};
+            migrations.forEach(({ origZone, origIdx, newIds }) => {
+                const isRearOrig = origZone === 'rearLeft' || origZone === 'rearRight';
+                const oldItem = (pmcLayoutConfig[origZone] || [])[origIdx];
+                if (!oldItem) return;
+                const oldIds = getSlotIdsForLaneItem(oldItem, isRearOrig);
+                const len = Math.min(oldIds.length, newIds.length);
+                for (let i = 0; i < len; i++) {
+                    const data = currentCargoMap[oldIds[i]];
+                    if (data && (data.v || data.l || data.r)) {
+                        migratedCargoData[newIds[i]] = data;
+                    }
+                }
+            });
+
+            pmcLayoutConfig = newConfig;
+            localStorage.setItem('cargo_pmc_layout_v1', JSON.stringify(pmcLayoutConfig));
+            localStorage.setItem('cargo_v8_9', JSON.stringify(migratedCargoData));
+
+            buildCargoTracker();
+            Object.keys(migratedCargoData).forEach(id => {
+                const cached = cSlotCache.get(id);
+                if (cached) {
+                    cached.input.value = migratedCargoData[id].v || '';
+                    cached.el.classList.toggle('loaded', !!migratedCargoData[id].l);
+                    cached.el.classList.toggle('bd-red', !!migratedCargoData[id].r);
+                    updateSlotColor(cached.el, cached.input.value);
+                }
+            });
+
+            saveCargo();
+            processManifest(true);
+            closeCustomPmcLayoutModal();
+            if (document.getElementById('miniMapModal').style.display === 'flex') {
+                renderMiniMapBoard();
+            }
+            showRedundancyToast('✅ 已更新小地圖與抄板區行列！', 2800);
         }
 
         /* === [新增功能 3] 離線網路狀態偵測與自動補傳 === */
@@ -2565,12 +3327,15 @@ function refreshLSlotCache() {
                     if (readError) throw new Error(`讀取房間失敗：${readError.message}`);
 
                     if (!existing) {
+                        const initCargoWithMeta = Object.assign({}, preSyncLocalState.cargo_data, {
+                            __meta__: buildSyncMetaPayload()
+                        });
                         const initPayload = {
                             room_id: roomId,
                             passcode: passcode,
                             current_view: '智能',
                             show_full_pmc: showFullPMC,
-                            cargo_data: preSyncLocalState.cargo_data,
+                            cargo_data: initCargoWithMeta,
                             locate_data: preSyncLocalState.locate_data,
                             sequence_data: preSyncLocalState.sequence_data,
                             manifest_text: preSyncLocalState.manifest_text,
@@ -3053,10 +3818,14 @@ function refreshLSlotCache() {
                 return;
             }
 
+            const syncCargoData = JSON.parse(localStorage.getItem('cargo_v8_9') || '{}');
+            if (syncCargoData && typeof syncCargoData === 'object') {
+                syncCargoData.__meta__ = buildSyncMetaPayload();
+            }
             const payload = {
                 room_id: currentRoomId,
                 show_full_pmc: showFullPMC,
-                cargo_data: JSON.parse(localStorage.getItem('cargo_v8_9') || '{}'),
+                cargo_data: syncCargoData,
                 locate_data: JSON.parse(localStorage.getItem('cargo_v3_status_v2') || '{}'),
                 sequence_data: loadedSequence,
                 manifest_text: localStorage.getItem('cargo_manifest_text_v1') || '',
@@ -3136,16 +3905,58 @@ function refreshLSlotCache() {
                     });
                     document.querySelectorAll('.l-slot').forEach(slot => slot.classList.remove('loaded', 'bd-red'));
                 }
+                if (data.pmc_layout) {
+                    pmcLayoutConfig = sanitizePmcLayoutConfig(data.pmc_layout);
+                    localStorage.setItem('cargo_pmc_layout_v1', JSON.stringify(pmcLayoutConfig));
+                    buildCargoTracker();
+                }
+                if (data.manifest_versions && typeof data.manifest_versions === 'object') {
+                    manifestVersionState = Object.assign({ currentVersion: 'V1', compareVersion: '', dismissedDiffKey: '', versions: {} }, data.manifest_versions);
+                    localStorage.setItem('cargo_manifest_versions_v1', JSON.stringify(manifestVersionState));
+                }
+                if (Array.isArray(data.temp_positions)) {
+                    tempAddedPositions = new Set(data.temp_positions.map(p => normalizeNumericCargoPosition(String(p))).filter(p => p && !isNumericPositionExceeding2Digits(p)));
+                    localStorage.setItem('cargo_temp_positions_v1', JSON.stringify(Array.from(tempAddedPositions)));
+                }
                 if (data.cargo_data) {
-                    localStorage.setItem('cargo_v8_9', JSON.stringify(data.cargo_data));
-                    Object.keys(data.cargo_data).forEach(id => {
+                    const meta = data.cargo_data.__meta__;
+                    if (meta && typeof meta === 'object') {
+                        if (meta.pmcLayout && !data.pmc_layout) {
+                            const nextLayout = sanitizePmcLayoutConfig(meta.pmcLayout);
+                            if (JSON.stringify(nextLayout) !== JSON.stringify(pmcLayoutConfig)) {
+                                pmcLayoutConfig = nextLayout;
+                                localStorage.setItem('cargo_pmc_layout_v1', JSON.stringify(pmcLayoutConfig));
+                                buildCargoTracker();
+                            }
+                        }
+                        if (Array.isArray(meta.tempPositions) && !data.temp_positions) {
+                            tempAddedPositions = new Set(meta.tempPositions.map(p => normalizeNumericCargoPosition(String(p))).filter(p => p && !isNumericPositionExceeding2Digits(p)));
+                            localStorage.setItem('cargo_temp_positions_v1', JSON.stringify(Array.from(tempAddedPositions)));
+                        }
+                        if (meta.manifestVersion && !data.manifest_versions) {
+                            manifestVersionState.currentVersion = meta.manifestVersion;
+                            manifestVersionState.compareVersion = meta.compareVersion || '';
+                            manifestVersionState.dismissedDiffKey = meta.dismissedDiffKey || '';
+                            if (meta.compareVersion && typeof meta.baselineManifestText === 'string') {
+                                manifestVersionState.versions[meta.compareVersion] = {
+                                    text: meta.baselineManifestText,
+                                    updatedAt: Date.now()
+                                };
+                            }
+                            localStorage.setItem('cargo_manifest_versions_v1', JSON.stringify(manifestVersionState));
+                        }
+                    }
+                    const cleanCargoData = Object.assign({}, data.cargo_data);
+                    delete cleanCargoData.__meta__;
+                    localStorage.setItem('cargo_v8_9', JSON.stringify(cleanCargoData));
+                    Object.keys(cleanCargoData).forEach(id => {
                         const slot = document.querySelector(`.c-slot[data-id="${id}"]`);
-                        if (slot) {
+                        if (slot && cleanCargoData[id]) {
                             const input = slot.querySelector('input');
-                            if (input) input.value = data.cargo_data[id].v || '';
-                            slot.classList.toggle('loaded', !!data.cargo_data[id].l);
-                            slot.classList.toggle('bd-red', !!data.cargo_data[id].r);
-                            updateSlotColor(slot, data.cargo_data[id].v);
+                            if (input) input.value = cleanCargoData[id].v || '';
+                            slot.classList.toggle('loaded', !!cleanCargoData[id].l);
+                            slot.classList.toggle('bd-red', !!cleanCargoData[id].r);
+                            updateSlotColor(slot, cleanCargoData[id].v);
                         }
                     });
                 }
@@ -3366,46 +4177,62 @@ function refreshLSlotCache() {
         function toggleSection(el) { el.parentElement.classList.toggle('collapsed'); }
         function toggleLane(el) { el.parentElement.classList.toggle('collapsed'); }
 
+        function renderCSlotHTML(id) {
+            return `<div class="c-slot" data-id="${id}" draggable="true"><span class="slot-id">${id}</span><span class="pmc-loc-tag"></span><span class="pmc-diff-tag"></span><input class="pmc-input" autocomplete="off" inputmode="decimal" placeholder="-"></div>`;
+        }
+
         function buildCargoTracker() {
-            const makeLane = (lanes, target) => {
+            const makeLaneGroup = (leftLanes, rightLanes, target) => {
                 let h = '';
-                lanes.forEach((l, i) => {
-                    h += `<div class="lane-column"><div class="lane-tag" onclick="toggleLane(this)">${l}</div>`;
-                    for(let j=1; j<=6; j++) h += `<div class="c-slot" data-id="${l}${j}" draggable="true"><span class="slot-id">${l}${j}</span><span class="pmc-loc-tag"></span><input class="pmc-input" autocomplete="off" inputmode="decimal" placeholder="-"></div>`;
+                leftLanes.forEach(item => {
+                    const ids = getSlotIdsForLaneItem(item, false);
+                    h += `<div class="lane-column"><div class="lane-tag" onclick="toggleLane(this)">${item.name}</div>`;
+                    ids.forEach(id => { h += renderCSlotHTML(id); });
                     h += '</div>';
-                    if(i === 2) h += '<div class="center-divider"></div>';
+                });
+                h += '<div class="center-divider"></div>';
+                rightLanes.forEach(item => {
+                    const ids = getSlotIdsForLaneItem(item, false);
+                    h += `<div class="lane-column"><div class="lane-tag" onclick="toggleLane(this)">${item.name}</div>`;
+                    ids.forEach(id => { h += renderCSlotHTML(id); });
+                    h += '</div>';
                 });
                 const elem = document.getElementById(target);
-                if(elem) elem.innerHTML = h;
+                if (elem) elem.innerHTML = h;
             };
-            makeLane(['L3','L2','L1','R1','R2','R3'], 'nose-area');
-            makeLane(['C','B','A','X','Y','Z'], 'front-area');
 
-            let rl = ''; ['11','21','31'].forEach(s => {
-                const isCollapsed = (s === '31') ? ' collapsed' : '';
-                rl += `<div class="rear-row-wrapper${isCollapsed}"><div class="row-tag-top" onclick="this.parentElement.classList.toggle('collapsed')">${s.charAt(0)}X</div><div class="horizontal-row">`;
-                for(let i=0; i<6; i++) {
-                    let id = (parseInt(s)+i).toString();
-                    rl += `<div class="c-slot" data-id="${id}" draggable="true"><span class="slot-id">${id}</span><span class="pmc-loc-tag"></span><input class="pmc-input" autocomplete="off" inputmode="decimal" placeholder="-"></div>`;
+            makeLaneGroup(pmcLayoutConfig.noseLeft || [], pmcLayoutConfig.noseRight || [], 'nose-area');
+            makeLaneGroup(pmcLayoutConfig.frontLeft || [], pmcLayoutConfig.frontRight || [], 'front-area');
+
+            const buildRearArea = (items, targetId, sectionId, baseTitle) => {
+                let html = '';
+                items.forEach((item, idx) => {
+                    const isCollapsed = (idx === 2 && items.length >= 3) ? ' collapsed' : '';
+                    const rowTag = getRearRowTag(item);
+                    const ids = getSlotIdsForLaneItem(item, true);
+                    html += `<div class="rear-row-wrapper${isCollapsed}"><div class="row-tag-top" onclick="this.parentElement.classList.toggle('collapsed')">${rowTag}</div><div class="horizontal-row">`;
+                    ids.forEach(id => { html += renderCSlotHTML(id); });
+                    html += '</div></div>';
+                });
+                const elem = document.getElementById(targetId);
+                if (elem) elem.innerHTML = html;
+
+                const secTitle = document.querySelector(`#${sectionId} .section-title`);
+                if (secTitle) {
+                    if (items.length > 0) {
+                        const first = items[0].name;
+                        const last = items[items.length - 1].name;
+                        secTitle.textContent = items.length > 1 ? `${baseTitle} (${first}-${last})` : `${baseTitle} (${first})`;
+                    } else {
+                        secTitle.textContent = baseTitle;
+                    }
                 }
-                rl += '</div></div>';
-            });
-            const elemRL = document.getElementById('rear-left-area');
-            if(elemRL) elemRL.innerHTML = rl;
+            };
 
-            let rr = ''; ['51','61','71'].forEach(s => {
-                const isCollapsed = (s === '71') ? ' collapsed' : '';
-                rr += `<div class="rear-row-wrapper${isCollapsed}"><div class="row-tag-top" onclick="this.parentElement.classList.toggle('collapsed')">${s.charAt(0)}X</div><div class="horizontal-row">`;
-                for(let i=0; i<6; i++) {
-                    let id = (parseInt(s)+i).toString();
-                    rr += `<div class="c-slot" data-id="${id}" draggable="true"><span class="slot-id">${id}</span><span class="pmc-loc-tag"></span><input class="pmc-input" autocomplete="off" inputmode="decimal" placeholder="-"></div>`;
-                }
-                rr += '</div></div>';
-            });
-            const elemRR = document.getElementById('rear-right-area');
-            if(elemRR) elemRR.innerHTML = rr;
+            buildRearArea(pmcLayoutConfig.rearLeft || [], 'rear-left-area', 'sec-rear-left', '左後');
+            buildRearArea(pmcLayoutConfig.rearRight || [], 'rear-right-area', 'sec-rear-right', '右後');
 
-         refreshCSlotCache();
+            refreshCSlotCache();
             bindCargoEvents();
         }
 
@@ -3457,7 +4284,7 @@ function refreshLSlotCache() {
         }
 
         function swapCargo(id1, id2) {
-            const s1 = document.querySelector(`[data-id="${id1}"]`), s2 = document.querySelector(`[data-id="${id2}"]`);
+            const s1 = document.querySelector(`.c-slot[data-id="${id1}"]`), s2 = document.querySelector(`.c-slot[data-id="${id2}"]`);
             if(!s1 || !s2) return;
             const i1 = s1.querySelector('input'), i2 = s2.querySelector('input');
             const v1 = i1.value, v2 = i2.value; i1.value = v2; i2.value = v1;
@@ -3500,7 +4327,10 @@ function refreshLSlotCache() {
         }
 
         function renderSlotHTML(id, ac) {
-            return `<div class="l-slot ${doorPositions[ac] && doorPositions[ac].includes(id)?'is-door':''} ${/^[A-Z]{3}$/.test(id)?'is-20ft':''}" data-acid="${ac}-${id}" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-seq-badge"></span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span></div>`;
+            const isDoor = doorPositions[ac] && doorPositions[ac].includes(id);
+            const is20ft = /^[A-Z]{3}$/.test(id) && !tempAddedPositions.has(id);
+            const isTemp = tempAddedPositions.has(id) ? 'is-temp-slot' : '';
+            return `<div class="l-slot ${isDoor ? 'is-door' : ''} ${is20ft ? 'is-20ft' : ''} ${isTemp}" data-acid="${ac}-${id}" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
         }
 
         function buildLocateMaps() {
@@ -3521,12 +4351,14 @@ function refreshLSlotCache() {
                 if(mainTarget) mainTarget.innerHTML = mH;
 
                 let lH = '';
+                let lowerDividerInserted = false;
                 locLayouts[ac].lower.forEach(sec => {
                     lH += '<div class="lower-group">';
                     sec.group.forEach(item => {
                         let checkId = Array.isArray(item) ? item[0] : item;
-                        if (String(checkId).startsWith('31')) {
+                        if (!lowerDividerInserted && /^31(?:[A-Z])?$/.test(String(checkId))) {
                             lH += '<div class="cabin-divider"></div>';
+                            lowerDividerInserted = true;
                         }
 
                         if(Array.isArray(item)) {
@@ -3581,7 +4413,7 @@ function refreshLSlotCache() {
 
             for (let i = 0; i < lines.length; i++) {
                 let lineUpper = lines[i].toUpperCase();
-                if (!lineUpper.match(/([A-Z]{3}\d{4,5}[A-Z0-9]*|\d{4,5})/)) continue;
+                if (!extractPMCToken(lineUpper)) continue;
                 let words = lineUpper.replace(/[^A-Z0-9\-]/g, ' ').split(/\s+/);
                 if (words.includes(pos1) && idx1 === -1) idx1 = i;
                 else if (words.includes(pos2) && idx2 === -1) idx2 = i;
@@ -3638,6 +4470,16 @@ function refreshLSlotCache() {
                 const lines = [` 板位：<span style="color:#d63031; font-size:25px;">${pos}</span>`];
                 if (pmcNum) lines.push(`貨板號碼：<span style="color:#d63031; font-size:25px;">${pmcNum}</span>`);
                 if (trackerId) lines.push(`抄板位置：<span style="color:#d63031; font-size:25px;">${trackerId}</span>`);
+                if (currentManifestDiff && currentManifestDiff.byPos && currentManifestDiff.byPos[pos]) {
+                    const d = currentManifestDiff.byPos[pos];
+                    if (d.type === 'added') {
+                        lines.push(`<span style="color:#00b894; font-size:13px;">🆕 版本新增${d.movedFrom ? `（原 ${d.movedFrom}）` : ''}</span>`);
+                    } else if (d.type === 'changed') {
+                        lines.push(`<span style="color:#e67e22; font-size:13px;">✏️ 版本變更：原 ${d.oldCode} → ${d.newCode}</span>`);
+                    } else if (d.type === 'removed') {
+                        lines.push(`<span style="color:#d63031; font-size:13px;">⚠️ 此板位在新版本已移除（原 ${d.oldCode}）</span>`);
+                    }
+                }
                 infoEl.innerHTML = lines.join('<br>');
             }
             if (actionBtn) {
@@ -3807,6 +4649,8 @@ function refreshLSlotCache() {
             localStorage.removeItem('cargo_manifest_text_v1');
             localStorage.removeItem('cargo_loaded_sequence_v1');
             localStorage.removeItem('cargo_v3_status_v2');
+            localStorage.removeItem('cargo_manifest_versions_v1');
+            localStorage.removeItem('cargo_temp_positions_v1');
             localStorage.removeItem(REDUNDANCY_KEYS.mirrorMeta);
             LEGACY_LOCALSTORAGE_KEYS.forEach(k => localStorage.removeItem(k));
             await writeIDBRecord({ id: 'latest_state', updatedAt: Date.now(), hash: '', meta: null, state: null });
@@ -3815,6 +4659,11 @@ function refreshLSlotCache() {
             latestFlash = { acid: null, startedAt: 0 };
             loadedSequence = { '74Y': [], '74N': [], '333': [], '76F': [], '77F': [], '智能': [] };
             currentDynamicPositions = [];
+            currentDynamicMainPositions = [];
+            tempAddedPositions = new Set();
+            manifestVersionState = { currentVersion: 'V1', compareVersion: '', dismissedDiffKey: '', versions: {} };
+            currentManifestDiff = null;
+            modalOpenManifestSnapshot = null;
             locLayouts = JSON.parse(JSON.stringify(defaultLocLayouts));
             buildLocateMaps();
 
@@ -3898,11 +4747,15 @@ function refreshLSlotCache() {
                 loadedSequence = Object.assign({ '74Y': [], '74N': [], '333': [], '76F': [], '77F': [], '智能': [] }, savedSeq);
             }
 
+            loadSavedManifestVersions();
+            loadSavedTempPositions();
             const savedManifest = localStorage.getItem('cargo_manifest_text_v1');
             if(savedManifest) {
                 const manifestBox = document.getElementById('manifestText');
                 if(manifestBox) manifestBox.value = savedManifest;
             }
+            syncVersionUIControls();
+            renderTempSlotChips();
             processManifest(true);
 
             const loc = JSON.parse(localStorage.getItem('cargo_v3_status_v2')) || {};
@@ -3938,6 +4791,554 @@ function refreshLSlotCache() {
             };
         }
 
+        /* === v133 版位驗證、純數字上限2位規範（100字頭三位數自動修正為兩位數）、版本自動對比與臨時新增板位核心 === */
+        function normalizeNumericCargoPosition(token) {
+            const upper = (token || '').toUpperCase().trim();
+            if (/^[A-Z]{3}\d{4,5}[A-Z0-9]*$/.test(upper) || /^\d{4,5}$/.test(upper)) {
+                return upper;
+            }
+            // 將 100 字頭的三位數字貨板位（如 111P、112P、125P、152）自動修正為兩位數字（11P、12P、25P、52）
+            const m100 = upper.match(/^1([1-9]\d)([A-Z]?)$/);
+            if (m100) {
+                return m100[1] + m100[2];
+            }
+            return upper;
+        }
+
+        function isNumericPositionExceeding2Digits(token) {
+            const upper = (token || '').toUpperCase().trim();
+            return /^\d{3,}[A-Z]*$/.test(upper);
+        }
+
+        function isValidNumericCargoPosition(token) {
+            const upper = (token || '').toUpperCase().trim();
+            // 純數字或數字+單字母貨板位（如 11P、12P、25P、52），不超過兩個數字
+            return /^[1-9]\d?[A-Z]?$/.test(upper);
+        }
+
+        function isValidTempNumericCargoPosition(token) {
+            const upper = (token || '').toUpperCase().trim();
+            return /^[1-9]\d?[A-Z]?$/.test(upper);
+        }
+
+        function isValidExtractedPosition(token, extraValidSet = null) {
+            const upper = normalizeNumericCargoPosition(token);
+            if (!upper || ULD_TYPE_WORDS.has(upper)) return false;
+            if (isNumericPositionExceeding2Digits(upper)) return false;
+            if (extraValidSet && extraValidSet.has(upper)) return true;
+            if (isValidNumericCargoPosition(upper)) return true;
+            if (/^[A-Z]{1,3}[0-9]{0,2}[LRC]?$/.test(upper)) return true;
+            return false;
+        }
+
+        function extractPMCToken(lineUpper) {
+            if (!lineUpper) return null;
+            const fullMatch = lineUpper.match(/\b[A-Z]{3}\d{4,5}[A-Z0-9]*\b/);
+            if (fullMatch) return fullMatch[0];
+            const numMatch = lineUpper.match(/\b\d{4,5}\b/);
+            return numMatch ? numMatch[0] : null;
+        }
+
+        function buildSyncMetaPayload() {
+            return {
+                pmcLayout: pmcLayoutConfig,
+                manifestVersion: manifestVersionState.currentVersion,
+                compareVersion: manifestVersionState.compareVersion,
+                baselineManifestText: getBaselineManifestText(),
+                tempPositions: Array.from(tempAddedPositions),
+                dismissedDiffKey: manifestVersionState.dismissedDiffKey || ''
+            };
+        }
+
+        function loadSavedManifestVersions() {
+            try {
+                const raw = localStorage.getItem('cargo_manifest_versions_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        manifestVersionState = {
+                            currentVersion: String(parsed.currentVersion || 'V1').toUpperCase(),
+                            compareVersion: String(parsed.compareVersion || '').toUpperCase(),
+                            dismissedDiffKey: String(parsed.dismissedDiffKey || ''),
+                            versions: (parsed.versions && typeof parsed.versions === 'object') ? parsed.versions : {}
+                        };
+                    }
+                }
+            } catch (e) {
+                manifestVersionState = { currentVersion: 'V1', compareVersion: '', dismissedDiffKey: '', versions: {} };
+            }
+        }
+
+        function saveManifestVersionsState() {
+            localStorage.setItem('cargo_manifest_versions_v1', JSON.stringify(manifestVersionState));
+        }
+
+        function loadSavedTempPositions() {
+            try {
+                const raw = localStorage.getItem('cargo_temp_positions_v1');
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) {
+                        tempAddedPositions = new Set(
+                            arr.map(p => normalizeNumericCargoPosition(String(p)))
+                               .filter(p => p && !isNumericPositionExceeding2Digits(p))
+                        );
+                    }
+                }
+            } catch (e) {
+                tempAddedPositions = new Set();
+            }
+        }
+
+        function saveTempPositionsState() {
+            localStorage.setItem('cargo_temp_positions_v1', JSON.stringify(Array.from(tempAddedPositions)));
+        }
+
+        function getBaselineManifestText() {
+            const cmpVer = manifestVersionState.compareVersion;
+            if (!cmpVer) return '';
+            const rec = manifestVersionState.versions && manifestVersionState.versions[cmpVer];
+            return rec && typeof rec.text === 'string' ? rec.text : '';
+        }
+
+        function syncVersionUIControls() {
+            const vInput = document.getElementById('manifestVersionInput');
+            if (vInput) vInput.value = manifestVersionState.currentVersion || 'V1';
+
+            const sel = document.getElementById('manifestCompareVersionSelect');
+            if (sel) {
+                const savedNames = Object.keys(manifestVersionState.versions || {});
+                let opts = '<option value="">不對比舊版</option>';
+                savedNames.forEach(ver => {
+                    const selected = ver === manifestVersionState.compareVersion ? 'selected' : '';
+                    const isSelf = ver === manifestVersionState.currentVersion ? ' (本版存檔)' : '';
+                    opts += `<option value="${ver}" ${selected}>對比 ${ver}${isSelf}</option>`;
+                });
+                sel.innerHTML = opts;
+                sel.value = manifestVersionState.compareVersion || '';
+            }
+        }
+
+        function openPasteModal() {
+            const manifestBox = document.getElementById('manifestText');
+            const currentText = manifestBox ? manifestBox.value : '';
+            modalOpenManifestSnapshot = {
+                version: manifestVersionState.currentVersion || 'V1',
+                text: currentText
+            };
+            syncVersionUIControls();
+            renderTempSlotChips();
+            renderDiffUI();
+            document.getElementById('pasteModal').style.display = 'flex';
+        }
+
+        function closePasteModal() {
+            const vInput = document.getElementById('manifestVersionInput');
+            if (vInput) {
+                const typedVer = vInput.value.toUpperCase().trim();
+                if (typedVer && typedVer !== manifestVersionState.currentVersion) {
+                    switchManifestVersionTo(typedVer);
+                }
+            }
+            const manifestBox = document.getElementById('manifestText');
+            const currentText = manifestBox ? manifestBox.value : '';
+            const curVer = manifestVersionState.currentVersion || 'V1';
+            if (currentText.trim()) {
+                manifestVersionState.versions[curVer] = { text: currentText, updatedAt: Date.now() };
+                saveManifestVersionsState();
+                syncVersionUIControls();
+            }
+            modalOpenManifestSnapshot = null;
+            document.getElementById('pasteModal').style.display = 'none';
+            persistRedundantState(captureCurrentLocalState());
+            broadcastFullState();
+        }
+
+        function commitPreviousVersionSnapshot(oldVer, fallbackCurrentText) {
+            if (!oldVer) return false;
+            let oldText = '';
+            if (modalOpenManifestSnapshot && modalOpenManifestSnapshot.version === oldVer && modalOpenManifestSnapshot.text.trim()) {
+                oldText = modalOpenManifestSnapshot.text;
+            } else if (manifestVersionState.versions[oldVer] && typeof manifestVersionState.versions[oldVer].text === 'string' && manifestVersionState.versions[oldVer].text.trim()) {
+                oldText = manifestVersionState.versions[oldVer].text;
+            } else if (fallbackCurrentText && fallbackCurrentText.trim()) {
+                oldText = fallbackCurrentText;
+            }
+            if (oldText.trim()) {
+                manifestVersionState.versions[oldVer] = { text: oldText, updatedAt: Date.now() };
+                return true;
+            }
+            return false;
+        }
+
+        function switchManifestVersionTo(newVerRaw, opts = {}) {
+            const { skipProcess = false } = opts;
+            const newVer = String(newVerRaw || '').toUpperCase().trim();
+            const vInput = document.getElementById('manifestVersionInput');
+            if (!newVer) {
+                if (vInput) vInput.value = manifestVersionState.currentVersion;
+                return;
+            }
+            const oldVer = manifestVersionState.currentVersion || 'V1';
+            if (newVer === oldVer) {
+                if (vInput) vInput.value = newVer;
+                return;
+            }
+
+            const manifestBox = document.getElementById('manifestText');
+            const currentText = manifestBox ? manifestBox.value : '';
+            const savedOld = commitPreviousVersionSnapshot(oldVer, currentText);
+
+            manifestVersionState.currentVersion = newVer;
+            if (savedOld) {
+                manifestVersionState.compareVersion = oldVer;
+            } else if (!manifestVersionState.compareVersion) {
+                const otherVer = Object.keys(manifestVersionState.versions).find(v => v !== newVer);
+                if (otherVer) manifestVersionState.compareVersion = otherVer;
+            }
+            manifestVersionState.dismissedDiffKey = '';
+            if (currentText.trim()) {
+                manifestVersionState.versions[newVer] = { text: currentText, updatedAt: Date.now() };
+            }
+            modalOpenManifestSnapshot = { version: newVer, text: currentText };
+
+            saveManifestVersionsState();
+            syncVersionUIControls();
+            if (!skipProcess) {
+                processManifest(true);
+            }
+            showRedundancyToast(`🔖 已切換為版本 ${newVer}${manifestVersionState.compareVersion ? `（自動對比 ${manifestVersionState.compareVersion}）` : ''}`, 2800);
+        }
+
+        function onManifestVersionChange() {
+            const vInput = document.getElementById('manifestVersionInput');
+            if (!vInput) return;
+            switchManifestVersionTo(vInput.value);
+        }
+
+        function bumpManifestVersion() {
+            const cur = (manifestVersionState.currentVersion || 'V1').toUpperCase().trim();
+            const m = cur.match(/^(.*?)(\d+)$/);
+            const nextVer = m ? `${m[1]}${parseInt(m[2], 10) + 1}` : `${cur}-2`;
+            const vInput = document.getElementById('manifestVersionInput');
+            if (vInput) vInput.value = nextVer;
+            switchManifestVersionTo(nextVer);
+        }
+
+        function onCompareVersionChange() {
+            const sel = document.getElementById('manifestCompareVersionSelect');
+            if (!sel) return;
+            manifestVersionState.compareVersion = sel.value || '';
+            manifestVersionState.dismissedDiffKey = '';
+            saveManifestVersionsState();
+            processManifest(true);
+        }
+
+        function loadBaselineVersionIntoEditor() {
+            const cmpVer = manifestVersionState.compareVersion;
+            if (!cmpVer || !manifestVersionState.versions[cmpVer]) {
+                alert('請先在下拉選單選擇一個已存檔的對比版本。');
+                return;
+            }
+            if (!confirm(`確定將 ${cmpVer} 的艙單內容載回編輯框嗎？`)) return;
+            const manifestBox = document.getElementById('manifestText');
+            if (manifestBox) {
+                manifestBox.value = manifestVersionState.versions[cmpVer].text || '';
+            }
+            processManifest(true);
+        }
+
+        function clearManifestDiffHighlights() {
+            if (currentManifestDiff && currentManifestDiff.diffKey) {
+                manifestVersionState.dismissedDiffKey = currentManifestDiff.diffKey;
+                saveManifestVersionsState();
+            }
+            processManifest(true);
+        }
+
+        function onManifestTextInput() {
+            manifestVersionState.dismissedDiffKey = '';
+            processManifest(true);
+        }
+
+        /* === 臨時新增板位位置及號碼 === */
+        function renderTempSlotChips() {
+            const container = document.getElementById('tempManifestChips');
+            if (!container) return;
+            const list = Array.from(tempAddedPositions);
+            if (list.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            const manifestBox = document.getElementById('manifestText');
+            const lines = (manifestBox ? manifestBox.value : '').split('\n');
+            const codeByPos = {};
+            lines.forEach(line => {
+                const upper = line.toUpperCase();
+                const pmc = extractPMCToken(upper);
+                if (!pmc) return;
+                const words = upper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
+                for (const w of words) {
+                    if (tempAddedPositions.has(w)) {
+                        codeByPos[w] = pmc;
+                        break;
+                    }
+                }
+            });
+
+            container.innerHTML = list.map(pos => {
+                const code = codeByPos[pos] ? `:${codeByPos[pos]}` : '';
+                return `<span class="temp-slot-chip"><span>臨 ${pos}${code}</span><button type="button" onclick="removeTempManifestSlot('${pos}')" title="移除臨時板位">✕</button></span>`;
+            }).join('');
+        }
+
+        function addTempManifestSlot() {
+            if (syncRole === 'viewer') return;
+            const posEl = document.getElementById('tempPosInput');
+            const pmcEl = document.getElementById('tempPmcInput');
+            const manifestBox = document.getElementById('manifestText');
+            if (!posEl || !pmcEl || !manifestBox) return;
+
+            let pos = posEl.value.toUpperCase().trim().replace(/\s+/g, '');
+            const pmcRaw = pmcEl.value.toUpperCase().trim().replace(/\s+/g, '');
+
+            if (!pos || !pmcRaw) {
+                alert('請同時輸入「板位位置」與「貨板號碼」。');
+                return;
+            }
+            if (!/^[A-Z0-9]+$/.test(pos)) {
+                alert('板位位置只可包含英文字母與數字（例如 11P、12P、25P、A1、EXT1）。');
+                return;
+            }
+            pos = normalizeNumericCargoPosition(pos);
+            if (isNumericPositionExceeding2Digits(pos)) {
+                alert(`純數字貨板位「${pos}」不可超過兩個數字（支援如 11P、12P、25P）！`);
+                return;
+            }
+            const pmcToken = extractPMCToken(pmcRaw);
+            if (!pmcToken) {
+                alert('貨板號碼格式不正確，請輸入 4～5 位數字或完整 ULD 編號（例如 PMC12345R9 或 67890）。');
+                return;
+            }
+
+            const lines = manifestBox.value ? manifestBox.value.split('\n') : [];
+            let existingIdx = -1;
+            for (let i = 0; i < lines.length; i++) {
+                const words = lines[i].toUpperCase().replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
+                if (words.includes(pos)) {
+                    existingIdx = i;
+                    break;
+                }
+            }
+
+            if (existingIdx !== -1) {
+                if (!confirm(`艙單中已存在板位「${pos}」，是否將其號碼更新為「${pmcToken}」？`)) return;
+                lines[existingIdx] = `${pos} ${pmcToken}`;
+            } else {
+                lines.push(`${pos} ${pmcToken}`);
+            }
+
+            tempAddedPositions.add(pos);
+            saveTempPositionsState();
+            manifestBox.value = lines.filter(l => l.trim().length > 0).join('\n');
+            manifestVersionState.dismissedDiffKey = '';
+            posEl.value = '';
+            pmcEl.value = '';
+
+            processManifest(true);
+            renderTempSlotChips();
+            showRedundancyToast(`➕ 已臨時新增板位 ${pos} (${pmcToken})`, 2600);
+        }
+
+        function removeTempManifestSlot(pos) {
+            if (syncRole === 'viewer') return;
+            const manifestBox = document.getElementById('manifestText');
+            tempAddedPositions.delete(pos);
+            saveTempPositionsState();
+            if (manifestBox) {
+                const filtered = manifestBox.value.split('\n').filter(line => {
+                    const words = line.toUpperCase().replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
+                    return !words.includes(pos);
+                });
+                manifestBox.value = filtered.join('\n');
+            }
+            processManifest(true);
+            renderTempSlotChips();
+        }
+
+        /* === 艙單雙版本板位自動對比 === */
+        function parseManifestMapForDiff(rawText, knownPositionsSet) {
+            const map = {};
+            if (!rawText) return map;
+            const normalized = normalizeManifestPositions(rawText);
+            const lines = normalized.split('\n');
+            lines.forEach(line => {
+                const lineUpper = line.toUpperCase();
+                const pmcToken = extractPMCToken(lineUpper);
+                if (!pmcToken) return;
+                const parsed = parseULDCode(pmcToken);
+                const words = lineUpper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
+                let foundPos = null;
+                for (const w of words) {
+                    if (!w) continue;
+                    if (isNumericPositionExceeding2Digits(w)) continue;
+                    if (knownPositionsSet.has(w) || isValidExtractedPosition(w, tempAddedPositions)) {
+                        foundPos = w;
+                        break;
+                    }
+                }
+                if (foundPos) {
+                    map[foundPos] = {
+                        pos: foundPos,
+                        fullCode: parsed.full,
+                        prefix: parsed.prefix,
+                        num5: parsed.num5
+                    };
+                }
+            });
+            return map;
+        }
+
+        function isSameManifestPallet(a, b) {
+            if (!a || !b) return false;
+            if (a.fullCode === b.fullCode) return true;
+            if ((!a.prefix || !b.prefix) && a.num5 && b.num5 && a.num5 === b.num5) return true;
+            return false;
+        }
+
+        function computeManifestDiff(baselineText, currentText, knownPositionsSet) {
+            const cmpVer = manifestVersionState.compareVersion;
+            if (!cmpVer) return null;
+            const curVer = manifestVersionState.currentVersion || 'V1';
+            const diffKey = `${cmpVer}->${curVer}::${computeStateHash(baselineText || '')}->${computeStateHash(currentText || '')}`;
+
+            const oldMap = parseManifestMapForDiff(baselineText, knownPositionsSet);
+            const newMap = parseManifestMapForDiff(currentText, knownPositionsSet);
+            const allPos = Array.from(new Set([...Object.keys(oldMap), ...Object.keys(newMap)]))
+                .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+            const byPos = {};
+            const added = [];
+            const changed = [];
+            const removed = [];
+
+            allPos.forEach(pos => {
+                const oldItem = oldMap[pos];
+                const newItem = newMap[pos];
+                if (!oldItem && newItem) {
+                    const rec = { type: 'added', pos, oldCode: '', oldShort: '', newCode: newItem.fullCode, newShort: newItem.num5 || newItem.fullCode };
+                    byPos[pos] = rec;
+                    added.push(rec);
+                } else if (oldItem && !newItem) {
+                    const rec = { type: 'removed', pos, oldCode: oldItem.fullCode, oldShort: oldItem.num5 || oldItem.fullCode, newCode: '', newShort: '' };
+                    byPos[pos] = rec;
+                    removed.push(rec);
+                } else if (oldItem && newItem && !isSameManifestPallet(oldItem, newItem)) {
+                    const rec = {
+                        type: 'changed',
+                        pos,
+                        oldCode: oldItem.fullCode,
+                        oldShort: oldItem.num5 || oldItem.fullCode,
+                        newCode: newItem.fullCode,
+                        newShort: newItem.num5 || newItem.fullCode
+                    };
+                    byPos[pos] = rec;
+                    changed.push(rec);
+                }
+            });
+
+            // 標記同貨板移動（原板位 -> 新板位）
+            added.forEach(aRec => {
+                const matchRemoved = removed.find(rRec => !rRec.movedTo && (rRec.oldCode === aRec.newCode || (rRec.oldShort && rRec.oldShort === aRec.newShort)));
+                if (matchRemoved) {
+                    aRec.movedFrom = matchRemoved.pos;
+                    matchRemoved.movedTo = aRec.pos;
+                }
+            });
+
+            const isDismissed = (manifestVersionState.dismissedDiffKey === diffKey);
+            return {
+                diffKey,
+                baselineVer: cmpVer,
+                currentVer: curVer,
+                isDismissed,
+                byPos,
+                added,
+                changed,
+                removed,
+                totalChanges: added.length + changed.length + removed.length
+            };
+        }
+
+        function renderDiffUI() {
+            const panel = document.getElementById('manifestDiffPanel');
+            if (panel) {
+                if (!currentManifestDiff) {
+                    panel.style.display = 'none';
+                    panel.innerHTML = '';
+                } else {
+                    panel.style.display = 'flex';
+                    const d = currentManifestDiff;
+                    if (d.totalChanges === 0) {
+                        panel.innerHTML = `
+                            <div class="diff-summary-header">
+                                <div class="diff-summary-pills">
+                                    <span>對比 ${d.baselineVer} → ${d.currentVer}：</span>
+                                    <span class="diff-pill same">✅ 板位完全一致，無更改</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        const pills = [
+                            `<span>對比 ${d.baselineVer} → ${d.currentVer}：</span>`,
+                            d.added.length ? `<span class="diff-pill added">＋新增 ${d.added.length}</span>` : '',
+                            d.changed.length ? `<span class="diff-pill changed">✎更改 ${d.changed.length}</span>` : '',
+                            d.removed.length ? `<span class="diff-pill removed">－移除 ${d.removed.length}</span>` : ''
+                        ].filter(Boolean).join('');
+
+                        const chips = [
+                            ...d.added.map(x => `<span class="diff-chip added">+${x.pos}: ${x.newShort}${x.movedFrom ? `(原${x.movedFrom})` : ''}</span>`),
+                            ...d.changed.map(x => `<span class="diff-chip changed">✎${x.pos}: ${x.oldShort}→${x.newShort}</span>`),
+                            ...d.removed.map(x => `<span class="diff-chip removed">-${x.pos}: ${x.oldShort}${x.movedTo ? `(往${x.movedTo})` : ''}</span>`)
+                        ].join('');
+
+                        const actionBtn = d.isDismissed
+                            ? `<button type="button" class="diff-clear-btn" style="background:#0984e3;" onclick="manifestVersionState.dismissedDiffKey='';saveManifestVersionsState();processManifest(true);">恢復地圖標示</button>`
+                            : `<button type="button" class="diff-clear-btn" onclick="clearManifestDiffHighlights()">清除地圖標示</button>`;
+
+                        panel.innerHTML = `
+                            <div class="diff-summary-header">
+                                <div class="diff-summary-pills">${pills}</div>
+                                ${actionBtn}
+                            </div>
+                            <div class="diff-chip-list">${chips}</div>
+                        `;
+                    }
+                }
+            }
+
+            // 更新各機型頁面頂部的版本變更橫幅
+            ['74Y', '74N', '333', '76F', '77F', '智能'].forEach(ac => {
+                const banner = document.getElementById(`diff-banner-${ac}`);
+                if (!banner) return;
+                if (!currentManifestDiff || currentManifestDiff.isDismissed || currentManifestDiff.totalChanges === 0) {
+                    banner.style.display = 'none';
+                    banner.innerHTML = '';
+                    return;
+                }
+                const d = currentManifestDiff;
+                const parts = [];
+                if (d.added.length) parts.push(`+新增 ${d.added.length}`);
+                if (d.changed.length) parts.push(`✎更改 ${d.changed.length}`);
+                if (d.removed.length) parts.push(`-移除 ${d.removed.length}`);
+                const clearBtnHtml = syncRole === 'viewer'
+                    ? ''
+                    : `<button type="button" onclick="clearManifestDiffHighlights()" style="border:none;background:#e67e22;color:white;border-radius:5px;padding:2px 8px;font-size:10.5px;font-weight:bold;cursor:pointer;">清除標示</button>`;
+                banner.innerHTML = `<span>🔄 艙單 ${d.baselineVer} → ${d.currentVer} 變更：${parts.join(' ｜ ')}</span>${clearBtnHtml}`;
+                banner.style.display = 'flex';
+            });
+        }
+
         function normalizeManifestPositions(rawText) {
             if (!rawText) return rawText;
             const preservedDPositions = new Set(['DE', 'DL', 'DR', 'DEC', 'DEL', 'DER']);
@@ -3945,8 +5346,18 @@ function refreshLSlotCache() {
             return rawText.replace(/\b[A-Za-z0-9]+\b/g, (token) => {
                 const upper = token.toUpperCase();
 
-                // 排除 ULD 貨櫃/貨板編號（如 DPE12345R9、IDA12345CX）與純數字號碼，避免誤刪前綴
+                // 排除 ULD 貨櫃/貨板編號與純 4~5 位數字號碼，避免誤改
                 if (/^[A-Z]{3}\d{4,5}[A-Z0-9]*$/.test(upper) || /^\d{4,5}$/.test(upper)) {
+                    return token;
+                }
+
+                // 自動修正 100 字頭的三位數字貨板位（如 111P -> 11P、112P -> 12P、125P -> 25P）
+                const corrected100 = normalizeNumericCargoPosition(upper);
+                if (corrected100 !== upper) {
+                    return corrected100;
+                }
+
+                if (tempAddedPositions.has(upper) || isNumericPositionExceeding2Digits(upper)) {
                     return token;
                 }
 
@@ -3955,15 +5366,18 @@ function refreshLSlotCache() {
                     return token;
                 }
 
-                // 自動移除 D 或 I 開頭板位的前綴字母
+                // 自動移除 D 或 I 開頭板位的前綴字母（若移除後為 100 字頭三位數亦同步修正為兩位數）
                 if ((upper.startsWith('D') || upper.startsWith('I')) && upper.length >= 2) {
-                    const stripped = upper.slice(1);
+                    const stripped = normalizeNumericCargoPosition(upper.slice(1));
+                    if (isNumericPositionExceeding2Digits(stripped)) {
+                        return token;
+                    }
                     const isValidMainPos =
                         /^[A-Z]$/.test(stripped) ||
                         /^[A-Z][LRC]$/.test(stripped) ||
                         /^(?!([A-Z])\1)[A-Z]{2}[LRC]?$/.test(stripped) ||
                         /^[A-Z]{1,2}\d{1,2}[LRC]?$/.test(stripped);
-                    const isValidLowerPos = /^[1-9]\d[A-Z]?$/.test(stripped);
+                    const isValidLowerPos = /^[1-9]\d?[A-Z]?$/.test(stripped);
 
                     if (isValidMainPos || isValidLowerPos) {
                         return stripped;
@@ -3977,6 +5391,15 @@ function refreshLSlotCache() {
         function processManifest(isSilent = false) {
             const textElem = document.getElementById('manifestText');
             if(!textElem) return;
+            if (!isSilent) {
+                const vInp = document.getElementById('manifestVersionInput');
+                if (vInp) {
+                    const typedVer = vInp.value.toUpperCase().trim();
+                    if (typedVer && typedVer !== manifestVersionState.currentVersion) {
+                        switchManifestVersionTo(typedVer, { skipProcess: true });
+                    }
+                }
+            }
             let text = textElem.value;
 
             const autoCorrected = normalizeManifestPositions(text);
@@ -3988,41 +5411,78 @@ function refreshLSlotCache() {
             localStorage.setItem('cargo_manifest_text_v1', text);
             const lines = text.split('\n');
 
+            // 檢查目前版本是否應該更新版本庫快照
+            const curVer = manifestVersionState.currentVersion || 'V1';
+            const pasteModalEl = document.getElementById('pasteModal');
+            const isPasteOpen = pasteModalEl && pasteModalEl.style.display === 'flex';
+            if (!isSilent || !isPasteOpen || !modalOpenManifestSnapshot || modalOpenManifestSnapshot.version !== curVer || !modalOpenManifestSnapshot.text.trim()) {
+                if (text.trim()) {
+                    manifestVersionState.versions[curVer] = { text: text, updatedAt: Date.now() };
+                    saveManifestVersionsState();
+                }
+                if (!isSilent) {
+                    modalOpenManifestSnapshot = { version: curVer, text: text };
+                }
+            }
+
+            const baselineText = getBaselineManifestText();
+            const isDiffActive = !!(manifestVersionState.compareVersion && manifestVersionState.dismissedDiffKey !== `${manifestVersionState.compareVersion}->${curVer}::${computeStateHash(baselineText || '')}->${computeStateHash(text || '')}`);
+            const allSourceLines = isDiffActive && baselineText ? [...lines, ...baselineText.split('\n')] : lines;
+
             let newDynamicPositions = new Set();
+            let newDynamicMainPositions = new Set();
             let allExtractedPositions = new Set();
 
-            lines.forEach(line => {
+            // 收集預設機型所有已知板位
+            const defaultKnownSet = new Set();
+            ['74Y', '74N', '333', '76F', '77F'].forEach(ac => {
+                defaultLocLayouts[ac].main.forEach(row => {
+                    if (row.type === 'divider') return;
+                    if (Array.isArray(row)) row.forEach(id => defaultKnownSet.add(id));
+                    else if (row.type === '20ft-right') {
+                        row.left.forEach(id => defaultKnownSet.add(id));
+                        defaultKnownSet.add(row.right);
+                    }
+                });
+                defaultLocLayouts[ac].lower.forEach(sec => {
+                    sec.group.forEach(item => {
+                        if (Array.isArray(item)) item.forEach(id => defaultKnownSet.add(id));
+                        else defaultKnownSet.add(item);
+                    });
+                });
+            });
+
+            allSourceLines.forEach(line => {
                 const lineUpper = line.toUpperCase();
-                const pmcMatch = lineUpper.match(/([A-Z]{3}\d{4,5}[A-Z0-9]*|\d{4,5})/);
-                if (!pmcMatch) return;
+                if (!extractPMCToken(lineUpper)) return;
 
-                const words = lineUpper.replace(/[^A-Z0-9\-]/g, ' ').split(/\s+/);
-
+                const words = lineUpper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
                 words.forEach(w => {
-                    if (/^[A-Z]{1,3}[0-9]?[LRC]?$/.test(w) || /^[1-9][0-9][A-Z]?$/.test(w)) {
+                    if (!w || isNumericPositionExceeding2Digits(w)) return;
+                    if (isValidExtractedPosition(w, tempAddedPositions) || defaultKnownSet.has(w)) {
                         allExtractedPositions.add(w);
                     }
                 });
 
                 words.forEach(word => {
-                    if (/^[1-9][0-9][A-Z]?$/.test(word)) {
-                        let inDefault = false;
-                        ['74Y', '74N', '333', '76F', '77F'].forEach(ac => {
-                            defaultLocLayouts[ac].main.forEach(row => {
-                                if (row.type === 'divider') return;
-                                if (Array.isArray(row) && row.includes(word)) inDefault = true;
-                                else if (row.type === '20ft-right' && (row.left.includes(word) || row.right === word)) inDefault = true;
-                            });
-                            defaultLocLayouts[ac].lower.forEach(sec => {
-                                sec.group.forEach(item => {
-                                    if (Array.isArray(item)) { if(item.includes(word)) inDefault = true; }
-                                    else if (item === word) inDefault = true;
-                                });
-                            });
-                        });
-                        if (!inDefault) newDynamicPositions.add(word);
+                    if (!word || isNumericPositionExceeding2Digits(word)) return;
+                    const isNumPos = isValidNumericCargoPosition(word) || (tempAddedPositions.has(word) && isValidTempNumericCargoPosition(word));
+                    if (isNumPos) {
+                        if (!defaultKnownSet.has(word)) newDynamicPositions.add(word);
+                    } else if (tempAddedPositions.has(word) && !defaultKnownSet.has(word)) {
+                        newDynamicMainPositions.add(word);
                     }
                 });
+            });
+
+            // 確保明確臨時新增的板位即使未寫進 defaultKnownSet 也加入動態配置
+            tempAddedPositions.forEach(tp => {
+                if (!tp || isNumericPositionExceeding2Digits(tp)) return;
+                if (isValidTempNumericCargoPosition(tp)) {
+                    if (!defaultKnownSet.has(tp)) newDynamicPositions.add(tp);
+                } else if (!defaultKnownSet.has(tp)) {
+                    newDynamicMainPositions.add(tp);
+                }
             });
 
             let mainPositionsText = [];
@@ -4034,9 +5494,10 @@ function refreshLSlotCache() {
                 if (['UL', 'UR', 'X'].includes(p)) has74N = true;
 
                 if (/^[0-9]/.test(p)) {
-                    let num = p.match(/\d+/)[0];
-                    if(!autoLower[num]) autoLower[num] = [];
-                    autoLower[num].push(p);
+                    let numMatch = p.match(/\d+/);
+                    let num = numMatch ? numMatch[0] : p;
+                    if (!autoLower[num]) autoLower[num] = [];
+                    if (!autoLower[num].includes(p)) autoLower[num].push(p);
                 } else {
                     mainPositionsText.push(p);
                 }
@@ -4063,8 +5524,13 @@ function refreshLSlotCache() {
             let coveredBy20ft = new Set();
             let baseRows = new Set();
             let rowSideMap = {};
+            let extraTempMainRows = new Set();
 
             mainPosSet.forEach(p => {
+                if (tempAddedPositions.has(p) && !/^[A-Z]{2}[LRC]$/.test(p) && !/^[A-Z][LRC]$/.test(p) && !/^[A-Z]{1,2}\d{1,2}[LRC]?$/.test(p) && !/^[A-Z]$/.test(p)) {
+                    extraTempMainRows.add(p);
+                    return;
+                }
                 if (/^[A-Z]{2}[LRC]$/.test(p)) {
                     let r1 = p[0], r2 = p[1], side = p[2];
                     baseRows.add(r1); baseRows.add(r2);
@@ -4090,6 +5556,8 @@ function refreshLSlotCache() {
                     baseRows.add(p);
                 } else if (/^[A-Z]$/.test(p)) {
                     baseRows.add(p);
+                } else {
+                    extraTempMainRows.add(p);
                 }
             });
 
@@ -4100,8 +5568,6 @@ function refreshLSlotCache() {
 
             coveredBy20ft.forEach(covered => mainPosSet.delete(covered));
 
-            // 若有 20ft 貨板跨越預設分隔線邊界（如 74N 的 KLL/KLR/KLC 或 74Y 的 HJL/HJR/HJC），
-            // 將分隔線順延至該 20ft 貨板的後半排之後，避免把 20ft 貨板撐成 3 格並造成對側列分離
             let dividerAfterRow = smartAcType === '74Y' ? 'H' : (smartAcType === '74N' ? 'K' : null);
             if (dividerAfterRow) {
                 mainPosSet.forEach(p => {
@@ -4112,6 +5578,7 @@ function refreshLSlotCache() {
             }
 
             let sortedBase = Array.from(baseRows).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+            let sortedExtraTemp = Array.from(extraTempMainRows).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
             let rowMap = {};
             let dividerRow = null;
             let currentRowIdx = 1;
@@ -4122,14 +5589,18 @@ function refreshLSlotCache() {
                 }
                 rowMap[r] = currentRowIdx; currentRowIdx++;
             });
+            sortedExtraTemp.forEach((r) => {
+                rowMap[r] = currentRowIdx; currentRowIdx++;
+            });
 
             let autoMainHTML = `<div style="display: grid; grid-template-columns: repeat(2, var(--loc-slot-w)); grid-auto-rows: var(--loc-slot-h); gap: 3px; justify-content: center; width: 100%;">`;
 
-            // 先計算所有貨板的預定列，再按左右欄避開重疊並自動對齊左右同排廿尺貨板
             const smartSlotSpecs = Array.from(mainPosSet).sort().map(p => {
                 let start, end, col, isCenter = false, isSquare = false;
 
-                if (/^[A-Z]{2}[LRC]$/.test(p)) {
+                if (extraTempMainRows.has(p)) {
+                    start = rowMap[p]; end = (start || 1) + 1; isCenter = true;
+                } else if (/^[A-Z]{2}[LRC]$/.test(p)) {
                     start = rowMap[p[0]]; end = rowMap[p[1]] + 1;
                     if (p[2] === 'C') isCenter = true;
                     else col = p[2] === 'R' ? 2 : 1;
@@ -4233,7 +5704,8 @@ function refreshLSlotCache() {
                 const currentDoors = doorPositions['智能'];
                 const isDoorClass = currentDoors && currentDoors.includes(p) ? 'is-door' : '';
                 const is20ftClass = span > 1 ? 'is-20ft' : '';
-                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass}" data-acid="智能-${p}" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-seq-badge"></span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span></div>`;
+                const isTempClass = tempAddedPositions.has(p) ? 'is-temp-slot' : '';
+                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass} ${isTempClass}" data-acid="智能-${p}" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
             });
 
             if (actualDividerRow) {
@@ -4247,14 +5719,16 @@ function refreshLSlotCache() {
 
             const buildGridHTML = (dict, ac) => {
                 let html = '';
+                let autoLowerDivAdded = false;
                 Object.keys(dict).sort((a,b) => {
                     let nA = parseInt(a), nB = parseInt(b);
                     if (!isNaN(nA) && !isNaN(nB)) return nA - nB;
                     return String(a).localeCompare(String(b));
                 }).forEach(key => {
                     let group = dict[key].sort();
-                    if (ac === '智能' && group.some(id => String(id).startsWith('31'))) {
+                    if (ac === '智能' && !autoLowerDivAdded && group.some(id => /^31(?:[A-Z])?$/.test(String(id)))) {
                         html += '<div class="cabin-divider"></div>';
+                        autoLowerDivAdded = true;
                     }
                     html += `<div class="locate-row">` + group.map(id => renderSlotHTML(id, ac)).join('') + `</div>`;
                 });
@@ -4265,9 +5739,11 @@ function refreshLSlotCache() {
             if(autoLowerTarget) autoLowerTarget.innerHTML = buildGridHTML(autoLower, '智能');
 
             let dynamicArr = Array.from(newDynamicPositions).sort();
+            let dynamicMainArr = Array.from(newDynamicMainPositions).sort();
 
-            if (JSON.stringify(dynamicArr) !== JSON.stringify(currentDynamicPositions)) {
+            if (JSON.stringify(dynamicArr) !== JSON.stringify(currentDynamicPositions) || JSON.stringify(dynamicMainArr) !== JSON.stringify(currentDynamicMainPositions)) {
                 currentDynamicPositions = dynamicArr;
+                currentDynamicMainPositions = dynamicMainArr;
                 locLayouts = JSON.parse(JSON.stringify(defaultLocLayouts));
 
                 ['74Y', '74N', '333', '76F', '77F'].forEach(ac => {
@@ -4302,11 +5778,28 @@ function refreshLSlotCache() {
                     });
 
                     locLayouts[ac].lower = [{ group: newLowerItems }];
+
+                    if (dynamicMainArr.length > 0) {
+                        const existingMain = new Set();
+                        locLayouts[ac].main.forEach(row => {
+                            if (row.type === 'divider') return;
+                            if (Array.isArray(row)) row.forEach(id => existingMain.add(id));
+                            else if (row.type === '20ft-right') {
+                                row.left.forEach(id => existingMain.add(id));
+                                existingMain.add(row.right);
+                            }
+                        });
+                        const toAppendMain = dynamicMainArr.filter(p => !existingMain.has(p));
+                        if (toAppendMain.length > 0) {
+                            locLayouts[ac].main.push({ type: 'divider' });
+                            toAppendMain.forEach(p => locLayouts[ac].main.push([p]));
+                        }
+                    }
                 });
 
                 buildLocateMaps();
             } else {
-                 refreshLSlotCache();
+                refreshLSlotCache();
                 bindLocateEvents();
             }
 
@@ -4325,9 +5818,11 @@ function refreshLSlotCache() {
 
             const currentPMCs = [];
             document.querySelectorAll('.c-slot').forEach(s => {
-                s.classList.remove('matched-pmc');
+                s.classList.remove('matched-pmc', 'diff-added', 'diff-changed');
                 const locTag = s.querySelector('.pmc-loc-tag');
                 if (locTag) locTag.innerText = '';
+                const diffTag = s.querySelector('.pmc-diff-tag');
+                if (diffTag) diffTag.innerText = '';
 
                 const val = s.querySelector('input').value.trim();
                 if (val) {
@@ -4348,13 +5843,23 @@ function refreshLSlotCache() {
                 const pos = slot.dataset.acid.split('-').slice(1).join('-');
                 if (!validPositions.includes(pos)) validPositions.push(pos);
             });
+            tempAddedPositions.forEach(tp => {
+                if (!isNumericPositionExceeding2Digits(tp) && !validPositions.includes(tp)) {
+                    validPositions.push(tp);
+                }
+            });
+            const validPositionsSet = new Set(validPositions);
 
             document.querySelectorAll('.l-slot').forEach(slot => {
                 const trackerSpan = slot.querySelector('.loc-tracker-id');
                 const pmcSpan = slot.querySelector('.loc-pmc-num');
+                const oldSpan = slot.querySelector('.loc-diff-old');
+                const badgeSpan = slot.querySelector('.loc-diff-badge');
                 if (trackerSpan) trackerSpan.innerText = '';
                 if (pmcSpan) pmcSpan.innerText = '';
-                slot.classList.remove('matched-pmc');
+                if (oldSpan) oldSpan.innerText = '';
+                if (badgeSpan) badgeSpan.innerText = '';
+                slot.classList.remove('matched-pmc', 'diff-added', 'diff-changed', 'diff-removed');
             });
 
             const counterData = {
@@ -4372,14 +5877,15 @@ function refreshLSlotCache() {
 
             lines.forEach(line => {
                 const lineUpper = line.toUpperCase();
-                const pmcMatch = lineUpper.match(/([A-Z]{3}\d{4,5}[A-Z0-9]*|\d{4,5})/);
-                if (!pmcMatch) return;
+                const pmcToken = extractPMCToken(lineUpper);
+                if (!pmcToken) return;
 
-                const parsed = parseULDCode(pmcMatch[0]);
-                const words = lineUpper.replace(/[^A-Z0-9\-]/g, ' ').split(/\s+/);
+                const parsed = parseULDCode(pmcToken);
+                const words = lineUpper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
                 let foundPos = null;
                 for (let word of words) {
-                    if (validPositions.includes(word)) {
+                    if (!word || isNumericPositionExceeding2Digits(word)) continue;
+                    if (validPositionsSet.has(word)) {
                         foundPos = word;
                         break;
                     }
@@ -4403,7 +5909,7 @@ function refreshLSlotCache() {
             );
             const usedTrackerSlots = new Set();
 
-            // 第一階段：完整 ULD 號碼精確比對（優先匹配完全相同字串，防止尾碼碰撞搶位）
+            // 第一階段：完整 ULD 號碼精確比對
             manifestEntries.forEach(entry => {
                 const exactMatch = currentPMCs.find(
                     p => !usedTrackerSlots.has(p.slotId) && p.fullCode === entry.fullPMCCode
@@ -4414,7 +5920,7 @@ function refreshLSlotCache() {
                 }
             });
 
-            // 第二階段：純 5 位數字碼後備比對（僅在至少一方未填寫 3 碼前綴時允許尾碼配對，避免 PMC12345 誤配 AKE12345）
+            // 第二階段：純 5 位數字碼後備比對
             manifestEntries.forEach(entry => {
                 if (entry.matchedPMC || !entry.pmc5Digit) return;
                 const numericMatch = currentPMCs.find(p => {
@@ -4428,6 +5934,9 @@ function refreshLSlotCache() {
                 }
             });
 
+            // 計算版本對比結果
+            currentManifestDiff = computeManifestDiff(baselineText, text, validPositionsSet);
+
             let totalMatchedGlobal = 0;
 
             manifestEntries.forEach(entry => {
@@ -4439,12 +5948,22 @@ function refreshLSlotCache() {
                     if (foundPos) {
                         const locTag = matchedPMC.element.querySelector('.pmc-loc-tag');
                         if (locTag) locTag.innerText = isCollision ? `⚠️${foundPos}` : foundPos;
+                        if (currentManifestDiff && !currentManifestDiff.isDismissed && currentManifestDiff.byPos[foundPos]) {
+                            const d = currentManifestDiff.byPos[foundPos];
+                            const cDiffTag = matchedPMC.element.querySelector('.pmc-diff-tag');
+                            if (d.type === 'added') {
+                                matchedPMC.element.classList.add('diff-added');
+                                if (cDiffTag) cDiffTag.innerText = d.movedFrom ? `調←${d.movedFrom}` : '新';
+                            } else if (d.type === 'changed') {
+                                matchedPMC.element.classList.add('diff-changed');
+                                if (cDiffTag) cDiffTag.innerText = '改';
+                            }
+                        }
                     }
                 }
 
                 if (foundPos) {
                     let isMarkedGlobal = false;
-                    // 若發生 5 位數尾碼碰撞，強制顯示完整 ULD 號碼以區分不同前綴
                     const displayCode = (showFullPMC || isCollision) ? fullPMCCode : pmc5Digit;
 
                     ['74Y', '74N', '333', '76F', '77F', '智能'].forEach(ac => {
@@ -4470,6 +5989,38 @@ function refreshLSlotCache() {
                 }
             });
 
+            // 套用版本對比標示到所有機型板位 (.l-slot)
+            if (currentManifestDiff && !currentManifestDiff.isDismissed) {
+                Object.keys(currentManifestDiff.byPos).forEach(pos => {
+                    const d = currentManifestDiff.byPos[pos];
+                    ['74Y', '74N', '333', '76F', '77F', '智能'].forEach(ac => {
+                        const cached = lSlotCache.get(`${ac}-${pos}`);
+                        if (!cached) return;
+                        const slot = cached.el;
+                        const badgeSpan = slot.querySelector('.loc-diff-badge');
+                        const oldSpan = slot.querySelector('.loc-diff-old');
+                        const oldDisp = showFullPMC ? d.oldCode : d.oldShort;
+                        if (d.type === 'added') {
+                            slot.classList.add('diff-added');
+                            if (badgeSpan) badgeSpan.innerText = d.movedFrom ? '調入' : '+新';
+                            if (oldSpan && d.movedFrom) oldSpan.innerText = `原:${d.movedFrom}`;
+                        } else if (d.type === 'changed') {
+                            slot.classList.add('diff-changed');
+                            if (badgeSpan) badgeSpan.innerText = '改';
+                            if (oldSpan) oldSpan.innerText = `原:${oldDisp}`;
+                        } else if (d.type === 'removed') {
+                            slot.classList.add('diff-removed');
+                            if (badgeSpan) badgeSpan.innerText = d.movedTo ? '調出' : '刪';
+                            if (oldSpan) oldSpan.innerText = d.movedTo ? `原:${oldDisp}→${d.movedTo}` : `原:${oldDisp}`;
+                        }
+                    });
+                });
+            }
+
+            syncVersionUIControls();
+            renderTempSlotChips();
+            renderDiffUI();
+
             ['74Y', '74N', '333', '76F', '77F', '智能'].forEach(ac => {
                 const container = document.getElementById(`counter-${ac}`);
                 if (container) {
@@ -4484,8 +6035,8 @@ function refreshLSlotCache() {
             });
 
             if (!isSilent) {
-                alert(`載入完成！當前艙單共成功綁定 ${totalMatchedGlobal} 個貨板位置。`);
-                document.getElementById('pasteModal').style.display = 'none';
+                alert(`載入完成！當前艙單版本 ${curVer} 共成功綁定 ${totalMatchedGlobal} 個貨板位置。`);
+                closePasteModal();
             }
 
             reapplyLatestFlash();
@@ -4551,9 +6102,10 @@ function refreshLSlotCache() {
             });
 
             const roomNote = isSyncActive && currentRoomId ? ` | 同步房間：${currentRoomId}` : '';
+            const verNote = manifestVersionState && manifestVersionState.currentVersion ? ` | 艙單版本：${manifestVersionState.currentVersion}` : '';
             const lines = [
                 `【貨機裝載交接摘要】`,
-                `機型：${acLabel}${roomNote}`,
+                `機型：${acLabel}${verNote}${roomNote}`,
                 `匯出時間：${timestamp}`,
                 `----------------------------------------`,
                 `■ 裝載統計`,
@@ -4621,7 +6173,7 @@ function refreshLSlotCache() {
 
             if (statusEl) {
                 statusEl.style.display = 'block';
-                statusEl.textContent = '⏳ 正在生成艙位畫面截圖…';
+                statusEl.textContent = '正在生成艙位畫面截圖…';
             }
             if (imgEl) {
                 imgEl.style.display = 'none';
@@ -4666,7 +6218,7 @@ function refreshLSlotCache() {
                 const headerCard = document.createElement('div');
                 headerCard.style.cssText = 'background:#2c3e50;color:#ffffff;padding:8px 10px;border-radius:8px;margin-bottom:8px;text-align:center;';
                 headerCard.innerHTML = `
-                    <div style="font-size:14px;font-weight:900;letter-spacing:0.5px;">📋 貨機裝載交接單</div>
+                    <div style="font-size:14px;font-weight:900;letter-spacing:0.5px;">貨機裝載交接單</div>
                     <div style="font-size:11px;margin-top:3px;opacity:0.95;">機型：${acLabel}${roomNote}</div>
                     <div style="font-size:10px;margin-top:2px;opacity:0.85;">匯出時間：${timestamp} ｜ 已裝載：${stats.loadedCount} / 艙單：${stats.manifestCount}</div>
                 `;
@@ -4687,7 +6239,7 @@ function refreshLSlotCache() {
                     const swapCard = document.createElement('div');
                     swapCard.style.cssText = 'margin-top:6px;background:#fff5f5;border:1px solid #d63031;border-radius:6px;padding:6px 8px;font-size:10px;color:#c0392b;font-weight:bold;';
                     const swapSummary = stats.swappedSlots.map(s => `${s.pos}(${s.uld || '空位'})`).join('、');
-                    swapCard.textContent = `⚠️ 人工調位異動（紅框）：${swapSummary}`;
+                    swapCard.textContent = `人工調位異動（紅框）：${swapSummary}`;
                     captureHost.appendChild(swapCard);
                 }
 
@@ -4715,7 +6267,7 @@ function refreshLSlotCache() {
                 applyGeneratedImage(fallbackUrl);
             } catch (err) {
                 console.error('Fallback canvas failed:', err);
-                if (statusEl) statusEl.textContent = '⚠️ 截圖生成失敗，請使用下方文字複製或下載 TXT。';
+                if (statusEl) statusEl.textContent = '截圖生成失敗，請使用下方文字複製或下載 TXT。';
             }
         }
 
@@ -4795,16 +6347,16 @@ function refreshLSlotCache() {
             const text = outputBox.value;
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
-                    alert('✅ 交接摘要已複製到剪貼簿！');
+                    alert('交接摘要已複製到剪貼簿！');
                 }).catch(() => {
                     outputBox.select();
                     document.execCommand('copy');
-                    alert('✅ 交接摘要已複製！');
+                    alert('交接摘要已複製！');
                 });
             } else {
                 outputBox.select();
                 document.execCommand('copy');
-                alert('✅ 交接摘要已複製！');
+                alert('交接摘要已複製！');
             }
         }
 
@@ -4826,6 +6378,12 @@ function refreshLSlotCache() {
             if (syncRole === 'viewer') return;
             document.getElementById('manifestText').value = '';
             localStorage.removeItem('cargo_manifest_text_v1');
+            tempAddedPositions.clear();
+            saveTempPositionsState();
+            manifestVersionState.compareVersion = '';
+            manifestVersionState.dismissedDiffKey = '';
+            saveManifestVersionsState();
+            renderTempSlotChips();
             processManifest(true);
         }
 
@@ -4840,7 +6398,7 @@ function refreshLSlotCache() {
                 promptBox.setSelectionRange(0, 99999);
                 try {
                     document.execCommand('copy');
-                    alert('✅ 已複製指令內容！');
+                    alert('已複製指令內容！');
                 } catch (err) {
                     alert('無法自動複製，請手動全選複製。');
                 }
@@ -4848,7 +6406,7 @@ function refreshLSlotCache() {
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
-                    alert('✅ 已複製指令內容！');
+                    alert('已複製指令內容！');
                 }).catch(() => {
                     fallbackCopy();
                 });
