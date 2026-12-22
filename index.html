@@ -32,6 +32,7 @@
             --loc-name-size: 13px;
             --loc-tracker-size: 11px;
             --pmc-num-size: 13px;
+            --loc-meta-size: 9px;
         }
 
         html, body {
@@ -62,7 +63,7 @@
                 font-size: var(--pmc-input-size, 16px) !important;
             }
             input#searchBox, .sync-input-group input, textarea#manifestText,
-            #manifestVersionInput, #manifestCompareVersionSelect, #tempPosInput, #tempPmcInput,
+            #manifestVersionInput, #manifestCompareVersionSelect, #tempPosInput, #tempPmcInput, #tempWeightInput, #tempContourSelect,
             .custom-lane-input, .custom-count-input {
                 font-size: 16px !important;
             }
@@ -241,7 +242,7 @@
         }
         .dropdown-menu.settings-menu {
             left: 50%; transform: translateX(-50%);
-            min-width: 122px;
+            min-width: 152px;
             border-color: #e67e22;
         }
         .dropdown-container.open .dropdown-menu { display: flex; }
@@ -255,6 +256,7 @@
         .dropdown-item:hover, .dropdown-item.active { background: #0984e3; color: white; }
         .dropdown-menu.settings-menu .dropdown-item {
             color: #d35400;
+            padding: 11px 10px;
         }
         .dropdown-menu.settings-menu .dropdown-item:hover,
         .dropdown-menu.settings-menu .dropdown-item.active {
@@ -562,6 +564,80 @@
             width: 16px; height: 16px; display: none; align-items: center;
             justify-content: center; line-height: 1; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
             pointer-events: none; z-index: 2;
+        }
+
+        /* 貨板方格左上角：重量 / 右上角：板型 */
+        .loc-weight-tag, .loc-contour-tag {
+            display: none;
+            position: absolute;
+            top: 2px;
+            font-size: var(--loc-meta-size);
+            font-weight: 900;
+            line-height: 1.05;
+            padding: 1px 3px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 2;
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            max-width: 64%;
+            overflow: hidden;
+            text-overflow: clip;
+        }
+        .loc-weight-tag {
+            left: 2px;
+            color: #1e272e;
+            background: rgba(255, 255, 255, 0.86);
+            border: 0.5px solid rgba(44, 62, 80, 0.2);
+        }
+        .loc-contour-tag {
+            right: 2px;
+            color: #ffffff;
+            background: #2c3e50;
+        }
+        .l-slot.loaded .loc-weight-tag {
+            color: #ffeaa7;
+            background: rgba(0, 0, 0, 0.36);
+            border-color: rgba(255, 234, 167, 0.4);
+        }
+        .l-slot.loaded .loc-contour-tag {
+            color: #1e272e;
+            background: #74b9ff;
+        }
+        /* 重量超過 4500 紅色增強警示 */
+        .loc-weight-tag.overweight {
+            color: #d63031;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #d63031;
+        }
+        .l-slot.loaded .loc-weight-tag.overweight {
+            color: #d63031;
+            background: rgba(255, 245, 245, 0.96);
+            border-color: #ff4d4d;
+        }
+        body.show-weight-contour .loc-weight-tag:not(:empty),
+        body.show-weight-contour .loc-contour-tag:not(:empty) {
+            display: inline-block;
+        }
+        body.show-weight-contour .l-slot.has-meta {
+            padding-top: calc(var(--loc-meta-size) + 6px);
+        }
+        /* 開啟重量/板型顯示時，自動將序號與版本差異徽章移至右下/左下角，避免重疊 */
+        body.show-weight-contour .l-slot.has-meta .loc-diff-badge {
+            top: auto;
+            bottom: 2px;
+            left: 2px;
+        }
+        body.show-weight-contour .l-slot.has-meta .loc-seq-badge {
+            top: auto;
+            bottom: 2px;
+            right: 2px;
+        }
+        body.show-weight-contour .l-slot.has-meta.has-seq-badge,
+        body.show-weight-contour .l-slot.has-meta.diff-added,
+        body.show-weight-contour .l-slot.has-meta.diff-changed,
+        body.show-weight-contour .l-slot.has-meta.diff-removed {
+            padding-bottom: 16px;
         }
 
         .loc-name { font-size: var(--loc-name-size); font-weight: 800; color: #2c3e50; }
@@ -1035,10 +1111,12 @@
         }
         .temp-slot-inputs {
             display: flex;
+            flex-wrap: wrap;
             gap: 5px;
             align-items: center;
         }
-        .temp-slot-inputs input {
+        .temp-slot-inputs input,
+        .temp-slot-inputs select {
             padding: 6px 7px;
             border: 1px solid #c39bd3;
             border-radius: 6px;
@@ -1046,9 +1124,12 @@
             font-weight: bold;
             text-transform: uppercase;
             box-sizing: border-box;
+            background: #ffffff;
         }
-        #tempPosInput { width: 34%; min-width: 78px; }
-        #tempPmcInput { flex: 1; min-width: 105px; }
+        #tempPosInput { width: 28%; min-width: 68px; }
+        #tempPmcInput { flex: 1; min-width: 112px; }
+        #tempWeightInput { width: 34%; min-width: 82px; }
+        #tempContourSelect { width: 34%; min-width: 82px; color: #2d3436; }
         .temp-add-btn {
             padding: 6px 10px;
             border: none;
@@ -1230,8 +1311,9 @@
                 </button>
                 <div class="dropdown-menu settings-menu">
                     <div class="dropdown-item" id="toggleFmtBtn" onclick="togglePMCFormat()">完整顯示</div>
+                    <div class="dropdown-item" id="toggleWeightContourBtn" onclick="toggleWeightContour()">隱藏重量/板型</div>
                     <div class="dropdown-item" id="fontSizeMenuBtn" onclick="openFontSizeModal()">字體大小</div>
-                     <div class="dropdown-item" id="fontSizeMenuBtn" onclick="openCustomPmcLayoutModal()">自定義行列</div>
+                    <div class="dropdown-item" id="customPmcMenuBtn" onclick="openCustomPmcLayoutModal()">自定義行列</div>
                     <div class="dropdown-item" onclick="openManualFromSettings()">使用說明書</div>
                 </div>
             </div>
@@ -1557,21 +1639,21 @@
                 </div>
                 <div class="temp-slot-inputs">
                     <input type="text" id="tempPosInput" maxlength="10" placeholder="板位" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
-                    <input type="text" id="tempPmcInput" maxlength="20" placeholder="號碼" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
-                    <button type="button" class="temp-add-btn" onclick="addTempManifestSlot()">新增</button>
+                    <input type="text" id="tempPmcInput" maxlength="20" placeholder="貨板號碼" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
+                     <button type="button" class="temp-add-btn" onclick="addTempManifestSlot()">新增</button>
                 </div>
                 <div class="temp-slot-chips" id="tempManifestChips"></div>
             </div>
 
-            <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center;">透過連結並複製AI內容，貼上包含「位置」與「PMC號碼」的文字<br>（改變版本號自動對比更改板位；貼上或編輯即自動連動）</p>
+            <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center;">格式：貨板位置、完整貨板號碼、重量、板型（改變版本號自動對比；貼上或編輯即自動連動）</p>
             <div style="background:#f1f2f6; border:1px solid #dcdde1; border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:11px; font-weight:bold; color:#34495e;">AI 提示詞指令</span>
                     <button type="button" onclick="copyAiPromptText()" style="padding:4px 10px; border:none; background:#00b894; color:white; border-radius:6px; font-weight:bold; cursor:pointer; font-size:11px;">複製指令</button>
                 </div>
-                <textarea id="aiPromptText" rows="2" style="width:100%; padding:6px 8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box; font-size:12px; line-height:1.35; background:#ffffff; color:#2d3436;">預設每次只提供貨板位置和完整的貨板號碼 根據字母順序排序 例如：A1 PMC12345R9 不用額外提供其他文字</textarea>
+                <textarea id="aiPromptText" rows="1" style="width:100%; padding:6px 8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box; font-size:12px; line-height:1.35; background:#ffffff; color:#2d3436;">預設每次只提供貨板位置、完整的貨板號碼、重量（/C/後的數字）和板型（Q6/Q7/A2/H2/ZC/X8），根據字母順序排序 例如：A1 PMC12345R9 2450 Q6 不用額外提供其他文字</textarea>
             </div>
-            <textarea id="manifestText" rows="8" placeholder="例如：&#10;A1 67890 或 A1 PMC12345R9&#10;11P 12345&#10;12P PMC67890R9" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box;" oninput="onManifestTextInput()"></textarea>
+            <textarea id="manifestText" rows="8" placeholder="例如：&#10;A1 PMC12345R9 2450 Q6&#10;11P PMC67890R9 /C/1850 H2&#10;12P, AKE12345CX, 950, A2" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box;" oninput="onManifestTextInput()"></textarea>
             <div style="display:flex; gap:10px;">
                 <button onclick="clearManifestData()" style="flex:1; padding:12px; border:none; background:#d63031; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">清除艙單資料</button>
                 <button onclick="copyAndRedirect()" style="flex:1; padding:12px; border:none; background:#0984e3; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">AI連結並貼上</button>
@@ -1647,7 +1729,7 @@
                 <h4>2. 機型選擇與艙單聯動</h4>
                 <ul>
                     <li><strong>機型選擇選單</strong>：可切換「智能」自動適配佈局，或指定 B744、B748、B77L、B76F、A330 機型。</li>
-                    <li><strong>貼上艙單文字</strong>：貼上包含「位置」及「PMC 編號（支援 5 位簡化或完整編碼）」的文字即自動聯動。</li>
+                    <li><strong>貼上艙單文字</strong>：支援「貨板位置、完整貨板號碼、重量（/C/後的數字）、板型（Q6/Q7/A2/H2/ZC/X8）」格式（亦相容舊版雙欄格式）；貨板方格左上角顯示重量、右上角顯示板型。</li>
                 </ul>
                 <h4>3. 自定義行列、版本對比與臨時板位</h4>
                 <ul>
@@ -1658,7 +1740,7 @@
                 </ul>
                 <h4>4. 設定與防誤觸確認</h4>
                 <ul>
-                    <li><strong>設定選單</strong>：內含「完整顯示／簡化顯示」切換、「字體大小」調整及「使用說明書」。</li>
+                    <li><strong>設定選單</strong>：內含「完整顯示／簡化顯示」、「顯示／隱藏重量與板型」、「字體大小」、「自定義行列」及「使用說明書」。</li>
                     <li><strong>二次確認防誤觸</strong>：點擊機型平面圖板位時會彈出確認按鈕，避免雨天操作誤觸相鄰板位。</li>
                     <li><strong>實時同步與備份</strong>：透過「同步」可建立房間供多人唯讀檢視，系統亦內建三重自動備份保險箱。</li>
                 </ul>
@@ -2536,7 +2618,15 @@
 
         let currentView = 'PMC';
         let showFullPMC = false;
+        let showWeightContour = true;
         let currentFontScale = 1;
+        const VALID_CONTOUR_CODES = new Set(['Q6', 'Q7', 'A2','W2','H2','H3','ZA','ZB', 'ZC', 'X8']);
+        const OVERWEIGHT_THRESHOLD = 4499;
+        function isOverweight(weight) {
+            if (weight === undefined || weight === null || weight === '') return false;
+            const num = parseFloat(String(weight).trim().replace(/,/g, ''));
+            return Number.isFinite(num) && num > OVERWEIGHT_THRESHOLD;
+        }
 
         let supabaseClient = null;
         let syncChannel = null;
@@ -2693,7 +2783,7 @@ function refreshCSlotCache() {
 function refreshLSlotCache() {
     lSlotCache.clear();
     document.querySelectorAll('.l-slot').forEach(el => {
-        lSlotCache.set(el.dataset.acid, { el, badge: el.querySelector('.loc-seq-badge'), trackerSpan: el.querySelector('.loc-tracker-id'), pmcSpan: el.querySelector('.loc-pmc-num') });
+        lSlotCache.set(el.dataset.acid, { el, badge: el.querySelector('.loc-seq-badge'), trackerSpan: el.querySelector('.loc-tracker-id'), pmcSpan: el.querySelector('.loc-pmc-num'), weightSpan: el.querySelector('.loc-weight-tag'), contourSpan: el.querySelector('.loc-contour-tag') });
     });
 }
 
@@ -2703,8 +2793,13 @@ function refreshLSlotCache() {
                 if (savedShowFull !== null) {
                     showFullPMC = (savedShowFull === 'true');
                 }
+                const savedShowWeightContour = localStorage.getItem('cargo_show_weight_contour');
+                if (savedShowWeightContour !== null) {
+                    showWeightContour = (savedShowWeightContour === 'true');
+                }
                 loadSavedFontScale();
                 updatePMCFormatUI();
+                updateWeightContourUI();
                 loadSavedPmcLayoutConfig();
                 loadSavedManifestVersions();
                 loadSavedTempPositions();
@@ -3935,6 +4030,11 @@ function refreshLSlotCache() {
                             tempAddedPositions = new Set(meta.tempPositions.map(p => normalizeNumericCargoPosition(String(p))).filter(p => p && !isNumericPositionExceeding2Digits(p)));
                             localStorage.setItem('cargo_temp_positions_v1', JSON.stringify(Array.from(tempAddedPositions)));
                         }
+                        if (adoptDisplay && typeof meta.showWeightContour === 'boolean' && meta.showWeightContour !== showWeightContour) {
+                            showWeightContour = meta.showWeightContour;
+                            localStorage.setItem('cargo_show_weight_contour', showWeightContour);
+                            updateWeightContourUI();
+                        }
                         if (meta.manifestVersion && !data.manifest_versions) {
                             manifestVersionState.currentVersion = meta.manifestVersion;
                             manifestVersionState.compareVersion = meta.compareVersion || '';
@@ -4066,10 +4166,10 @@ function refreshLSlotCache() {
             localStorage.setItem('cargo_font_scale', String(scale));
             const root = document.documentElement.style;
             const presets = {
-                1:    { cargoH: '70px', pmcIn: '16px', slotId: '9px',   locTag: '10px', locH: '64px', locName: '13px', locTrk: '11px', label: '' },
-                1.15: { cargoH: '76px', pmcIn: '18px', slotId: '10.5px',locTag: '11.5px',locH: '70px', locName: '15px', locTrk: '12.5px', label: '中大' },
-                1.3:  { cargoH: '82px', pmcIn: '20px', slotId: '12px',  locTag: '13px', locH: '76px', locName: '17px', locTrk: '14px', label: '特大' },
-                1.45: { cargoH: '90px', pmcIn: '22px', slotId: '13px',  locTag: '14px', locH: '84px', locName: '19px', locTrk: '15.5px', label: '超大' }
+                1:    { cargoH: '70px', pmcIn: '16px', slotId: '9px',   locTag: '10px', locH: '64px', locName: '13px', locTrk: '11px', locMeta: '9px',  label: '' },
+                1.15: { cargoH: '76px', pmcIn: '18px', slotId: '10.5px',locTag: '11.5px',locH: '70px', locName: '15px', locTrk: '12.5px', locMeta: '10px', label: '中大' },
+                1.3:  { cargoH: '82px', pmcIn: '20px', slotId: '12px',  locTag: '13px', locH: '76px', locName: '17px', locTrk: '14px', locMeta: '11px', label: '特大' },
+                1.45: { cargoH: '90px', pmcIn: '22px', slotId: '13px',  locTag: '14px', locH: '84px', locName: '19px', locTrk: '15.5px', locMeta: '12px', label: '超大' }
             };
             const p = presets[scale] || presets[1];
             root.setProperty('--font-scale', String(scale));
@@ -4080,6 +4180,7 @@ function refreshLSlotCache() {
             root.setProperty('--loc-slot-h', p.locH);
             root.setProperty('--loc-name-size', p.locName);
             root.setProperty('--loc-tracker-size', p.locTrk);
+            root.setProperty('--loc-meta-size', p.locMeta);
 
             const menuBtn = document.getElementById('fontSizeMenuBtn');
             if (menuBtn) {
@@ -4123,6 +4224,30 @@ function refreshLSlotCache() {
             localStorage.setItem('cargo_show_full_pmc', showFullPMC);
             updatePMCFormatUI();
             processManifest(true);
+            if (syncRole === 'host') broadcastFullState();
+        }
+
+        function updateWeightContourUI() {
+            document.body.classList.toggle('show-weight-contour', !!showWeightContour);
+            const btn = document.getElementById('toggleWeightContourBtn');
+            if (btn) {
+                if (showWeightContour) {
+                    btn.innerText = '隱藏重量/板型';
+                    btn.classList.add('active');
+                } else {
+                    btn.innerText = '顯示重量/板型';
+                    btn.classList.remove('active');
+                }
+            }
+        }
+
+        function toggleWeightContour() {
+            // 主控者與閱讀者皆可切換顯示貨板重量與板型資料；閱讀者選擇只影響本機畫面。
+            document.getElementById('settingsDropdown')?.classList.remove('open');
+            showWeightContour = !showWeightContour;
+            localStorage.setItem('cargo_show_weight_contour', showWeightContour);
+            updateWeightContourUI();
+            showRedundancyToast(showWeightContour ? '✅ 已顯示貨板重量與板型資料' : '🙈 已隱藏貨板重量與板型資料', 2000);
             if (syncRole === 'host') broadcastFullState();
         }
 
@@ -4333,7 +4458,7 @@ function refreshLSlotCache() {
             const isDoor = doorPositions[ac] && doorPositions[ac].includes(id);
             const is20ft = /^[A-Z]{3}$/.test(id) && !tempAddedPositions.has(id);
             const isTemp = tempAddedPositions.has(id) ? 'is-temp-slot' : '';
-            return `<div class="l-slot ${isDoor ? 'is-door' : ''} ${is20ft ? 'is-20ft' : ''} ${isTemp}" data-acid="${ac}-${id}" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
+            return `<div class="l-slot ${isDoor ? 'is-door' : ''} ${is20ft ? 'is-20ft' : ''} ${isTemp}" data-acid="${ac}-${id}" data-weight="" data-contour="" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-weight-tag"></span><span class="loc-contour-tag"></span><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
         }
 
         function buildLocateMaps() {
@@ -4413,24 +4538,28 @@ function refreshLSlotCache() {
             let text = document.getElementById('manifestText').value;
             let lines = text.split('\n');
             let idx1 = -1, idx2 = -1;
+            let rawPos1 = pos1, rawPos2 = pos2;
 
             for (let i = 0; i < lines.length; i++) {
-                let lineUpper = lines[i].toUpperCase();
-                if (!extractPMCToken(lineUpper)) continue;
-                let words = lineUpper.replace(/[^A-Z0-9\-]/g, ' ').split(/\s+/);
-                if (words.includes(pos1) && idx1 === -1) idx1 = i;
-                else if (words.includes(pos2) && idx2 === -1) idx2 = i;
+                const parsedLine = parseManifestLine(lines[i]);
+                if (!parsedLine || !parsedLine.pos) continue;
+                if (parsedLine.pos === pos1 && idx1 === -1) { idx1 = i; rawPos1 = parsedLine.rawPos || pos1; }
+                else if (parsedLine.pos === pos2 && idx2 === -1) { idx2 = i; rawPos2 = parsedLine.rawPos || pos2; }
             }
 
+            const replaceFirstPosToken = (line, oldTok, newTok) => {
+                const escaped = oldTok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return line.replace(new RegExp(`(^|[^A-Za-z0-9])${escaped}(?=$|[^A-Za-z0-9])`, 'i'), `$1${newTok}`);
+            };
+
             if (idx1 !== -1 && idx2 !== -1) {
-                let r1 = new RegExp(`\\b${pos1}\\b`, 'i'), r2 = new RegExp(`\\b${pos2}\\b`, 'i');
-                lines[idx1] = lines[idx1].replace(r1, '__TEMP_POS__');
-                lines[idx2] = lines[idx2].replace(r2, pos1);
+                lines[idx1] = replaceFirstPosToken(lines[idx1], rawPos1, '__TEMP_POS__');
+                lines[idx2] = replaceFirstPosToken(lines[idx2], rawPos2, pos1);
                 lines[idx1] = lines[idx1].replace('__TEMP_POS__', pos2);
             } else if (idx1 !== -1 && idx2 === -1) {
-                lines[idx1] = lines[idx1].replace(new RegExp(`\\b${pos1}\\b`, 'i'), pos2);
+                lines[idx1] = replaceFirstPosToken(lines[idx1], rawPos1, pos2);
             } else if (idx1 === -1 && idx2 !== -1) {
-                lines[idx2] = lines[idx2].replace(new RegExp(`\\b${pos2}\\b`, 'i'), pos1);
+                lines[idx2] = replaceFirstPosToken(lines[idx2], rawPos2, pos1);
             }
 
             const newText = lines.join('\n');
@@ -4459,6 +4588,8 @@ function refreshLSlotCache() {
             const pos = el.querySelector('.loc-name')?.innerText.trim() || posParts.join('-');
             const pmcNum = (el.querySelector('.loc-pmc-num')?.innerText || '').trim();
             const trackerId = (el.querySelector('.loc-tracker-id')?.innerText || '').trim();
+            const weight = (el.dataset.weight || '').trim();
+            const contour = (el.dataset.contour || '').trim();
             const isLoaded = el.classList.contains('loaded');
 
             const acNames = { '74Y': 'B744', '74N': 'B748', '333': 'A330', '76F': 'B76F', '77L': 'B77L', '智能': '智能佈局' };
@@ -4473,12 +4604,22 @@ function refreshLSlotCache() {
                 const lines = [` 板位：<span style="color:#d63031; font-size:25px;">${pos}</span>`];
                 if (pmcNum) lines.push(`貨板號碼：<span style="color:#d63031; font-size:25px;">${pmcNum}</span>`);
                 if (trackerId) lines.push(`抄板位置：<span style="color:#d63031; font-size:25px;">${trackerId}</span>`);
+                if (weight || contour) {
+                    const metaParts = [];
+                    if (weight) {
+                        const weightColor = isOverweight(weight) ? '#d63031' : '#0984e3';
+                        metaParts.push(`重量：<span style="color:${weightColor}; font-size:18px; font-weight:900;">${weight} kg</span>`);
+                    }
+                    if (contour) metaParts.push(`板型：<span style="color:#2c3e50; font-size:18px;">${contour}</span>`);
+                    lines.push(metaParts.join(' ｜ '));
+                }
                 if (currentManifestDiff && currentManifestDiff.byPos && currentManifestDiff.byPos[pos]) {
                     const d = currentManifestDiff.byPos[pos];
                     if (d.type === 'added') {
                         lines.push(`<span style="color:#00b894; font-size:13px;">🆕 版本新增${d.movedFrom ? `（原 ${d.movedFrom}）` : ''}</span>`);
                     } else if (d.type === 'changed') {
-                        lines.push(`<span style="color:#e67e22; font-size:13px;">✏️ 版本變更：原 ${d.oldCode} → ${d.newCode}</span>`);
+                        const changeDetail = d.onlyMetaChanged ? d.metaDiffText : `原 ${d.oldCode} → ${d.newCode}`;
+                        lines.push(`<span style="color:#e67e22; font-size:13px;">✏️ 版本變更：${changeDetail}</span>`);
                     } else if (d.type === 'removed') {
                         lines.push(`<span style="color:#d63031; font-size:13px;">⚠️ 此板位在新版本已移除（原 ${d.oldCode}）</span>`);
                     }
@@ -4555,11 +4696,13 @@ function refreshLSlotCache() {
                         badge.innerText = seqIdx + 1;
                         badge.style.display = 'flex';
                     }
+                    slot.classList.add('has-seq-badge');
                 } else {
                     if (badge) {
                         badge.innerText = '';
                         badge.style.display = 'none';
                     }
+                    slot.classList.remove('has-seq-badge');
                 }
             });
 
@@ -4835,6 +4978,208 @@ function refreshLSlotCache() {
             return false;
         }
 
+        function formatWeightDigits(rawNumStr) {
+            if (rawNumStr === undefined || rawNumStr === null) return '';
+            const s = String(rawNumStr).trim().replace(/,/g, '');
+            if (!/^\d+(?:\.\d+)?$/.test(s)) return '';
+            const num = parseFloat(s);
+            if (!isFinite(num) || num < 0) return '';
+            if (s.includes('.')) {
+                return String(num);
+            }
+            return String(parseInt(s, 10));
+        }
+
+        function normalizeSinglePositionToken(token) {
+            const preservedDPositions = new Set(['DE', 'DL', 'DR', 'DEC', 'DEL', 'DER']);
+            const upper = (token || '').toUpperCase().trim();
+            if (!upper) return upper;
+            if (/^[A-Z]{3}\d{4,5}[A-Z0-9]*$/.test(upper) || /^\d{4,5}$/.test(upper)) {
+                return upper;
+            }
+            const corrected100 = normalizeNumericCargoPosition(upper);
+            if (corrected100 !== upper) {
+                return corrected100;
+            }
+            if (tempAddedPositions.has(upper) || isNumericPositionExceeding2Digits(upper)) {
+                return upper;
+            }
+            if (preservedDPositions.has(upper)) {
+                return upper;
+            }
+            if ((upper.startsWith('D') || upper.startsWith('I')) && upper.length >= 2) {
+                const stripped = normalizeNumericCargoPosition(upper.slice(1));
+                if (!isNumericPositionExceeding2Digits(stripped)) {
+                    const isValidMainPos =
+                        /^[A-Z]$/.test(stripped) ||
+                        /^[A-Z][LRC]$/.test(stripped) ||
+                        /^(?!([A-Z])\1)[A-Z]{2}[LRC]?$/.test(stripped) ||
+                        /^[A-Z]{1,2}\d{1,2}[LRC]?$/.test(stripped);
+                    const isValidLowerPos = /^[1-9]\d?[A-Z]?$/.test(stripped);
+                    if (isValidMainPos || isValidLowerPos) {
+                        return stripped;
+                    }
+                }
+            }
+            return upper;
+        }
+
+        /* 解析單行艙單：支援「位置、完整貨板號碼、重量(/C/後數字)、板型(Q6/Q7/A2/H2/ZC/X8)」及舊版雙欄格式 */
+        function parseManifestLine(rawLine, preferredPositionsSet = null) {
+            if (!rawLine || typeof rawLine !== 'string') return null;
+            // 僅將非 CSV 分隔的千分位逗號（如 " 2,450 "）合併為純數字
+            const preCleaned = rawLine
+                .toUpperCase()
+                .replace(/(^|[\s\/])(\d{1,2}),(\d{3})(?=$|[\s,，;；\/]|K(?:G|GS)?\b)/g, '$1$2$3');
+
+            // 優先擷取明確的 /C/<數字> 或 C/<數字> 重量標記（亦支援後方緊接板型如 /C/2450Q6），並將其自 token 中標記消耗避免誤判 C 為板位
+            let explicitWeight = '';
+            let explicitContour = '';
+            let lineWithoutSlashC = preCleaned.replace(
+                /(?:^|[\s,，;；\/])C\/\s*(\d+(?:\.\d+)?)\s*(?:K(?:G|GS)?)?(Q6|Q7|A2|H2|ZC|X8)?(?=$|[\s,，;；\/])/g,
+                (match, numStr, cCode) => {
+                    if (!explicitWeight) explicitWeight = formatWeightDigits(numStr);
+                    if (cCode && !explicitContour) explicitContour = cCode;
+                    return ' ';
+                }
+            );
+
+            // 將欄位切成含字元位置資訊的 token，便於 normalizeManifestPositions 只替換板位 token
+            const tokens = [];
+            const tokenRegex = /[A-Z0-9]+(?:\.[A-Z0-9]+)?/g;
+            let m;
+            while ((m = tokenRegex.exec(lineWithoutSlashC)) !== null) {
+                tokens.push({ raw: m[0], index: m.index });
+            }
+            if (tokens.length === 0) return null;
+
+            // 尋找 ULD 貨板號碼：先找完整 ULD 格式，再找獨立 4~5 位純數字（排除帶 KG/K 後綴的重量）
+            let pmcIdx = -1;
+            let pmcToken = null;
+            for (let i = 0; i < tokens.length; i++) {
+                if (/^[A-Z]{3}\d{4,5}[A-Z0-9]*$/.test(tokens[i].raw)) {
+                    pmcIdx = i;
+                    pmcToken = tokens[i].raw;
+                    break;
+                }
+            }
+            if (pmcIdx === -1) {
+                for (let i = 0; i < tokens.length; i++) {
+                    if (/^\d{4,5}$/.test(tokens[i].raw)) {
+                        pmcIdx = i;
+                        pmcToken = tokens[i].raw;
+                        break;
+                    }
+                }
+            }
+            if (!pmcToken) return null;
+
+            const used = new Set([pmcIdx]);
+
+            // 1. 先辨識板型（Q6/Q7/A2/H2/ZC/X8）：優先使用 /C/ 後緊接的板型，否則從貨板號碼後方查找，避免將位於號碼前方的板位 A2 誤判為板型
+            let contour = explicitContour;
+            if (!contour) {
+                for (let i = pmcIdx + 1; i < tokens.length; i++) {
+                    if (!used.has(i) && VALID_CONTOUR_CODES.has(tokens[i].raw)) {
+                        contour = tokens[i].raw;
+                        used.add(i);
+                        break;
+                    }
+                }
+            }
+            if (!contour) {
+                // 若板型寫在貨板號碼之前，僅認非常見主艙板位代碼（Q6/Q7/H2/ZC/X8），保留 A2 給板位判定
+                for (let i = 0; i < pmcIdx; i++) {
+                    const tok = tokens[i].raw;
+                    if (!used.has(i) && VALID_CONTOUR_CODES.has(tok) && tok !== 'A2') {
+                        contour = tok;
+                        used.add(i);
+                        break;
+                    }
+                }
+            }
+
+            // 2. 辨識帶 KG/K 單位或小數點的明確重量（若尚無 /C/ 重量）
+            let weight = explicitWeight;
+            if (!weight) {
+                for (let i = 0; i < tokens.length; i++) {
+                    if (used.has(i)) continue;
+                    const wm = tokens[i].raw.match(/^(\d+(?:\.\d+)?)(?:K(?:G|GS)?)$/);
+                    if (wm) {
+                        weight = formatWeightDigits(wm[1]);
+                        used.add(i);
+                        break;
+                    }
+                    if (/^\d+\.\d+$/.test(tokens[i].raw) && i > pmcIdx) {
+                        weight = formatWeightDigits(tokens[i].raw);
+                        used.add(i);
+                        break;
+                    }
+                }
+            }
+
+            // 3. 辨識貨板位置：優先掃描貨板號碼前方的 token，再掃描後方
+            let pos = null;
+            let rawPos = null;
+            let posIdx = -1;
+            const searchOrder = [];
+            for (let i = 0; i < pmcIdx; i++) searchOrder.push(i);
+            for (let i = pmcIdx + 1; i < tokens.length; i++) searchOrder.push(i);
+
+            for (const i of searchOrder) {
+                if (used.has(i)) continue;
+                const rawTok = tokens[i].raw;
+                // 貨板號碼後方的純數字（如 150、850、2450）應視為重量，不可誤當板位
+                if (i > pmcIdx && /^\d+(?:\.\d+)?$/.test(rawTok)) continue;
+                const normTok = normalizeSinglePositionToken(rawTok);
+                if (!normTok || isNumericPositionExceeding2Digits(normTok)) continue;
+                if (preferredPositionsSet) {
+                    if (preferredPositionsSet.has(normTok)) {
+                        pos = normTok; rawPos = rawTok; posIdx = i; used.add(i); break;
+                    }
+                } else if (isValidExtractedPosition(normTok, tempAddedPositions)) {
+                    pos = normTok; rawPos = rawTok; posIdx = i; used.add(i); break;
+                }
+            }
+
+            // 若有 preferredPositionsSet 但未直接命中（例如臨時或新機型板位），容許回退至位置格式驗證
+            if (!pos && preferredPositionsSet) {
+                for (const i of searchOrder) {
+                    if (used.has(i)) continue;
+                    const rawTok = tokens[i].raw;
+                    if (i > pmcIdx && /^\d+(?:\.\d+)?$/.test(rawTok)) continue;
+                    const normTok = normalizeSinglePositionToken(rawTok);
+                    if (!normTok || isNumericPositionExceeding2Digits(normTok)) continue;
+                    if (VALID_CONTOUR_CODES.has(normTok) && i > pmcIdx) continue;
+                    if (isValidExtractedPosition(normTok, tempAddedPositions)) {
+                        pos = normTok; rawPos = rawTok; posIdx = i; used.add(i); break;
+                    }
+                }
+            }
+
+            // 4. 若尚無重量，從貨板號碼後方剩餘的純數字 token 擷取重量（支援如 150、890、2450、0）
+            if (!weight) {
+                for (let i = pmcIdx + 1; i < tokens.length; i++) {
+                    if (used.has(i)) continue;
+                    const wm = tokens[i].raw.match(/^(\d+(?:\.\d+)?)(?:K(?:G|GS)?)?$/);
+                    if (wm) {
+                        weight = formatWeightDigits(wm[1]);
+                        used.add(i);
+                        break;
+                    }
+                }
+            }
+
+            return {
+                pos,
+                rawPos,
+                posIdx,
+                pmcToken,
+                weight,
+                contour
+            };
+        }
+
         function extractPMCToken(lineUpper) {
             if (!lineUpper) return null;
             const fullMatch = lineUpper.match(/\b[A-Z]{3}\d{4,5}[A-Z0-9]*\b/);
@@ -4846,6 +5191,7 @@ function refreshLSlotCache() {
         function buildSyncMetaPayload() {
             return {
                 pmcLayout: pmcLayoutConfig,
+                showWeightContour: !!showWeightContour,
                 manifestVersion: manifestVersionState.currentVersion,
                 compareVersion: manifestVersionState.compareVersion,
                 baselineManifestText: getBaselineManifestText(),
@@ -5111,23 +5457,29 @@ function refreshLSlotCache() {
             }
             const manifestBox = document.getElementById('manifestText');
             const lines = (manifestBox ? manifestBox.value : '').split('\n');
-            const codeByPos = {};
+            const infoByPos = {};
             lines.forEach(line => {
-                const upper = line.toUpperCase();
-                const pmc = extractPMCToken(upper);
-                if (!pmc) return;
-                const words = upper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
-                for (const w of words) {
-                    if (tempAddedPositions.has(w)) {
-                        codeByPos[w] = pmc;
-                        break;
-                    }
+                const parsedLine = parseManifestLine(line, tempAddedPositions);
+                if (!parsedLine || !parsedLine.pos) return;
+                if (tempAddedPositions.has(parsedLine.pos)) {
+                    infoByPos[parsedLine.pos] = parsedLine;
                 }
             });
 
             container.innerHTML = list.map(pos => {
-                const code = codeByPos[pos] ? `:${codeByPos[pos]}` : '';
-                return `<span class="temp-slot-chip"><span>臨 ${pos}${code}</span><button type="button" onclick="removeTempManifestSlot('${pos}')" title="移除臨時板位">✕</button></span>`;
+                const info = infoByPos[pos];
+                const extraParts = [];
+                if (info && info.weight) {
+                    extraParts.push(
+                        isOverweight(info.weight)
+                            ? `<span style="color:#d63031; font-weight:900;">${info.weight}kg</span>`
+                            : `${info.weight}kg`
+                    );
+                }
+                if (info && info.contour) extraParts.push(info.contour);
+                const code = info ? `:${info.pmcToken}` : '';
+                const extra = extraParts.length ? ` (${extraParts.join('/')})` : '';
+                return `<span class="temp-slot-chip"><span>臨 ${pos}${code}${extra}</span><button type="button" onclick="removeTempManifestSlot('${pos}')" title="移除臨時板位">✕</button></span>`;
             }).join('');
         }
 
@@ -5135,11 +5487,15 @@ function refreshLSlotCache() {
             if (syncRole === 'viewer') return;
             const posEl = document.getElementById('tempPosInput');
             const pmcEl = document.getElementById('tempPmcInput');
+            const weightEl = document.getElementById('tempWeightInput');
+            const contourEl = document.getElementById('tempContourSelect');
             const manifestBox = document.getElementById('manifestText');
             if (!posEl || !pmcEl || !manifestBox) return;
 
             let pos = posEl.value.toUpperCase().trim().replace(/\s+/g, '');
             const pmcRaw = pmcEl.value.toUpperCase().trim().replace(/\s+/g, '');
+            const weightRaw = weightEl ? weightEl.value.trim().replace(/,/g, '') : '';
+            const contourVal = contourEl ? contourEl.value.toUpperCase().trim() : '';
 
             if (!pos || !pmcRaw) {
                 alert('請同時輸入「板位位置」與「貨板號碼」。');
@@ -5160,21 +5516,35 @@ function refreshLSlotCache() {
                 return;
             }
 
+            let formattedWeight = '';
+            if (weightRaw) {
+                formattedWeight = formatWeightDigits(weightRaw.replace(/k(?:g|gs)?$/i, ''));
+                if (!formattedWeight) {
+                    alert('貨板重量格式不正確，請輸入純數字（例如 2450 或 1850.5）。');
+                    return;
+                }
+            }
+            if (contourVal && !VALID_CONTOUR_CODES.has(contourVal)) {
+                alert('板型只支援 Q6 / Q7 / A2 / H2 / ZC / X8。');
+                return;
+            }
+            const formattedLine = [pos, pmcToken, formattedWeight, contourVal].filter(Boolean).join(' ');
+
             const lines = manifestBox.value ? manifestBox.value.split('\n') : [];
             let existingIdx = -1;
             for (let i = 0; i < lines.length; i++) {
-                const words = lines[i].toUpperCase().replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
-                if (words.includes(pos)) {
+                const parsedLine = parseManifestLine(lines[i]);
+                if (parsedLine && parsedLine.pos === pos) {
                     existingIdx = i;
                     break;
                 }
             }
 
             if (existingIdx !== -1) {
-                if (!confirm(`艙單中已存在板位「${pos}」，是否將其號碼更新為「${pmcToken}」？`)) return;
-                lines[existingIdx] = `${pos} ${pmcToken}`;
+                if (!confirm(`艙單中已存在板位「${pos}」，是否更新為「${formattedLine}」？`)) return;
+                lines[existingIdx] = formattedLine;
             } else {
-                lines.push(`${pos} ${pmcToken}`);
+                lines.push(formattedLine);
             }
 
             tempAddedPositions.add(pos);
@@ -5184,6 +5554,8 @@ function refreshLSlotCache() {
             isAwaitingNewManifestPaste = false;
             posEl.value = '';
             pmcEl.value = '';
+            if (weightEl) weightEl.value = '';
+            if (contourEl) contourEl.value = '';
 
             processManifest(true);
             renderTempSlotChips();
@@ -5197,8 +5569,8 @@ function refreshLSlotCache() {
             saveTempPositionsState();
             if (manifestBox) {
                 const filtered = manifestBox.value.split('\n').filter(line => {
-                    const words = line.toUpperCase().replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
-                    return !words.includes(pos);
+                    const parsedLine = parseManifestLine(line);
+                    return !(parsedLine && parsedLine.pos === pos);
                 });
                 manifestBox.value = filtered.join('\n');
             }
@@ -5213,37 +5585,29 @@ function refreshLSlotCache() {
             const normalized = normalizeManifestPositions(rawText);
             const lines = normalized.split('\n');
             lines.forEach(line => {
-                const lineUpper = line.toUpperCase();
-                const pmcToken = extractPMCToken(lineUpper);
-                if (!pmcToken) return;
-                const parsed = parseULDCode(pmcToken);
-                const words = lineUpper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
-                let foundPos = null;
-                for (const w of words) {
-                    if (!w) continue;
-                    if (isNumericPositionExceeding2Digits(w)) continue;
-                    if (knownPositionsSet.has(w) || isValidExtractedPosition(w, tempAddedPositions)) {
-                        foundPos = w;
-                        break;
-                    }
-                }
-                if (foundPos) {
-                    map[foundPos] = {
-                        pos: foundPos,
-                        fullCode: parsed.full,
-                        prefix: parsed.prefix,
-                        num5: parsed.num5
-                    };
-                }
+                const parsedLine = parseManifestLine(line, knownPositionsSet);
+                if (!parsedLine || !parsedLine.pos || !parsedLine.pmcToken) return;
+                const parsed = parseULDCode(parsedLine.pmcToken);
+                map[parsedLine.pos] = {
+                    pos: parsedLine.pos,
+                    fullCode: parsed.full,
+                    prefix: parsed.prefix,
+                    num5: parsed.num5,
+                    weight: parsedLine.weight || '',
+                    contour: parsedLine.contour || ''
+                };
             });
             return map;
         }
 
         function isSameManifestPallet(a, b) {
             if (!a || !b) return false;
-            if (a.fullCode === b.fullCode) return true;
-            if ((!a.prefix || !b.prefix) && a.num5 && b.num5 && a.num5 === b.num5) return true;
-            return false;
+            const sameCode = (a.fullCode === b.fullCode) || ((!a.prefix || !b.prefix) && a.num5 && b.num5 && a.num5 === b.num5);
+            if (!sameCode) return false;
+            // 若兩版本皆有提供重量/板型且不一致，視為變更
+            if (a.weight && b.weight && a.weight !== b.weight) return false;
+            if (a.contour && b.contour && a.contour !== b.contour) return false;
+            return true;
         }
 
         function computeManifestDiff(baselineText, currentText, knownPositionsSet) {
@@ -5274,13 +5638,23 @@ function refreshLSlotCache() {
                     byPos[pos] = rec;
                     removed.push(rec);
                 } else if (oldItem && newItem && !isSameManifestPallet(oldItem, newItem)) {
+                    const sameCode = (oldItem.fullCode === newItem.fullCode) || ((!oldItem.prefix || !newItem.prefix) && oldItem.num5 && newItem.num5 && oldItem.num5 === newItem.num5);
+                    const metaDiffParts = [];
+                    if (oldItem.weight && newItem.weight && oldItem.weight !== newItem.weight) {
+                        metaDiffParts.push(`${oldItem.weight}→${newItem.weight}`);
+                    }
+                    if (oldItem.contour && newItem.contour && oldItem.contour !== newItem.contour) {
+                        metaDiffParts.push(`${oldItem.contour}→${newItem.contour}`);
+                    }
                     const rec = {
                         type: 'changed',
                         pos,
                         oldCode: oldItem.fullCode,
                         oldShort: oldItem.num5 || oldItem.fullCode,
                         newCode: newItem.fullCode,
-                        newShort: newItem.num5 || newItem.fullCode
+                        newShort: newItem.num5 || newItem.fullCode,
+                        onlyMetaChanged: sameCode && metaDiffParts.length > 0,
+                        metaDiffText: metaDiffParts.join(' ')
                     };
                     byPos[pos] = rec;
                     changed.push(rec);
@@ -5354,7 +5728,7 @@ function refreshLSlotCache() {
 
                         const chips = [
                             ...d.added.map(x => `<span class="diff-chip added">+${x.pos}: ${x.newShort}${x.movedFrom ? `(原${x.movedFrom})` : ''}</span>`),
-                            ...d.changed.map(x => `<span class="diff-chip changed">✎${x.pos}: ${x.oldShort}→${x.newShort}</span>`),
+                            ...d.changed.map(x => `<span class="diff-chip changed">✎${x.pos}: ${x.onlyMetaChanged ? x.metaDiffText : `${x.oldShort}→${x.newShort}`}</span>`),
                             ...d.removed.map(x => `<span class="diff-chip removed">-${x.pos}: ${x.oldShort}${x.movedTo ? `(往${x.movedTo})` : ''}</span>`)
                         ].join('');
 
@@ -5397,51 +5771,15 @@ function refreshLSlotCache() {
 
         function normalizeManifestPositions(rawText) {
             if (!rawText) return rawText;
-            const preservedDPositions = new Set(['DE', 'DL', 'DR', 'DEC', 'DEL', 'DER']);
-
-            return rawText.replace(/\b[A-Za-z0-9]+\b/g, (token) => {
-                const upper = token.toUpperCase();
-
-                // 排除 ULD 貨櫃/貨板編號與純 4~5 位數字號碼，避免誤改
-                if (/^[A-Z]{3}\d{4,5}[A-Z0-9]*$/.test(upper) || /^\d{4,5}$/.test(upper)) {
-                    return token;
+            return rawText.split('\n').map(line => {
+                if (!line.trim()) return line;
+                const parsedLine = parseManifestLine(line);
+                if (parsedLine && parsedLine.rawPos && parsedLine.pos && parsedLine.rawPos !== parsedLine.pos) {
+                    const escaped = parsedLine.rawPos.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    return line.replace(new RegExp(`(^|[^A-Za-z0-9])${escaped}(?=$|[^A-Za-z0-9])`, 'i'), `$1${parsedLine.pos}`);
                 }
-
-                // 自動修正 100 字頭的三位數字貨板位（如 111P -> 11P、112P -> 12P、125P -> 25P）
-                const corrected100 = normalizeNumericCargoPosition(upper);
-                if (corrected100 !== upper) {
-                    return corrected100;
-                }
-
-                if (tempAddedPositions.has(upper) || isNumericPositionExceeding2Digits(upper)) {
-                    return token;
-                }
-
-                // 保留 D 排合法板位（DE、DL、DR、DEC、DEL、DER）
-                if (preservedDPositions.has(upper)) {
-                    return token;
-                }
-
-                // 自動移除 D 或 I 開頭板位的前綴字母（若移除後為 100 字頭三位數亦同步修正為兩位數）
-                if ((upper.startsWith('D') || upper.startsWith('I')) && upper.length >= 2) {
-                    const stripped = normalizeNumericCargoPosition(upper.slice(1));
-                    if (isNumericPositionExceeding2Digits(stripped)) {
-                        return token;
-                    }
-                    const isValidMainPos =
-                        /^[A-Z]$/.test(stripped) ||
-                        /^[A-Z][LRC]$/.test(stripped) ||
-                        /^(?!([A-Z])\1)[A-Z]{2}[LRC]?$/.test(stripped) ||
-                        /^[A-Z]{1,2}\d{1,2}[LRC]?$/.test(stripped);
-                    const isValidLowerPos = /^[1-9]\d?[A-Z]?$/.test(stripped);
-
-                    if (isValidMainPos || isValidLowerPos) {
-                        return stripped;
-                    }
-                }
-
-                return token;
-            });
+                return line;
+            }).join('\n');
         }
 
         function processManifest(isSilent = false) {
@@ -5519,26 +5857,19 @@ function refreshLSlotCache() {
             });
 
             allSourceLines.forEach(line => {
-                const lineUpper = line.toUpperCase();
-                if (!extractPMCToken(lineUpper)) return;
-
-                const words = lineUpper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
-                words.forEach(w => {
-                    if (!w || isNumericPositionExceeding2Digits(w)) return;
-                    if (isValidExtractedPosition(w, tempAddedPositions) || defaultKnownSet.has(w)) {
-                        allExtractedPositions.add(w);
-                    }
-                });
-
-                words.forEach(word => {
-                    if (!word || isNumericPositionExceeding2Digits(word)) return;
-                    const isNumPos = isValidNumericCargoPosition(word) || (tempAddedPositions.has(word) && isValidTempNumericCargoPosition(word));
-                    if (isNumPos) {
-                        if (!defaultKnownSet.has(word)) newDynamicPositions.add(word);
-                    } else if (tempAddedPositions.has(word) && !defaultKnownSet.has(word)) {
-                        newDynamicMainPositions.add(word);
-                    }
-                });
+                const parsedLine = parseManifestLine(line);
+                if (!parsedLine || !parsedLine.pos) return;
+                const w = parsedLine.pos;
+                if (isNumericPositionExceeding2Digits(w)) return;
+                if (isValidExtractedPosition(w, tempAddedPositions) || defaultKnownSet.has(w)) {
+                    allExtractedPositions.add(w);
+                }
+                const isNumPos = isValidNumericCargoPosition(w) || (tempAddedPositions.has(w) && isValidTempNumericCargoPosition(w));
+                if (isNumPos) {
+                    if (!defaultKnownSet.has(w)) newDynamicPositions.add(w);
+                } else if (tempAddedPositions.has(w) && !defaultKnownSet.has(w)) {
+                    newDynamicMainPositions.add(w);
+                }
             });
 
             // 確保明確臨時新增的板位即使未寫進 defaultKnownSet 也加入動態配置
@@ -5771,7 +6102,7 @@ function refreshLSlotCache() {
                 const isDoorClass = currentDoors && currentDoors.includes(p) ? 'is-door' : '';
                 const is20ftClass = span > 1 ? 'is-20ft' : '';
                 const isTempClass = tempAddedPositions.has(p) ? 'is-temp-slot' : '';
-                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass} ${isTempClass}" data-acid="智能-${p}" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
+                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass} ${isTempClass}" data-acid="智能-${p}" data-weight="" data-contour="" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-weight-tag"></span><span class="loc-contour-tag"></span><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
             });
 
             if (actualDividerRow) {
@@ -5921,11 +6252,20 @@ function refreshLSlotCache() {
                 const pmcSpan = slot.querySelector('.loc-pmc-num');
                 const oldSpan = slot.querySelector('.loc-diff-old');
                 const badgeSpan = slot.querySelector('.loc-diff-badge');
+                const weightSpan = slot.querySelector('.loc-weight-tag');
+                const contourSpan = slot.querySelector('.loc-contour-tag');
                 if (trackerSpan) trackerSpan.innerText = '';
                 if (pmcSpan) pmcSpan.innerText = '';
                 if (oldSpan) oldSpan.innerText = '';
                 if (badgeSpan) badgeSpan.innerText = '';
-                slot.classList.remove('matched-pmc', 'diff-added', 'diff-changed', 'diff-removed');
+                if (weightSpan) {
+                    weightSpan.innerText = '';
+                    weightSpan.classList.remove('overweight');
+                }
+                if (contourSpan) contourSpan.innerText = '';
+                slot.dataset.weight = '';
+                slot.dataset.contour = '';
+                slot.classList.remove('matched-pmc', 'diff-added', 'diff-changed', 'diff-removed', 'has-meta');
             });
 
             const counterData = {
@@ -5942,20 +6282,11 @@ function refreshLSlotCache() {
             const num5Frequency = {};
 
             lines.forEach(line => {
-                const lineUpper = line.toUpperCase();
-                const pmcToken = extractPMCToken(lineUpper);
-                if (!pmcToken) return;
+                const parsedLine = parseManifestLine(line, validPositionsSet);
+                if (!parsedLine || !parsedLine.pmcToken) return;
 
-                const parsed = parseULDCode(pmcToken);
-                const words = lineUpper.replace(/[^A-Z0-9]/g, ' ').split(/\s+/);
-                let foundPos = null;
-                for (let word of words) {
-                    if (!word || isNumericPositionExceeding2Digits(word)) continue;
-                    if (validPositionsSet.has(word)) {
-                        foundPos = word;
-                        break;
-                    }
-                }
+                const parsed = parseULDCode(parsedLine.pmcToken);
+                const foundPos = (parsedLine.pos && validPositionsSet.has(parsedLine.pos)) ? parsedLine.pos : null;
 
                 if (parsed.num5) {
                     num5Frequency[parsed.num5] = (num5Frequency[parsed.num5] || 0) + 1;
@@ -5966,6 +6297,8 @@ function refreshLSlotCache() {
                     prefix: parsed.prefix,
                     pmc5Digit: parsed.num5,
                     foundPos: foundPos,
+                    weight: parsedLine.weight || '',
+                    contour: parsedLine.contour || '',
                     matchedPMC: null
                 });
             });
@@ -6006,7 +6339,7 @@ function refreshLSlotCache() {
             let totalMatchedGlobal = 0;
 
             manifestEntries.forEach(entry => {
-                const { fullPMCCode, pmc5Digit, foundPos, matchedPMC } = entry;
+                const { fullPMCCode, pmc5Digit, foundPos, weight, contour, matchedPMC } = entry;
                 const isCollision = pmc5Digit && duplicateNum5Set.has(pmc5Digit);
 
                 if (matchedPMC) {
@@ -6036,10 +6369,18 @@ function refreshLSlotCache() {
                         const acid = `${ac}-${foundPos}`;
                         const cached = lSlotCache.get(acid);
                         if (cached) {
-                            const { el: slot, trackerSpan, pmcSpan } = cached;
+                            const { el: slot, trackerSpan, pmcSpan, weightSpan, contourSpan } = cached;
                             counterData[ac].total++;
                             if (isCollision) counterData[ac].collisions++;
                             if (pmcSpan) pmcSpan.innerText = isCollision ? `⚠️${displayCode}` : displayCode;
+                            slot.dataset.weight = weight || '';
+                            slot.dataset.contour = contour || '';
+                            if (weightSpan) {
+                                weightSpan.innerText = weight || '';
+                                weightSpan.classList.toggle('overweight', isOverweight(weight));
+                            }
+                            if (contourSpan) contourSpan.innerText = contour || '';
+                            slot.classList.toggle('has-meta', !!(weight || contour));
 
                             if (matchedPMC) {
                                 if (trackerSpan) trackerSpan.innerText = matchedPMC.slotId;
@@ -6073,7 +6414,7 @@ function refreshLSlotCache() {
                         } else if (d.type === 'changed') {
                             slot.classList.add('diff-changed');
                             if (badgeSpan) badgeSpan.innerText = '改';
-                            if (oldSpan) oldSpan.innerText = `原:${oldDisp}`;
+                            if (oldSpan) oldSpan.innerText = d.onlyMetaChanged ? d.metaDiffText : `原:${oldDisp}`;
                         } else if (d.type === 'removed') {
                             slot.classList.add('diff-removed');
                             if (badgeSpan) badgeSpan.innerText = d.movedTo ? '調出' : '刪';
@@ -6131,24 +6472,38 @@ function refreshLSlotCache() {
             const unloadedManifestSlots = [];
             const swappedSlots = [];
             let missingInTrackerCount = 0;
+            let totalManifestWeight = 0;
+            let totalLoadedWeight = 0;
+            let hasAnyWeight = false;
 
             slots.forEach(slot => {
                 const pos = slot.querySelector('.loc-name')?.innerText.trim() || slot.dataset.acid.split('-')[1];
                 const uld = (slot.querySelector('.loc-pmc-num')?.innerText || '').replace(/^⚠️/, '').trim();
                 const trackerId = (slot.querySelector('.loc-tracker-id')?.innerText || '').trim();
+                const weight = (slot.dataset.weight || '').trim();
+                const contour = (slot.dataset.contour || '').trim();
+                const weightNum = weight ? parseFloat(weight) : NaN;
                 const isLoaded = slot.classList.contains('loaded');
                 const isSwapped = slot.classList.contains('bd-red');
 
                 if (uld) {
-                    manifestSlots.push({ pos, uld, trackerId, isLoaded });
+                    manifestSlots.push({ pos, uld, trackerId, weight, contour, isLoaded });
                     if (!trackerId) missingInTrackerCount++;
-                    if (!isLoaded) unloadedManifestSlots.push({ pos, uld, trackerId });
+                    if (!isLoaded) unloadedManifestSlots.push({ pos, uld, trackerId, weight, contour });
+                    if (isFinite(weightNum)) {
+                        hasAnyWeight = true;
+                        totalManifestWeight += weightNum;
+                    }
                 }
                 if (isLoaded) {
-                    loadedSlots.push({ acid: slot.dataset.acid, pos, uld, trackerId });
+                    loadedSlots.push({ acid: slot.dataset.acid, pos, uld, trackerId, weight, contour });
+                    if (isFinite(weightNum)) {
+                        hasAnyWeight = true;
+                        totalLoadedWeight += weightNum;
+                    }
                 }
                 if (isSwapped) {
-                    swappedSlots.push({ pos, uld, trackerId });
+                    swappedSlots.push({ pos, uld, trackerId, weight, contour });
                 }
             });
 
@@ -6179,9 +6534,17 @@ function refreshLSlotCache() {
                 `• 已裝載貨板數：${orderedLoaded.length} 板`,
                 `• 艙單未裝載數：${unloadedManifestSlots.length} 板`,
                 `• 抄板未尋獲數：${missingInTrackerCount} 板`,
+                ...(hasAnyWeight ? [`• 重量統計：已裝載 ${Math.round(totalLoadedWeight * 10) / 10} kg / 艙單 ${Math.round(totalManifestWeight * 10) / 10} kg`] : []),
                 `----------------------------------------`,
                 `■ 裝載順序明細（共 ${orderedLoaded.length} 板）`
             ];
+
+            const formatMetaBracket = (item) => {
+                const parts = [];
+                if (item.weight) parts.push(`${item.weight}kg`);
+                if (item.contour) parts.push(item.contour);
+                return parts.length ? ` [${parts.join('/')}]` : '';
+            };
 
             if (orderedLoaded.length === 0) {
                 lines.push(`（尚未標記任何已裝載貨板）`);
@@ -6189,7 +6552,7 @@ function refreshLSlotCache() {
                 orderedLoaded.forEach((item, idx) => {
                     const uldText = item.uld || '無艙單號碼';
                     const trackerText = item.trackerId ? ` [抄板:${item.trackerId}]` : '';
-                    lines.push(`${idx + 1}. 艙位 ${item.pos} — ${uldText}${trackerText}`);
+                    lines.push(`${idx + 1}. 艙位 ${item.pos} — ${uldText}${formatMetaBracket(item)}${trackerText}`);
                 });
             }
 
@@ -6200,7 +6563,7 @@ function refreshLSlotCache() {
             } else {
                 unloadedManifestSlots.forEach(item => {
                     const trackerText = item.trackerId ? ` [抄板:${item.trackerId}]` : ' [未尋獲]';
-                    lines.push(`• 艙位 ${item.pos} — ${item.uld}${trackerText}`);
+                    lines.push(`• 艙位 ${item.pos} — ${item.uld}${formatMetaBracket(item)}${trackerText}`);
                 });
             }
 
@@ -6483,7 +6846,10 @@ function refreshLSlotCache() {
         }
 
         function copyAndRedirect() {
-            const defaultTextToCopy = "預設每次只提供貨板位置和完整的貨板號碼 根據字母順序排序 例如：A1 PMC12345R9 不用額外提供其他文字";
+            const promptBox = document.getElementById('aiPromptText');
+            const defaultTextToCopy = (promptBox && promptBox.value.trim())
+                ? promptBox.value
+                : "預設每次只提供貨板位置、完整的貨板號碼、重量（/C/後的數字）和板型（ZA/ZB'/ZC/Q6/Q7/A2/W2/H2/H3/X8），根據字母順序排序 例如：A1 PMC12345R9 2450 Q6 不用額外提供其他文字";
 
             navigator.clipboard.writeText(defaultTextToCopy).then(() => {
                 window.open('https://gemini.google.com/app?hl=zh-TW', '_blank');
