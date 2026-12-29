@@ -28,7 +28,7 @@
             --loc-lower: #f1f8e9;
             --loc-door: #f2b479;
             --loc-slot-w: 80px;
-            --loc-slot-h: 64px;
+            --loc-slot-h: 84px;
             --loc-name-size: 13px;
             --loc-tracker-size: 11px;
             --pmc-num-size: 13px;
@@ -503,9 +503,9 @@
         .l-slot {
             background: var(--loc-main); border: 1px solid #b0bec5; border-radius: 3px;
             width: var(--loc-slot-w); min-height: var(--loc-slot-h); height: auto;
-            display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
-            color: #2d3436; cursor: pointer; box-sizing: border-box; line-height: 1.2; padding: 2px 2px 5px;
-            transition: border-color 0.1s, height 0.2s; word-break: break-all; text-align: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+            color: #2d3436; cursor: pointer; box-sizing: border-box; line-height: 1.1; padding: 4px 2px 6px;
+            transition: border-color 0.1s; word-break: break-all; text-align: center;
             position: relative;
         }
         .lower .l-slot { background: var(--loc-lower); }
@@ -529,6 +529,36 @@
         }
         .locate-row > .l-slot { flex: 0 0 auto; }
         .locate-col { flex: 0 0 auto; }
+
+        /* 智能機型 74Y / 74N 門口橘色設定切換列 */
+        .smart-ac-toggle {
+            display: inline-flex;
+            gap: 3px;
+            background: #f1f2f6;
+            padding: 2px;
+            border-radius: 6px;
+            border: 1px solid #dcdde1;
+        }
+        .smart-ac-btn {
+            border: none;
+            background: transparent;
+            color: #636e72;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 4px;
+            cursor: pointer;
+            line-height: 1.2;
+        }
+        .smart-ac-btn.active {
+            background: #e67e22;
+            color: #ffffff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+        }
+        body.viewer-mode .smart-ac-toggle {
+            pointer-events: none;
+            opacity: 0.78;
+        }
 
         /* 智能版：每條 Grid 軌道最少一格高，內容較多時可自動撐開；20ft 貨板實際跨兩格。 */
         #main-智能 > div[style*="display: grid"] {
@@ -621,6 +651,16 @@
         }
         body.show-weight-contour .l-slot.has-meta {
             padding-top: calc(var(--loc-meta-size) + 6px);
+            padding-bottom: 6px;
+        }
+        .l-slot.no-fit,
+        .l-slot.manifest-no-fit {
+            padding-bottom: 18px;
+        }
+        body.show-weight-contour .l-slot.has-meta.no-fit,
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit {
+            padding-top: calc(var(--loc-meta-size) + 5px);
+            padding-bottom: 20px;
         }
         /* 開啟重量/板型顯示時，自動將序號與版本差異徽章移至右下/左下角，避免重疊 */
         body.show-weight-contour .l-slot.has-meta .loc-diff-badge {
@@ -633,16 +673,115 @@
             bottom: 2px;
             right: 2px;
         }
-        body.show-weight-contour .l-slot.has-meta.has-seq-badge,
-        body.show-weight-contour .l-slot.has-meta.diff-added,
-        body.show-weight-contour .l-slot.has-meta.diff-changed,
-        body.show-weight-contour .l-slot.has-meta.diff-removed {
-            padding-bottom: 16px;
+
+        /* NO FIT 貨板位置視覺樣式（不影響方格高度） */
+        .l-slot.no-fit,
+        .l-slot.manifest-no-fit {
+            background: repeating-linear-gradient(
+                -45deg,
+                #ffeaea,
+                #ffeaea 6px,
+                #ffd4d4 6px,
+                #ffd4d4 12px
+            ) !important;
+            border: 2.5px dashed #d63031 !important;
+            color: #7f1d1d !important;
         }
+        .l-slot.no-fit .loc-name,
+        .l-slot.manifest-no-fit .loc-name { color: #b71c1c !important; }
+        .l-slot.no-fit .loc-tracker-id,
+        .l-slot.manifest-no-fit .loc-tracker-id { color: #c0392b !important; }
+        .l-slot.no-fit .loc-pmc-num,
+        .l-slot.manifest-no-fit .loc-pmc-num { color: #991b1b !important; }
+        .l-slot.loaded.manifest-no-fit .loc-name,
+        .l-slot.loaded.manifest-no-fit .loc-tracker-id,
+        .l-slot.loaded.manifest-no-fit .loc-pmc-num { color: #7f1d1d !important; }
+
+        .loc-nofit-badge {
+            display: none;
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d63031;
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 900;
+            line-height: 1.1;
+            padding: 1px 5px;
+            border-radius: 3px;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .l-slot.no-fit .loc-nofit-badge,
+        .l-slot.manifest-no-fit .loc-nofit-badge { display: inline-block; }
+        /* 若開啟重量/板型且同時有版本差異標籤（左下角），將 NO FIT 徽章改放右下角避免重疊 */
+        body.show-weight-contour .l-slot.has-meta.no-fit.diff-added .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.no-fit.diff-changed .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.no-fit.diff-removed .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.diff-added .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.diff-changed .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.diff-removed .loc-nofit-badge {
+            left: auto;
+            right: 2px;
+            transform: none;
+        }
+        /* 若同時有裝載序號徽章（右下角），將 NO FIT 徽章移至左下角避免重疊 */
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.has-seq-badge .loc-nofit-badge {
+            left: 2px;
+            right: auto;
+            transform: none;
+        }
+        /* 若三者同時存在，縮小 NO FIT 置中避免遮擋 */
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.has-seq-badge.diff-added .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.has-seq-badge.diff-changed .loc-nofit-badge,
+        body.show-weight-contour .l-slot.has-meta.manifest-no-fit.has-seq-badge.diff-removed .loc-nofit-badge {
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            font-size: 7.5px;
+            padding: 1px 3px;
+        }
+
+        /* 抄板區對應 NO FIT 樣式 */
+        .c-slot.is-no-fit {
+            border: 2.5px dashed #d63031 !important;
+            background: #fff0f0 !important;
+        }
+        .c-slot.is-no-fit .pmc-loc-tag {
+            color: #d63031 !important;
+            font-weight: 900;
+        }
+
+        /* 下層艙單區的 NO FIT 清單區塊 */
+        .nofit-section {
+            width: 100%; margin-top: 6px; background: #fff5f5; border-radius: 8px;
+            padding: 6px 8px; box-sizing: border-box; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border-top: 3px solid #d63031;
+        }
+        .nofit-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 4px; border-bottom: 1px solid #f5c6cb; padding-bottom: 3px; gap: 4px;
+        }
+        .nofit-title { font-weight: 900; color: #c0392b; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+        .btn-clear-nofit {
+            background: #d63031; color: white; border: none; padding: 2px 6px;
+            border-radius: 4px; font-weight: bold; font-size: 10px; cursor: pointer;
+        }
+        .nofit-list { display: flex; flex-wrap: wrap; gap: 4px; max-height: 110px; overflow-y: auto; padding: 2px; }
+        .nofit-item {
+            background: #ffe3e3; border: 1px solid #e74c3c; padding: 2px 6px; border-radius: 5px;
+            font-size: 11px; font-weight: bold; color: #b71c1c; display: inline-flex;
+            align-items: center; gap: 3px; cursor: pointer;
+        }
+        .nofit-item.manifest-only { background: #fff3cd; border-color: #e67e22; color: #9c4a00; cursor: default; }
+        body.viewer-mode .btn-clear-nofit { display: none !important; }
 
         .loc-name { font-size: var(--loc-name-size); font-weight: 800; color: #2c3e50; }
         .loc-tracker-id { font-size: var(--loc-tracker-size); font-weight: 700; color: #2980b9; margin-top: 2px; }
-        .loc-pmc-num { font-size: var(--pmc-num-size); font-weight: bold; color: #278F4C; margin-top: 2px; line-height: 1.15; }
+        .loc-pmc-num { font-size: var(--pmc-num-size); font-weight: bold; color: #278F4C; margin-top: 2px; line-height: 1.1; }
 
         /* 字體大小選項按鈕樣式 */
         .font-size-option-btn {
@@ -1130,6 +1269,15 @@
         #tempPmcInput { flex: 1; min-width: 112px; }
         #tempWeightInput { width: 34%; min-width: 82px; }
         #tempContourSelect { width: 34%; min-width: 82px; color: #2d3436; }
+        .temp-btn-row {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+        .temp-btn-row button {
+            flex: 1;
+            min-height: 36px;
+        }
         .temp-add-btn {
             padding: 6px 10px;
             border: none;
@@ -1142,6 +1290,23 @@
             white-space: nowrap;
         }
         .temp-add-btn:active { background: #732d91; }
+        .temp-nofit-btn {
+            padding: 6px 10px;
+            border: none;
+            background: #d63031;
+            color: #ffffff;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .temp-nofit-btn:active { background: #b71c1c; }
+        .temp-slot-chip.is-nofit {
+            background: #ffeaea;
+            border-color: #d63031;
+            color: #b71c1c;
+        }
         .temp-slot-chips {
             display: flex;
             flex-wrap: wrap;
@@ -1358,6 +1523,13 @@
                     </div>
                     <div class="seq-list" id="seq-list-74Y"><span style="font-size:10px; color:#a0a0a0;">尚未裝載...</span></div>
                 </div>
+                <div class="nofit-section" id="nofit-section-74Y">
+                    <div class="nofit-header">
+                        <span class="nofit-title" id="nofit-title-74Y">NO FIT 位置 (0)</span>
+                        <button type="button" class="btn-clear-nofit" id="btn-clear-nofit-74Y" style="display:none;" onclick="clearNoFitSlots('74Y')">清除</button>
+                    </div>
+                    <div class="nofit-list" id="nofit-list-74Y"><span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span></div>
+                </div>
             </div>
         </div>
     </div>
@@ -1379,6 +1551,13 @@
                         </div>
                     </div>
                     <div class="seq-list" id="seq-list-74N"><span style="font-size:10px; color:#a0a0a0;">尚未裝載...</span></div>
+                </div>
+                <div class="nofit-section" id="nofit-section-74N">
+                    <div class="nofit-header">
+                        <span class="nofit-title" id="nofit-title-74N">NO FIT 位置 (0)</span>
+                        <button type="button" class="btn-clear-nofit" id="btn-clear-nofit-74N" style="display:none;" onclick="clearNoFitSlots('74N')">清除</button>
+                    </div>
+                    <div class="nofit-list" id="nofit-list-74N"><span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span></div>
                 </div>
             </div>
         </div>
@@ -1402,6 +1581,13 @@
                     </div>
                     <div class="seq-list" id="seq-list-333"><span style="font-size:10px; color:#a0a0a0;">尚未裝載...</span></div>
                 </div>
+                <div class="nofit-section" id="nofit-section-333">
+                    <div class="nofit-header">
+                        <span class="nofit-title" id="nofit-title-333">NO FIT 位置 (0)</span>
+                        <button type="button" class="btn-clear-nofit" id="btn-clear-nofit-333" style="display:none;" onclick="clearNoFitSlots('333')">清除</button>
+                    </div>
+                    <div class="nofit-list" id="nofit-list-333"><span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span></div>
+                </div>
             </div>
         </div>
     </div>
@@ -1423,6 +1609,13 @@
                         </div>
                     </div>
                     <div class="seq-list" id="seq-list-76F"><span style="font-size:10px; color:#a0a0a0;">尚未裝載...</span></div>
+                </div>
+                <div class="nofit-section" id="nofit-section-76F">
+                    <div class="nofit-header">
+                        <span class="nofit-title" id="nofit-title-76F">NO FIT 位置 (0)</span>
+                        <button type="button" class="btn-clear-nofit" id="btn-clear-nofit-76F" style="display:none;" onclick="clearNoFitSlots('76F')">清除</button>
+                    </div>
+                    <div class="nofit-list" id="nofit-list-76F"><span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span></div>
                 </div>
             </div>
         </div>
@@ -1446,6 +1639,13 @@
                     </div>
                     <div class="seq-list" id="seq-list-77L"><span style="font-size:10px; color:#a0a0a0;">尚未裝載...</span></div>
                 </div>
+                <div class="nofit-section" id="nofit-section-77L">
+                    <div class="nofit-header">
+                        <span class="nofit-title" id="nofit-title-77L">NO FIT 位置 (0)</span>
+                        <button type="button" class="btn-clear-nofit" id="btn-clear-nofit-77L" style="display:none;" onclick="clearNoFitSlots('77L')">清除</button>
+                    </div>
+                    <div class="nofit-list" id="nofit-list-77L"><span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span></div>
+                </div>
             </div>
         </div>
     </div>
@@ -1467,6 +1667,13 @@
                         </div>
                     </div>
                     <div class="seq-list" id="seq-list-智能"><span style="font-size:10px; color:#a0a0a0;">尚未裝載...</span></div>
+                </div>
+                <div class="nofit-section" id="nofit-section-智能">
+                    <div class="nofit-header">
+                        <span class="nofit-title" id="nofit-title-智能">NO FIT 位置 (0)</span>
+                        <button type="button" class="btn-clear-nofit" id="btn-clear-nofit-智能" style="display:none;" onclick="clearNoFitSlots('智能')">清除</button>
+                    </div>
+                    <div class="nofit-list" id="nofit-list-智能"><span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span></div>
                 </div>
             </div>
         </div>
@@ -1640,20 +1847,21 @@
                 <div class="temp-slot-inputs">
                     <input type="text" id="tempPosInput" maxlength="10" placeholder="板位" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
                     <input type="text" id="tempPmcInput" maxlength="20" placeholder="貨板號碼" onkeydown="if(event.key==='Enter') addTempManifestSlot()">
-                     <button type="button" class="temp-add-btn" onclick="addTempManifestSlot()">新增</button>
+                        <button type="button" class="temp-add-btn" onclick="addTempManifestSlot()">新增</button>
+                        <button type="button" class="temp-nofit-btn" onclick="addTempNoFitSlot()">NO FIT</button>
                 </div>
                 <div class="temp-slot-chips" id="tempManifestChips"></div>
             </div>
 
-            <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center;">格式：貨板位置、完整貨板號碼、重量、板型（改變版本號自動對比；貼上或編輯即自動連動）</p>
+            <p style="margin:0; font-size:11.5px; color:#636e72; text-align:center;">格式：貨板位置、完整貨板號碼、重量、板型（支援 NO FIT／NOFIT 標記；貼上或編輯即自動連動）</p>
             <div style="background:#f1f2f6; border:1px solid #dcdde1; border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:6px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:11px; font-weight:bold; color:#34495e;">AI 提示詞指令</span>
                     <button type="button" onclick="copyAiPromptText()" style="padding:4px 10px; border:none; background:#00b894; color:white; border-radius:6px; font-weight:bold; cursor:pointer; font-size:11px;">複製指令</button>
                 </div>
-                <textarea id="aiPromptText" rows="1" style="width:100%; padding:6px 8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box; font-size:12px; line-height:1.35; background:#ffffff; color:#2d3436;">預設每次只提供貨板位置、完整的貨板號碼、重量（/C/後的數字）和板型（Q6/Q7/A2/H2/ZC/X8），根據字母順序排序 例如：A1 PMC12345R9 2450 Q6 不用額外提供其他文字</textarea>
+                <textarea id="aiPromptText" rows="1" style="width:100%; padding:6px 8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box; font-size:12px; line-height:1.35; background:#ffffff; color:#2d3436;">預設每次只提供貨板位置、完整的貨板號碼、重量（/C/後的數字）和板型（ZA/ZB/ZC/Q6/Q7/A2/W2/H2/H3/X8），包括顯示板位NO FIT，根據字母順序排序 例如：A1 PMC12345R9 2450 Q6 不用額外提供其他文字</textarea>
             </div>
-            <textarea id="manifestText" rows="8" placeholder="例如：&#10;A1 PMC12345R9 2450 Q6&#10;11P PMC67890R9 /C/1850 H2&#10;12P, AKE12345CX, 950, A2" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box;" oninput="onManifestTextInput()"></textarea>
+            <textarea id="manifestText" rows="8" placeholder="例如：&#10;A1 PMC12345R9 2450 Q6&#10;11P NO FIT" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:5px; resize:none; box-sizing:border-box;" oninput="onManifestTextInput()"></textarea>
             <div style="display:flex; gap:10px;">
                 <button onclick="clearManifestData()" style="flex:1; padding:12px; border:none; background:#d63031; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">清除艙單資料</button>
                 <button onclick="copyAndRedirect()" style="flex:1; padding:12px; border:none; background:#0984e3; color:white; border-radius:8px; font-weight:bold; cursor:pointer;">AI連結並貼上</button>
@@ -1729,7 +1937,7 @@
                 <h4>2. 機型選擇與艙單聯動</h4>
                 <ul>
                     <li><strong>機型選擇選單</strong>：可切換「智能」自動適配佈局，或指定 B744、B748、B77L、B76F、A330 機型。</li>
-                    <li><strong>貼上艙單文字</strong>：支援「貨板位置、完整貨板號碼、重量（/C/後的數字）、板型（Q6/Q7/A2/H2/ZC/X8）」格式（亦相容舊版雙欄格式）；貨板方格左上角顯示重量、右上角顯示板型。</li>
+                    <li><strong>貼上艙單文字</strong>：支援「貨板位置、完整貨板號碼、重量（/C/後的數字）、板型（Q6/Q7/A2/H2/ZC/X8）」格式（亦相容舊版雙欄格式），並支援 <code>NO FIT</code>／<code>NOFIT</code> 標記（例如 <code>NO FIT PMC12345R9 2450 Q6</code> 或 <code>A1 PMC12345R9 2450 Q6 NO FIT</code> 或 <code>A1 NO FIT</code>）；貨板方格左上角顯示重量、右上角顯示板型。</li>
                 </ul>
                 <h4>3. 自定義行列、版本對比與臨時板位</h4>
                 <ul>
@@ -1741,7 +1949,7 @@
                 <h4>4. 設定與防誤觸確認</h4>
                 <ul>
                     <li><strong>設定選單</strong>：內含「完整顯示／簡化顯示」、「顯示／隱藏重量與板型」、「字體大小」、「自定義行列」及「使用說明書」。</li>
-                    <li><strong>二次確認防誤觸</strong>：點擊機型平面圖板位時會彈出確認按鈕，避免雨天操作誤觸相鄰板位。</li>
+                    <li><strong>二次確認與 NO FIT 標記</strong>：點擊機型平面圖板位會彈出確認按鈕，可防雨天誤觸並直接手動標記／取消「NO FIT」（自動移除已裝載狀態，並同步顯示於下層清單、抄板區與交接摘要）。</li>
                     <li><strong>實時同步與備份</strong>：透過「同步」可建立房間供多人唯讀檢視，系統亦內建三重自動備份保險箱。</li>
                 </ul>
             </div>
@@ -2046,8 +2254,9 @@
                 domLocSlots.forEach(s => {
                     const isLoaded = s.classList.contains('loaded');
                     const isRed = s.classList.contains('bd-red');
-                    if (isLoaded || isRed) {
-                        locateData[s.dataset.acid] = { l: isLoaded, r: isRed };
+                    const isNoFit = s.classList.contains('no-fit');
+                    if (isLoaded || isRed || isNoFit) {
+                        locateData[s.dataset.acid] = { l: isLoaded, r: isRed, nf: isNoFit };
                     }
                 });
             } else {
@@ -2316,10 +2525,12 @@
                 const rItem = mergedLocate[acid];
                 const lLoaded = lItem === true || !!(lItem && lItem.l);
                 const lRed = !!(lItem && lItem.r);
+                const lNoFit = !!(lItem && lItem.nf);
                 const rLoaded = rItem === true || !!(rItem && rItem.l);
                 const rRed = !!(rItem && rItem.r);
-                if (lLoaded || lRed || rLoaded || rRed) {
-                    mergedLocate[acid] = { l: lLoaded || rLoaded, r: lRed || rRed };
+                const rNoFit = !!(rItem && rItem.nf);
+                if (lLoaded || lRed || lNoFit || rLoaded || rRed || rNoFit) {
+                    mergedLocate[acid] = { l: lLoaded || rLoaded, r: lRed || rRed, nf: lNoFit || rNoFit };
                 }
             });
 
@@ -2648,6 +2859,52 @@
         let currentSummaryImageFilename = 'Cargo_Summary.png';
         let currentSummaryImageDataUrl = '';
 
+        let smartAcOverride = 'auto';
+
+        function loadSavedSmartAcOverride() {
+            const saved = localStorage.getItem('cargo_smart_ac_override_v1');
+            smartAcOverride = ['auto', '74Y', '74N'].includes(saved) ? saved : 'auto';
+            updateSmartAcOverrideUI();
+        }
+
+        function updateSmartAcOverrideUI(resolvedType = null) {
+            document.querySelectorAll('#smartAcModeGroup .smart-ac-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === smartAcOverride);
+            });
+            const tagEl = document.getElementById('smartDetectedTag');
+            if (!tagEl) return;
+            if (smartAcOverride === '74Y') {
+                tagEl.textContent = '(指定74Y · PL/PR橘)';
+            } else if (smartAcOverride === '74N') {
+                tagEl.textContent = '(指定74N · RL/RR橘)';
+            } else if (resolvedType === '74Y') {
+                tagEl.textContent = '(自動74Y · PL/PR橘)';
+            } else if (resolvedType === '74N') {
+                tagEl.textContent = '(自動74N · RL/RR橘)';
+            } else if (resolvedType === '76F' || resolvedType === '77L') {
+                tagEl.textContent = `(自動${resolvedType})`;
+            } else {
+                tagEl.textContent = '(自動 · 未分74Y/74N)';
+            }
+        }
+
+        function setSmartAcOverride(mode) {
+            if (syncRole === 'viewer') return;
+            if (!['auto', '74Y', '74N'].includes(mode)) return;
+            smartAcOverride = mode;
+            localStorage.setItem('cargo_smart_ac_override_v1', smartAcOverride);
+            updateSmartAcOverrideUI();
+            processManifest(true);
+            persistRedundantState(captureCurrentLocalState());
+            broadcastFullState();
+            const msgMap = {
+                'auto': '🔄 智能機型已切回「自動分辨 74Y / 74N」',
+                '74Y': '🟠 智能機型已指定 74Y（PL、PR、QL、QR 門口橘色）',
+                '74N': '🟠 智能機型已指定 74N（RL、RR 門口橘色）'
+            };
+            showRedundancyToast(msgMap[mode], 2400);
+        }
+
         const doorPositions = {
             '74Y': ['PL','PR','QL','QR','12P','12L','12R','13L','13R','44L','44R','42P','52'],
             '74N': ['RL','RR','12P','12L','12R','13L','13R','44L','44R','42P','52'],
@@ -2709,6 +2966,7 @@
         let currentDynamicPositions = [];
         let currentDynamicMainPositions = [];
         let loadedSequence = { '74Y': [], '74N': [], '333': [], '76F': [], '77L': [], '智能': [] };
+        let manifestNoFitEntries = [];
 
         /* === v133 小地圖/抄板自定義行列、版本對比、臨時板位、2位數字板位規範 === */
         const DEFAULT_PMC_LAYOUT_CONFIG = {
@@ -2801,6 +3059,7 @@ function refreshLSlotCache() {
                 updatePMCFormatUI();
                 updateWeightContourUI();
                 loadSavedPmcLayoutConfig();
+                loadSavedSmartAcOverride();
                 loadSavedManifestVersions();
                 loadSavedTempPositions();
                 buildCargoTracker();
@@ -2933,9 +3192,11 @@ function refreshLSlotCache() {
                 container.innerHTML = html;
             });
 
+            const totalNoFit = document.querySelectorAll('.c-slot.is-no-fit').length;
             const summaryBar = document.getElementById('miniMapSummaryBar');
             if (summaryBar) {
-                summaryBar.textContent = `全場已抄入：${totalFilled} 板 ｜ 已裝載：${totalLoaded} 板（點擊任一行可快速跳轉）`;
+                const noFitNote = totalNoFit > 0 ? ` ｜ NO FIT：${totalNoFit} 板` : '';
+                summaryBar.textContent = `全場已抄入：${totalFilled} 板 ｜ 已裝載：${totalLoaded} 板${noFitNote}（點擊任一行可快速跳轉）`;
             }
 
             const customBtn = document.getElementById('openCustomPmcLayoutBtn');
@@ -3998,9 +4259,9 @@ function refreshLSlotCache() {
                     document.querySelectorAll('.c-slot').forEach(slot => {
                         const input = slot.querySelector('input');
                         if (input) input.value = '';
-                        slot.classList.remove('loaded', 'bd-red', 'bd-blue', 'bd-green', 'highlight', 'matched-pmc');
+                        slot.classList.remove('loaded', 'bd-red', 'bd-blue', 'bd-green', 'highlight', 'matched-pmc', 'is-no-fit');
                     });
-                    document.querySelectorAll('.l-slot').forEach(slot => slot.classList.remove('loaded', 'bd-red'));
+                    document.querySelectorAll('.l-slot').forEach(slot => slot.classList.remove('loaded', 'bd-red', 'no-fit'));
                 }
                 if (data.pmc_layout) {
                     pmcLayoutConfig = sanitizePmcLayoutConfig(data.pmc_layout);
@@ -4035,6 +4296,11 @@ function refreshLSlotCache() {
                             localStorage.setItem('cargo_show_weight_contour', showWeightContour);
                             updateWeightContourUI();
                         }
+                        if (typeof meta.smartAcOverride === 'string' && ['auto', '74Y', '74N'].includes(meta.smartAcOverride)) {
+                            smartAcOverride = meta.smartAcOverride;
+                            localStorage.setItem('cargo_smart_ac_override_v1', smartAcOverride);
+                            updateSmartAcOverrideUI();
+                        }
                         if (meta.manifestVersion && !data.manifest_versions) {
                             manifestVersionState.currentVersion = meta.manifestVersion;
                             manifestVersionState.compareVersion = meta.compareVersion || '';
@@ -4067,13 +4333,16 @@ function refreshLSlotCache() {
                     document.querySelectorAll('.l-slot').forEach(slot => {
                         const item = data.locate_data[slot.dataset.acid];
                         if (item) {
-                            if (typeof item === 'boolean') slot.classList.toggle('loaded', item);
-                            else {
+                            if (typeof item === 'boolean') {
+                                slot.classList.toggle('loaded', item);
+                                slot.classList.remove('bd-red', 'no-fit');
+                            } else {
                                 slot.classList.toggle('loaded', !!item.l);
                                 slot.classList.toggle('bd-red', !!item.r);
+                                slot.classList.toggle('no-fit', !!item.nf);
                             }
                         } else {
-                            slot.classList.remove('loaded', 'bd-red');
+                            slot.classList.remove('loaded', 'bd-red', 'no-fit');
                         }
                     });
                 }
@@ -4083,7 +4352,7 @@ function refreshLSlotCache() {
                         data.sequence_data
                     );
                     localStorage.setItem('cargo_loaded_sequence_v1', JSON.stringify(loadedSequence));
-                    ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => renderSequenceUI(ac));
+                    ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => { renderSequenceUI(ac); renderNoFitUI(ac); updateAircraftNoFitCounter(ac); });
                 }
                 if (typeof data.manifest_text === 'string') {
                     isAwaitingNewManifestPaste = false;
@@ -4166,10 +4435,10 @@ function refreshLSlotCache() {
             localStorage.setItem('cargo_font_scale', String(scale));
             const root = document.documentElement.style;
             const presets = {
-                1:    { cargoH: '70px', pmcIn: '16px', slotId: '9px',   locTag: '10px', locH: '76px',  locName: '13px', locTrk: '11px', locMeta: '9px',  label: '' },
-                1.15: { cargoH: '76px', pmcIn: '18px', slotId: '10.5px',locTag: '11.5px',locH: '84px', locName: '15px', locTrk: '12.5px', locMeta: '10px', label: '中大' },
-                1.3:  { cargoH: '82px', pmcIn: '20px', slotId: '12px',  locTag: '13px', locH: '92px',  locName: '17px', locTrk: '14px', locMeta: '11px', label: '特大' },
-                1.45: { cargoH: '90px', pmcIn: '22px', slotId: '13px',  locTag: '14px', locH: '100px', locName: '19px', locTrk: '15.5px', locMeta: '12px', label: '超大' }
+                1:    { cargoH: '70px', pmcIn: '16px', slotId: '9px',   locTag: '10px',   locH: '84px',  locName: '13px', locTrk: '11px',   locMeta: '9px',  label: '' },
+                1.15: { cargoH: '76px', pmcIn: '18px', slotId: '10.5px',locTag: '11.5px', locH: '92px',  locName: '15px', locTrk: '12.5px', locMeta: '10px', label: '中大' },
+                1.3:  { cargoH: '82px', pmcIn: '20px', slotId: '12px',  locTag: '13px',   locH: '102px', locName: '17px', locTrk: '14px',   locMeta: '11px', label: '特大' },
+                1.45: { cargoH: '90px', pmcIn: '22px', slotId: '13px',  locTag: '14px',   locH: '112px', locName: '19px', locTrk: '15.5px', locMeta: '12px', label: '超大' }
             };
             const p = presets[scale] || presets[1];
             root.setProperty('--font-scale', String(scale));
@@ -4458,7 +4727,7 @@ function refreshLSlotCache() {
             const isDoor = doorPositions[ac] && doorPositions[ac].includes(id);
             const is20ft = /^[A-Z]{3}$/.test(id) && !tempAddedPositions.has(id);
             const isTemp = tempAddedPositions.has(id) ? 'is-temp-slot' : '';
-            return `<div class="l-slot ${isDoor ? 'is-door' : ''} ${is20ft ? 'is-20ft' : ''} ${isTemp}" data-acid="${ac}-${id}" data-weight="" data-contour="" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-weight-tag"></span><span class="loc-contour-tag"></span><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
+            return `<div class="l-slot ${isDoor ? 'is-door' : ''} ${is20ft ? 'is-20ft' : ''} ${isTemp}" data-acid="${ac}-${id}" data-weight="" data-contour="" draggable="true" onclick="toggleLocSlot(this)"><span class="loc-weight-tag"></span><span class="loc-contour-tag"></span><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-nofit-badge">NO FIT</span><span class="loc-name">${id}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
         }
 
         function buildLocateMaps() {
@@ -4528,8 +4797,11 @@ function refreshLSlotCache() {
             if (!s1 || !s2) return;
 
             const l1 = s1.classList.contains('loaded'), l2 = s2.classList.contains('loaded');
+            const nf1 = s1.classList.contains('no-fit'), nf2 = s2.classList.contains('no-fit');
             l2 ? s1.classList.add('loaded') : s1.classList.remove('loaded');
             l1 ? s2.classList.add('loaded') : s2.classList.remove('loaded');
+            nf2 ? s1.classList.add('no-fit') : s1.classList.remove('no-fit');
+            nf1 ? s2.classList.add('no-fit') : s2.classList.remove('no-fit');
 
             s1.classList.add('bd-red');
             s2.classList.add('bd-red');
@@ -4591,6 +4863,9 @@ function refreshLSlotCache() {
             const weight = (el.dataset.weight || '').trim();
             const contour = (el.dataset.contour || '').trim();
             const isLoaded = el.classList.contains('loaded');
+            const isManualNoFit = el.classList.contains('no-fit');
+            const isManifestNoFit = el.classList.contains('manifest-no-fit');
+            const isNoFit = isManualNoFit || isManifestNoFit;
 
             const acNames = { '74Y': 'B744', '74N': 'B748', '333': 'A330', '76F': 'B76F', '77L': 'B77L', '智能': '智能佈局' };
             const titleEl = document.getElementById('locConfirmTitle');
@@ -4612,6 +4887,10 @@ function refreshLSlotCache() {
                     }
                     if (contour) metaParts.push(`板型：<span style="color:#2c3e50; font-size:18px;">${contour}</span>`);
                     lines.push(metaParts.join(' ｜ '));
+                }
+                if (isNoFit) {
+                    const nfSource = isManifestNoFit && !isManualNoFit ? '艙單標記為 NO FIT' : '目前已標記為 NO FIT';
+                    lines.push(`<span style="color:#d63031; font-size:13px; font-weight:900;">⛔ ${nfSource}</span>`);
                 }
                 if (currentManifestDiff && currentManifestDiff.byPos && currentManifestDiff.byPos[pos]) {
                     const d = currentManifestDiff.byPos[pos];
@@ -4651,21 +4930,182 @@ function refreshLSlotCache() {
             if (el) executeToggleLocSlot(el);
         }
 
+        function confirmToggleNoFitSlot() {
+            const el = pendingLocSlotEl;
+            closeLocConfirmModal();
+            if (el) executeToggleNoFitSlot(el);
+        }
+
+        function executeToggleNoFitSlot(el) {
+            if (!el || syncRole === 'viewer') return;
+            const acid = el.dataset.acid;
+            const [ac, ...posParts] = acid.split('-');
+            const pos = el.querySelector('.loc-name')?.innerText.trim() || posParts.join('-');
+            const isManualNoFit = el.classList.contains('no-fit');
+            const isManifestNoFit = el.classList.contains('manifest-no-fit');
+
+            // 若是由艙單標記的 NO FIT（且無手動標記），移除艙單對應行的 NO FIT 字樣
+            if (!isManualNoFit && isManifestNoFit) {
+                const manifestBox = document.getElementById('manifestText');
+                if (manifestBox && manifestBox.value) {
+                    const updatedLines = manifestBox.value.split('\n').map(line => {
+                        const parsed = parseManifestLine(line);
+                        if (parsed && parsed.isNoFit && parsed.pos === pos) {
+                            return line.replace(/(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/ig, ' ').replace(/\s{2,}/g, ' ').trim();
+                        }
+                        return line;
+                    }).filter(line => line.trim().length > 0);
+                    manifestBox.value = updatedLines.join('\n');
+                    localStorage.setItem('cargo_manifest_text_v1', manifestBox.value);
+                    processManifest(true);
+                    showRedundancyToast(`✅ 已移除艙單板位 ${pos} 的 NO FIT 標記`, 2200);
+                    return;
+                }
+            }
+
+            const willBeNoFit = !isManualNoFit;
+            el.classList.toggle('no-fit', willBeNoFit);
+
+            // 標記為 NO FIT 時自動取消已裝載狀態並自裝載順序移除
+            if (willBeNoFit && el.classList.contains('loaded')) {
+                el.classList.remove('loaded');
+                loadedSequence[ac] = (loadedSequence[ac] || []).filter(id => id !== acid);
+                saveSequenceData();
+                renderSequenceUI(ac);
+            }
+
+            const trackerSpan = el.querySelector('.loc-tracker-id');
+            if (trackerSpan && trackerSpan.innerText) {
+                const pmcSlot = document.querySelector(`.c-slot[data-id="${trackerSpan.innerText.trim()}"]`);
+                if (pmcSlot) {
+                    if (willBeNoFit) pmcSlot.classList.remove('loaded');
+                    const stillNoFit = willBeNoFit || el.classList.contains('manifest-no-fit');
+                    pmcSlot.classList.toggle('is-no-fit', stillNoFit);
+                    const locTag = pmcSlot.querySelector('.pmc-loc-tag');
+                    if (locTag && pos) {
+                        const rawTag = locTag.innerText.replace(/^(?:⚠️)?(?:NF\s*)/, '').replace(/^⚠️/, '');
+                        const hasWarn = locTag.innerText.startsWith('⚠️');
+                        locTag.innerText = stillNoFit
+                            ? `${hasWarn ? '⚠️' : ''}NF ${rawTag || pos}`
+                            : `${hasWarn ? '⚠️' : ''}${rawTag || pos}`;
+                    }
+                    saveCargo();
+                }
+            }
+
+            saveLocate();
+            renderNoFitUI(ac);
+            updateAircraftNoFitCounter(ac);
+            showRedundancyToast(willBeNoFit ? `⛔ 已標記板位 ${pos} 為 NO FIT` : `✅ 已取消板位 ${pos} 的 NO FIT`, 2200);
+        }
+
+        function getNoFitCountForAircraft(ac) {
+            const slotNoFitCount = document.querySelectorAll(`.l-slot[data-acid^="${ac}-"].no-fit, .l-slot[data-acid^="${ac}-"].manifest-no-fit`).length;
+            const unpositionedNoFitCount = (manifestNoFitEntries || []).filter(e => !e.foundPos).length;
+            return slotNoFitCount + unpositionedNoFitCount;
+        }
+
+        function updateAircraftNoFitCounter(ac) {
+            const container = document.getElementById(`counter-${ac}`);
+            if (!container) return;
+            const nfSpan = container.querySelector('.nofit-counter-inline');
+            const nfCount = getNoFitCountForAircraft(ac);
+            if (nfCount > 0) {
+                const htmlText = ` | <span class="nofit-counter-inline" style="color:#d63031; font-weight:900;">NO FIT:${nfCount}</span>`;
+                if (nfSpan) {
+                    nfSpan.textContent = `NO FIT:${nfCount}`;
+                } else {
+                    container.insertAdjacentHTML('beforeend', htmlText);
+                }
+            } else if (nfSpan) {
+                const prev = nfSpan.previousSibling;
+                if (prev && prev.nodeType === 3) {
+                    prev.textContent = prev.textContent.replace(/\s*\|\s*$/, '');
+                }
+                nfSpan.remove();
+            }
+        }
+
+        function renderNoFitUI(ac) {
+            const titleEl = document.getElementById(`nofit-title-${ac}`);
+            const listEl = document.getElementById(`nofit-list-${ac}`);
+            const clearBtn = document.getElementById(`btn-clear-nofit-${ac}`);
+            if (!listEl) return;
+
+            const manualSlots = document.querySelectorAll(`.l-slot[data-acid^="${ac}-"].no-fit`);
+            const slotNoFits = Array.from(document.querySelectorAll(`.l-slot[data-acid^="${ac}-"].no-fit, .l-slot[data-acid^="${ac}-"].manifest-no-fit`)).map(slot => ({
+                acid: slot.dataset.acid,
+                pos: slot.querySelector('.loc-name')?.innerText.trim() || slot.dataset.acid.split('-').slice(1).join('-'),
+                uld: (slot.querySelector('.loc-pmc-num')?.innerText || '').replace(/^⚠️/, '').trim(),
+                trackerId: (slot.querySelector('.loc-tracker-id')?.innerText || '').trim(),
+                isManifest: slot.classList.contains('manifest-no-fit')
+            }));
+
+            const unpositionedNoFits = (manifestNoFitEntries || []).filter(e => !e.foundPos);
+            const total = slotNoFits.length + unpositionedNoFits.length;
+
+            if (titleEl) titleEl.textContent = `NO FIT 位置 (${total})`;
+            if (clearBtn) clearBtn.style.display = (manualSlots.length > 0 && syncRole !== 'viewer') ? 'inline-block' : 'none';
+
+            if (total === 0) {
+                listEl.innerHTML = '<span style="font-size:10px; color:#a0a0a0;">目前無 NO FIT</span>';
+                return;
+            }
+
+            const parts = [];
+            slotNoFits.forEach(item => {
+                const label = [item.pos, item.uld, item.trackerId ? `[${item.trackerId}]` : ''].filter(Boolean).join(' ');
+                parts.push(`<div class="nofit-item" onclick="toggleLocSlot(document.querySelector('[data-acid=\\'${item.acid}\\']'))">⛔ ${label}</div>`);
+            });
+            unpositionedNoFits.forEach(item => {
+                const label = [item.fullPMCCode, item.matchedPMC ? `[${item.matchedPMC.slotId}]` : ''].filter(Boolean).join(' ');
+                parts.push(`<div class="nofit-item manifest-only" title="艙單標記 NO FIT（無指定機型位置）">NO FIT ${label}</div>`);
+            });
+            listEl.innerHTML = parts.join('');
+        }
+
+        function clearNoFitSlots(ac) {
+            if (syncRole === 'viewer') return;
+            if (!confirm(`確定要清除 ${ac === '智能' ? '智能佈局' : ac} 的所有手動 NO FIT 標記嗎？`)) return;
+            document.querySelectorAll(`.l-slot[data-acid^="${ac}-"].no-fit`).forEach(slot => {
+                slot.classList.remove('no-fit');
+                const trk = (slot.querySelector('.loc-tracker-id')?.innerText || '').trim();
+                const pos = slot.querySelector('.loc-name')?.innerText.trim() || slot.dataset.acid.split('-').slice(1).join('-');
+                if (trk && !slot.classList.contains('manifest-no-fit')) {
+                    const cSlot = document.querySelector(`.c-slot[data-id="${trk}"]`);
+                    if (cSlot) {
+                        cSlot.classList.remove('is-no-fit');
+                        const locTag = cSlot.querySelector('.pmc-loc-tag');
+                        if (locTag && locTag.innerText) {
+                            locTag.innerText = locTag.innerText.replace(/^(⚠️)?NF\s+/, '$1') || pos;
+                        }
+                    }
+                }
+            });
+            saveLocate();
+            renderNoFitUI(ac);
+            updateAircraftNoFitCounter(ac);
+        }
+
         function executeToggleLocSlot(el) {
             if (!el || syncRole === 'viewer') return;
             el.classList.toggle('loaded');
-            saveLocate();
-
             const acid = el.dataset.acid;
             const [ac, pos] = acid.split('-');
 
             if (el.classList.contains('loaded')) {
+                if (el.classList.contains('no-fit')) {
+                    el.classList.remove('no-fit');
+                }
                 if (!loadedSequence[ac].includes(acid)) loadedSequence[ac].push(acid);
             } else {
                 loadedSequence[ac] = loadedSequence[ac].filter(id => id !== acid);
             }
+            saveLocate();
             saveSequenceData();
             renderSequenceUI(ac);
+            renderNoFitUI(ac);
+            updateAircraftNoFitCounter(ac);
             if (el.classList.contains('loaded')) {
                 flashLatestLoadedSlot(acid);
                 broadcastLatestLoadedLocation(acid);
@@ -4677,6 +5117,13 @@ function refreshLSlotCache() {
                 const pmcSlot = document.querySelector(`.c-slot[data-id="${targetSlotId}"]`);
                 if (pmcSlot) {
                     pmcSlot.classList.toggle('loaded', el.classList.contains('loaded'));
+                    if (el.classList.contains('loaded') && !el.classList.contains('manifest-no-fit')) {
+                        pmcSlot.classList.remove('is-no-fit');
+                        const locTag = pmcSlot.querySelector('.pmc-loc-tag');
+                        if (locTag && locTag.innerText) {
+                            locTag.innerText = locTag.innerText.replace(/^(⚠️)?NF\s+/, '$1');
+                        }
+                    }
                     saveCargo();
                 }
             }
@@ -4753,7 +5200,7 @@ function refreshLSlotCache() {
                     const data = JSON.parse(localStorage.getItem('cargo_v3_status_v2')) || {};
                     const prefix = `${currentView}-`;
                     document.querySelectorAll(`.l-slot[data-acid^="${prefix}"]`).forEach(s => {
-                        s.classList.remove('loaded','matched-pmc','bd-red');
+                        s.classList.remove('loaded','matched-pmc','bd-red','no-fit');
                     });
                     Object.keys(data).forEach(k => { if(k.startsWith(prefix)) delete data[k]; });
                     localStorage.setItem('cargo_v3_status_v2', JSON.stringify(data));
@@ -4761,6 +5208,8 @@ function refreshLSlotCache() {
                     loadedSequence[currentView] = [];
                     saveSequenceData();
                     renderSequenceUI(currentView);
+                    renderNoFitUI(currentView);
+                    updateAircraftNoFitCounter(currentView);
 
                     processManifest(true);
                 }
@@ -4797,6 +5246,9 @@ function refreshLSlotCache() {
             localStorage.removeItem('cargo_v3_status_v2');
             localStorage.removeItem('cargo_manifest_versions_v1');
             localStorage.removeItem('cargo_temp_positions_v1');
+            localStorage.removeItem('cargo_smart_ac_override_v1');
+            smartAcOverride = 'auto';
+            updateSmartAcOverrideUI();
             localStorage.removeItem(REDUNDANCY_KEYS.mirrorMeta);
             LEGACY_LOCALSTORAGE_KEYS.forEach(k => localStorage.removeItem(k));
             await writeIDBRecord({ id: 'latest_state', updatedAt: Date.now(), hash: '', meta: null, state: null });
@@ -4804,6 +5256,7 @@ function refreshLSlotCache() {
             // 5. 即時重設記憶體與畫面狀態（不重新整理頁面，直接留在抄板頁開始新開機流程）
             latestFlash = { acid: null, startedAt: 0 };
             loadedSequence = { '74Y': [], '74N': [], '333': [], '76F': [], '77L': [], '智能': [] };
+            manifestNoFitEntries = [];
             currentDynamicPositions = [];
             currentDynamicMainPositions = [];
             tempAddedPositions = new Set();
@@ -4817,7 +5270,7 @@ function refreshLSlotCache() {
             document.querySelectorAll('.c-slot').forEach(slot => {
                 const input = slot.querySelector('input');
                 if (input) input.value = '';
-                slot.classList.remove('loaded', 'bd-red', 'bd-blue', 'bd-green', 'highlight', 'matched-pmc');
+                slot.classList.remove('loaded', 'bd-red', 'bd-blue', 'bd-green', 'highlight', 'matched-pmc', 'is-no-fit');
                 const locTag = slot.querySelector('.pmc-loc-tag');
                 if (locTag) locTag.innerText = '';
             });
@@ -4834,7 +5287,7 @@ function refreshLSlotCache() {
             if (confirmModal) confirmModal.style.display = 'none';
 
             processManifest(true);
-            ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => renderSequenceUI(ac));
+            ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => { renderSequenceUI(ac); renderNoFitUI(ac); updateAircraftNoFitCounter(ac); });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
             showRedundancyToast(
@@ -4868,8 +5321,9 @@ function refreshLSlotCache() {
             slots.forEach(s => {
                 const isLoaded = s.classList.contains('loaded');
                 const isRed = s.classList.contains('bd-red');
-                if (isLoaded || isRed) {
-                    d[s.dataset.acid] = { l: isLoaded, r: isRed };
+                const isNoFit = s.classList.contains('no-fit');
+                if (isLoaded || isRed || isNoFit) {
+                    d[s.dataset.acid] = { l: isLoaded, r: isRed, nf: isNoFit };
                 }
             });
             localStorage.setItem('cargo_v3_status_v2', JSON.stringify(d));
@@ -4914,11 +5368,12 @@ function refreshLSlotCache() {
                     } else {
                         s.classList.toggle('loaded', !!item.l);
                         s.classList.toggle('bd-red', !!item.r);
+                        s.classList.toggle('no-fit', !!item.nf);
                     }
                 }
             });
 
-            ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => renderSequenceUI(ac));
+            ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => { renderSequenceUI(ac); renderNoFitUI(ac); updateAircraftNoFitCounter(ac); });
         }
 
         function get5DigitCode(str) {
@@ -5027,6 +5482,28 @@ function refreshLSlotCache() {
         /* 解析單行艙單：支援「位置、完整貨板號碼、重量(/C/後數字)、板型(Q6/Q7/A2/H2/ZC/X8)」及舊版雙欄格式 */
         function parseManifestLine(rawLine, preferredPositionsSet = null) {
             if (!rawLine || typeof rawLine !== 'string') return null;
+            // 51, 52, 53, 54 為特別板位，直接保留艙單提供的原始文字內容
+            const specialMatch = rawLine.trim().match(/^(51|52|53|54)(?:[\s,，;；:：\/]+(.+))?$/);
+            if (specialMatch) {
+                const spPos = specialMatch[1];
+                const spRest = (specialMatch[2] || '').trim();
+                const isNf = /(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/i.test(spRest);
+                const displayText = isNf
+                    ? spRest.replace(/(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/ig, ' ').replace(/\s{2,}/g, ' ').trim()
+                    : spRest;
+                return {
+                    pos: spPos,
+                    rawPos: spPos,
+                    posIdx: 0,
+                    pmcToken: null,
+                    weight: '',
+                    contour: '',
+                    isNoFit: isNf,
+                    isSpecialText: true,
+                    specialText: displayText
+                };
+            }
+
             // 僅將非 CSV 分隔的千分位逗號（如 " 2,450 "）合併為純數字
             const preCleaned = rawLine
                 .toUpperCase()
@@ -5044,11 +5521,17 @@ function refreshLSlotCache() {
                 }
             );
 
+            // 偵測並抽離 NO FIT / NO-FIT / NOFIT 標記，避免誤判 NO 或 FIT 為板位
+            const isNoFit = /(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/i.test(lineWithoutSlashC);
+            const lineForTokens = isNoFit
+                ? lineWithoutSlashC.replace(/(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/ig, ' ')
+                : lineWithoutSlashC;
+
             // 將欄位切成含字元位置資訊的 token，便於 normalizeManifestPositions 只替換板位 token
             const tokens = [];
             const tokenRegex = /[A-Z0-9]+(?:\.[A-Z0-9]+)?/g;
             let m;
-            while ((m = tokenRegex.exec(lineWithoutSlashC)) !== null) {
+            while ((m = tokenRegex.exec(lineForTokens)) !== null) {
                 tokens.push({ raw: m[0], index: m.index });
             }
             if (tokens.length === 0) return null;
@@ -5072,7 +5555,20 @@ function refreshLSlotCache() {
                     }
                 }
             }
-            if (!pmcToken) return null;
+            if (!pmcToken) {
+                if (!isNoFit) return null;
+                // 允許僅有「板位 + NO FIT」的行（無貨板號碼，例如 "A1 NO FIT"）
+                let nfPos = null, nfRawPos = null, nfPosIdx = -1;
+                for (let i = 0; i < tokens.length; i++) {
+                    const rawTok = tokens[i].raw;
+                    const normTok = normalizeSinglePositionToken(rawTok);
+                    if (!normTok || isNumericPositionExceeding2Digits(normTok)) continue;
+                    if (preferredPositionsSet ? preferredPositionsSet.has(normTok) : isValidExtractedPosition(normTok, tempAddedPositions)) {
+                        nfPos = normTok; nfRawPos = rawTok; nfPosIdx = i; break;
+                    }
+                }
+                return { pos: nfPos, rawPos: nfRawPos, posIdx: nfPosIdx, pmcToken: null, weight: explicitWeight, contour: explicitContour, isNoFit: true };
+            }
 
             const used = new Set([pmcIdx]);
 
@@ -5176,7 +5672,8 @@ function refreshLSlotCache() {
                 posIdx,
                 pmcToken,
                 weight,
-                contour
+                contour,
+                isNoFit
             };
         }
 
@@ -5192,6 +5689,7 @@ function refreshLSlotCache() {
             return {
                 pmcLayout: pmcLayoutConfig,
                 showWeightContour: !!showWeightContour,
+                smartAcOverride: smartAcOverride,
                 manifestVersion: manifestVersionState.currentVersion,
                 compareVersion: manifestVersionState.compareVersion,
                 baselineManifestText: getBaselineManifestText(),
@@ -5477,9 +5975,13 @@ function refreshLSlotCache() {
                     );
                 }
                 if (info && info.contour) extraParts.push(info.contour);
-                const code = info ? `:${info.pmcToken}` : '';
+                const isNf = !!(info && info.isNoFit);
+                if (isNf) extraParts.push('NO FIT');
+                const code = (info && info.pmcToken) ? `:${info.pmcToken}` : '';
                 const extra = extraParts.length ? ` (${extraParts.join('/')})` : '';
-                return `<span class="temp-slot-chip"><span>臨 ${pos}${code}${extra}</span><button type="button" onclick="removeTempManifestSlot('${pos}')" title="移除臨時板位">✕</button></span>`;
+                const chipCls = isNf ? 'temp-slot-chip is-nofit' : 'temp-slot-chip';
+                const prefixLabel = isNf ? 'NF' : '臨';
+                return `<span class="${chipCls}"><span>${prefixLabel} ${pos}${code}${extra}</span><button type="button" onclick="removeTempManifestSlot('${pos}')" title="移除臨時板位">✕</button></span>`;
             }).join('');
         }
 
@@ -5501,18 +6003,60 @@ function refreshLSlotCache() {
                 alert('請同時輸入「板位位置」與「貨板號碼」。');
                 return;
             }
-            if (!/^[A-Z0-9]+$/.test(pos)) {
-                alert('板位位置只可包含英文字母與數字（例如 11P、12P、25P、A1、EXT1）。');
+            const isPosNoFit = (pos === 'NOFIT' || pos === 'NO-FIT');
+            const isPmcNoFit = (pmcRaw === 'NOFIT' || pmcRaw === 'NO-FIT');
+            if (!isPosNoFit && !/^[A-Z0-9]+$/.test(pos)) {
+                alert('板位位置只可包含英文字母與數字（例如 11P、12P、25P、A1、EXT1、NO FIT）。');
                 return;
             }
-            pos = normalizeNumericCargoPosition(pos);
-            if (isNumericPositionExceeding2Digits(pos)) {
-                alert(`純數字貨板位「${pos}」不可超過兩個數字（支援如 11P、12P、25P）！`);
+            if (!isPosNoFit) {
+                pos = normalizeNumericCargoPosition(pos);
+                if (isNumericPositionExceeding2Digits(pos)) {
+                    alert(`純數字貨板位「${pos}」不可超過兩個數字（支援如 11P、12P、25P）！`);
+                    return;
+                }
+            }
+            const pmcToken = isPmcNoFit ? '' : extractPMCToken(pmcRaw);
+            if (!isPmcNoFit && !pmcToken) {
+                alert('貨板號碼格式不正確，請輸入 4～5 位數字、完整 ULD 編號（例如 PMC12345R9 或 67890）或 NO FIT。');
                 return;
             }
-            const pmcToken = extractPMCToken(pmcRaw);
-            if (!pmcToken) {
-                alert('貨板號碼格式不正確，請輸入 4～5 位數字或完整 ULD 編號（例如 PMC12345R9 或 67890）。');
+            // 若板位欄輸入 NO FIT（如 NO FIT + PMC12345R9），直接附加艙單行而不建立假板位
+            if (isPosNoFit) {
+                if (!pmcToken) {
+                    alert('請在貨板號碼欄輸入 4～5 位數字或完整 ULD 編號。');
+                    return;
+                }
+                const nfParts = ['NO FIT', pmcToken];
+                if (weightRaw) nfParts.push(formatWeightDigits(weightRaw));
+                if (contourVal && VALID_CONTOUR_CODES.has(contourVal)) nfParts.push(contourVal);
+                const nfLines = manifestBox.value ? manifestBox.value.split('\n').filter(l => l.trim().length > 0) : [];
+                nfLines.push(nfParts.filter(Boolean).join(' '));
+                manifestBox.value = nfLines.join('\n');
+                manifestVersionState.dismissedDiffKey = '';
+                isAwaitingNewManifestPaste = false;
+                posEl.value = '';
+                pmcEl.value = '';
+                if (weightEl) weightEl.value = '';
+                if (contourEl) contourEl.value = '';
+                processManifest(true);
+                renderTempSlotChips();
+                showRedundancyToast(`⛔ 已新增 NO FIT 貨板 ${pmcToken}`, 2600);
+                return;
+            }
+            if (isPmcNoFit) {
+                const nfLines = manifestBox.value ? manifestBox.value.split('\n').filter(l => l.trim().length > 0) : [];
+                nfLines.push(`${pos} NO FIT`);
+                manifestBox.value = nfLines.join('\n');
+                manifestVersionState.dismissedDiffKey = '';
+                isAwaitingNewManifestPaste = false;
+                posEl.value = '';
+                pmcEl.value = '';
+                if (weightEl) weightEl.value = '';
+                if (contourEl) contourEl.value = '';
+                processManifest(true);
+                renderTempSlotChips();
+                showRedundancyToast(`⛔ 已標記板位 ${pos} 為 NO FIT`, 2600);
                 return;
             }
 
@@ -5562,11 +6106,189 @@ function refreshLSlotCache() {
             showRedundancyToast(`➕ 已臨時新增板位 ${pos} (${pmcToken})`, 2600);
         }
 
+        function addTempNoFitSlot() {
+            if (syncRole === 'viewer') return;
+            const posEl = document.getElementById('tempPosInput');
+            const pmcEl = document.getElementById('tempPmcInput');
+            const weightEl = document.getElementById('tempWeightInput');
+            const contourEl = document.getElementById('tempContourSelect');
+            const manifestBox = document.getElementById('manifestText');
+            if (!posEl || !pmcEl || !manifestBox) return;
+
+            let pos = posEl.value.toUpperCase().trim().replace(/\s+/g, '');
+            const pmcRaw = pmcEl.value.toUpperCase().trim().replace(/\s+/g, '');
+            const weightRaw = weightEl ? weightEl.value.trim().replace(/,/g, '') : '';
+            const contourVal = contourEl ? contourEl.value.toUpperCase().trim() : '';
+
+            const effectivePos = (pos === 'NOFIT' || pos === 'NO-FIT') ? '' : pos;
+            const effectivePmcRaw = (pmcRaw === 'NOFIT' || pmcRaw === 'NO-FIT') ? '' : pmcRaw;
+
+            if (!effectivePos && !effectivePmcRaw) {
+                alert('請輸入「板位位置」或「貨板號碼」後再按 NO FIT。');
+                return;
+            }
+
+            if (effectivePos) {
+                if (!/^[A-Z0-9]+$/.test(effectivePos)) {
+                    alert('板位位置只可包含英文字母與數字（例如 11P、12P、25P、A1、EXT1）。');
+                    return;
+                }
+                pos = normalizeNumericCargoPosition(effectivePos);
+                if (isNumericPositionExceeding2Digits(pos)) {
+                    alert(`純數字貨板位「${pos}」不可超過兩個數字（支援如 11P、12P、25P）！`);
+                    return;
+                }
+            } else {
+                pos = '';
+            }
+
+            let pmcToken = '';
+            if (effectivePmcRaw) {
+                pmcToken = extractPMCToken(effectivePmcRaw) || '';
+                if (!pmcToken) {
+                    alert('貨板號碼格式不正確，請輸入 4～5 位數字或完整 ULD 編號（例如 PMC12345R9 或 67890）。');
+                    return;
+                }
+            }
+
+            let formattedWeight = '';
+            if (weightRaw) {
+                formattedWeight = formatWeightDigits(weightRaw.replace(/k(?:g|gs)?$/i, ''));
+                if (!formattedWeight) {
+                    alert('貨板重量格式不正確，請輸入純數字（例如 2450 或 1850.5）。');
+                    return;
+                }
+            }
+            if (contourVal && !VALID_CONTOUR_CODES.has(contourVal)) {
+                alert(`板型只支援 ${Array.from(VALID_CONTOUR_CODES).join(' / ')}。`);
+                return;
+            }
+
+            const clearInputs = () => {
+                posEl.value = '';
+                pmcEl.value = '';
+                if (weightEl) weightEl.value = '';
+                if (contourEl) contourEl.value = '';
+            };
+
+            const lines = manifestBox.value ? manifestBox.value.split('\n').filter(l => l.trim().length > 0) : [];
+
+            // 情況 1：只填貨板號碼（無指定板位）→ 新增無位置 NO FIT
+            if (!pos && pmcToken) {
+                const alreadyExists = lines.some(line => {
+                    const p = parseManifestLine(line);
+                    return p && p.isNoFit && !p.pos && p.pmcToken === pmcToken;
+                });
+                if (alreadyExists) {
+                    clearInputs();
+                    showRedundancyToast(`⛔ 艙單中已存在 NO FIT 貨板 ${pmcToken}`, 2400);
+                    return;
+                }
+                const nfLine = ['NO FIT', pmcToken, formattedWeight, contourVal].filter(Boolean).join(' ');
+                lines.push(nfLine);
+                manifestBox.value = lines.join('\n');
+                manifestVersionState.dismissedDiffKey = '';
+                isAwaitingNewManifestPaste = false;
+                clearInputs();
+                processManifest(true);
+                renderTempSlotChips();
+                showRedundancyToast(`⛔ 已新增 NO FIT 貨板 ${pmcToken}`, 2600);
+                return;
+            }
+
+            // 情況 2：有指定板位（可同時填貨板號碼，或只填板位）
+            let existingIdx = -1;
+            for (let i = 0; i < lines.length; i++) {
+                const parsedLine = parseManifestLine(lines[i]);
+                if (parsedLine && parsedLine.pos === pos) {
+                    existingIdx = i;
+                    break;
+                }
+            }
+
+            let toastText = '';
+            if (existingIdx !== -1) {
+                if (pmcToken) {
+                    const updatedLine = [pos, pmcToken, formattedWeight, contourVal, 'NO FIT'].filter(Boolean).join(' ');
+                    if (!confirm(`艙單中已存在板位「${pos}」，是否更新並標記為 NO FIT？\n${updatedLine}`)) return;
+                    lines[existingIdx] = updatedLine;
+                    toastText = `⛔ 已更新板位 ${pos} (${pmcToken}) 為 NO FIT`;
+                } else {
+                    const existingLine = lines[existingIdx].trim();
+                    if (/(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/i.test(existingLine)) {
+                        clearInputs();
+                        showRedundancyToast(`⛔ 板位 ${pos} 已標記為 NO FIT`, 2400);
+                        return;
+                    }
+                    // 保留既有貨板號碼、重量與板型，直接於行尾補上 NO FIT
+                    lines[existingIdx] = `${existingLine} NO FIT`;
+                    toastText = `⛔ 已將現有板位 ${pos} 標記為 NO FIT`;
+                }
+            } else {
+                const newLine = pmcToken
+                    ? [pos, pmcToken, formattedWeight, contourVal, 'NO FIT'].filter(Boolean).join(' ')
+                    : `${pos} NO FIT`;
+                lines.push(newLine);
+                tempAddedPositions.add(pos);
+                saveTempPositionsState();
+                toastText = pmcToken
+                    ? `⛔ 已新增 NO FIT 板位 ${pos} (${pmcToken})`
+                    : `⛔ 已新增 NO FIT 板位 ${pos}`;
+            }
+
+            // 同步取消該板位先前可能的「已裝載」狀態、抄板連結狀態與裝載順序紀錄
+            const locData = JSON.parse(localStorage.getItem('cargo_v3_status_v2') || '{}') || {};
+            let locateChanged = false;
+            let seqChanged = false;
+            let cargoChanged = false;
+            ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => {
+                const acid = `${ac}-${pos}`;
+                const cached = lSlotCache.get(acid);
+                if (cached) {
+                    if (cached.el.classList.contains('loaded')) {
+                        cached.el.classList.remove('loaded');
+                    }
+                    if (cached.trackerSpan && cached.trackerSpan.innerText) {
+                        const pmcSlot = document.querySelector(`.c-slot[data-id="${cached.trackerSpan.innerText.trim()}"]`);
+                        if (pmcSlot && pmcSlot.classList.contains('loaded')) {
+                            pmcSlot.classList.remove('loaded');
+                            cargoChanged = true;
+                        }
+                    }
+                }
+                if (locData[acid]) {
+                    if (typeof locData[acid] === 'boolean') {
+                        delete locData[acid];
+                        locateChanged = true;
+                    } else if (locData[acid].l) {
+                        locData[acid].l = false;
+                        if (!locData[acid].r && !locData[acid].nf) delete locData[acid];
+                        locateChanged = true;
+                    }
+                }
+                if (Array.isArray(loadedSequence[ac]) && loadedSequence[ac].includes(acid)) {
+                    loadedSequence[ac] = loadedSequence[ac].filter(id => id !== acid);
+                    seqChanged = true;
+                }
+            });
+            if (locateChanged) localStorage.setItem('cargo_v3_status_v2', JSON.stringify(locData));
+            if (seqChanged) localStorage.setItem('cargo_loaded_sequence_v1', JSON.stringify(loadedSequence));
+            if (cargoChanged) saveCargo();
+            else if (locateChanged || seqChanged) persistRedundantState(captureCurrentLocalState());
+
+            manifestBox.value = lines.join('\n');
+            manifestVersionState.dismissedDiffKey = '';
+            isAwaitingNewManifestPaste = false;
+            clearInputs();
+
+            processManifest(true);
+            renderTempSlotChips();
+            showRedundancyToast(toastText, 2600);
+        }
+
         function removeTempManifestSlot(pos) {
             if (syncRole === 'viewer') return;
             const manifestBox = document.getElementById('manifestText');
-            tempAddedPositions.delete(pos);
-            saveTempPositionsState();
             if (manifestBox) {
                 const filtered = manifestBox.value.split('\n').filter(line => {
                     const parsedLine = parseManifestLine(line);
@@ -5574,6 +6296,8 @@ function refreshLSlotCache() {
                 });
                 manifestBox.value = filtered.join('\n');
             }
+            tempAddedPositions.delete(pos);
+            saveTempPositionsState();
             processManifest(true);
             renderTempSlotChips();
         }
@@ -5886,9 +6610,21 @@ function refreshLSlotCache() {
             let autoLower = {};
             let has74Y = false, has74N = false;
 
+            const has333Markers = ['ABL','ABR','BCL','BCR','CEL','CER','EFL','EFR','FHL','FHR','HJL','HJR','JKL','JKR','KML','KMR','MPL','MPR','PSL','PSR','11L','11R','43L','43R','51']
+                .some(m => allExtractedPositions.has(m));
+
             allExtractedPositions.forEach(p => {
-                if (['QL', 'QR', 'T'].includes(p)) has74Y = true;
-                if (['UL', 'UR', 'X'].includes(p)) has74N = true;
+                // 74Y 專屬特徵：QL/QR/QC、單一中央 T、或跨 Q/T 的 20ft 組合
+                if (['QL', 'QR', 'QC', 'T', 'PQL', 'PQR', 'PQC', 'QRL', 'QRR', 'QRC'].includes(p)) {
+                    has74Y = true;
+                }
+                // 74N 專屬特徵：TL/TR、UL/UR/UC、X/XC、25P、跨 P-R/T-U/U-X 的 20ft 組合，或非 A330 下的 24P/33P
+                if (
+                    ['TL', 'TR', 'UL', 'UR', 'UC', 'X', 'PRL', 'PRR', 'PRC', 'TUL', 'TUR', 'TUC', '25P'].includes(p) ||
+                    (!has333Markers && ['24P', '33P'].includes(p))
+                ) {
+                    has74N = true;
+                }
 
                 if (/^[0-9]/.test(p)) {
                     let numMatch = p.match(/\d+/);
@@ -5905,17 +6641,31 @@ function refreshLSlotCache() {
             let has77L = mainPositionsText.some(p => /^(?:AL|AR|BL|BR|R)$/.test(p));
 
             let smartAcType = '智能';
-            if (has74Y) {
-                smartAcType = '74Y'; doorPositions['智能'] = [...doorPositions['74Y']];
+            if (smartAcOverride === '74Y') {
+                smartAcType = '74Y';
+                doorPositions['智能'] = [...doorPositions['74Y']];
+            } else if (smartAcOverride === '74N') {
+                smartAcType = '74N';
+                doorPositions['智能'] = [...doorPositions['74N']];
+            } else if (has74N && !has74Y) {
+                smartAcType = '74N';
+                doorPositions['智能'] = [...doorPositions['74N']];
+            } else if (has74Y && !has74N) {
+                smartAcType = '74Y';
+                doorPositions['智能'] = [...doorPositions['74Y']];
             } else if (has74N) {
-                smartAcType = '74N'; doorPositions['智能'] = [...doorPositions['74N']];
+                smartAcType = '74N';
+                doorPositions['智能'] = [...doorPositions['74N']];
             } else if (has76F) {
-                smartAcType = '76F'; doorPositions['智能'] = [...(doorPositions['76F'] || [])];
+                smartAcType = '76F';
+                doorPositions['智能'] = [...(doorPositions['76F'] || [])];
             } else if (has77L) {
-                smartAcType = '77L'; doorPositions['智能'] = [...(doorPositions['77L'] || [])];
+                smartAcType = '77L';
+                doorPositions['智能'] = [...(doorPositions['77L'] || [])];
             } else {
                 doorPositions['智能'] = ['PL','PR','QL','QR','RL','RR','12P','42P','52','ABL','ABR','11L','11R','43L','43R'];
             }
+            updateSmartAcOverrideUI(smartAcType);
 
             let mainPosSet = new Set(mainPositionsText);
             let coveredBy20ft = new Set();
@@ -6102,7 +6852,7 @@ function refreshLSlotCache() {
                 const isDoorClass = currentDoors && currentDoors.includes(p) ? 'is-door' : '';
                 const is20ftClass = span > 1 ? 'is-20ft' : '';
                 const isTempClass = tempAddedPositions.has(p) ? 'is-temp-slot' : '';
-                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass} ${isTempClass}" data-acid="智能-${p}" data-weight="" data-contour="" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-weight-tag"></span><span class="loc-contour-tag"></span><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
+                autoMainHTML += `<div class="l-slot ${isDoorClass} ${is20ftClass} ${isTempClass}" data-acid="智能-${p}" data-weight="" data-contour="" draggable="true" onclick="toggleLocSlot(this)" style="${style}"><span class="loc-weight-tag"></span><span class="loc-contour-tag"></span><span class="loc-seq-badge"></span><span class="loc-diff-badge"></span><span class="loc-nofit-badge">NO FIT</span><span class="loc-name">${p}</span><span class="loc-tracker-id"></span><span class="loc-pmc-num"></span><span class="loc-diff-old"></span></div>`;
             });
 
             if (actualDividerRow) {
@@ -6209,13 +6959,14 @@ function refreshLSlotCache() {
                     } else {
                         s.classList.toggle('loaded', !!item.l);
                         s.classList.toggle('bd-red', !!item.r);
+                        s.classList.toggle('no-fit', !!item.nf);
                     }
                 }
             });
 
             const currentPMCs = [];
             document.querySelectorAll('.c-slot').forEach(s => {
-                s.classList.remove('matched-pmc', 'diff-added', 'diff-changed');
+                s.classList.remove('matched-pmc', 'diff-added', 'diff-changed', 'is-no-fit');
                 const locTag = s.querySelector('.pmc-loc-tag');
                 if (locTag) locTag.innerText = '';
                 const diffTag = s.querySelector('.pmc-diff-tag');
@@ -6265,7 +7016,7 @@ function refreshLSlotCache() {
                 if (contourSpan) contourSpan.innerText = '';
                 slot.dataset.weight = '';
                 slot.dataset.contour = '';
-                slot.classList.remove('matched-pmc', 'diff-added', 'diff-changed', 'diff-removed', 'has-meta');
+                slot.classList.remove('matched-pmc', 'diff-added', 'diff-changed', 'diff-removed', 'has-meta', 'manifest-no-fit');
             });
 
             const counterData = {
@@ -6279,13 +7030,14 @@ function refreshLSlotCache() {
 
             /* === [新增功能 2] 兩階段 ULD 比對與 5 位數尾碼碰撞偵測 === */
             const manifestEntries = [];
+            manifestNoFitEntries = [];
             const num5Frequency = {};
 
             lines.forEach(line => {
                 const parsedLine = parseManifestLine(line, validPositionsSet);
-                if (!parsedLine || !parsedLine.pmcToken) return;
+                if (!parsedLine || (!parsedLine.pmcToken && !parsedLine.isNoFit && !parsedLine.isSpecialText)) return;
 
-                const parsed = parseULDCode(parsedLine.pmcToken);
+                const parsed = parsedLine.pmcToken ? parseULDCode(parsedLine.pmcToken) : { full: '', prefix: '', num5: '' };
                 const foundPos = (parsedLine.pos && validPositionsSet.has(parsedLine.pos)) ? parsedLine.pos : null;
 
                 if (parsed.num5) {
@@ -6299,6 +7051,9 @@ function refreshLSlotCache() {
                     foundPos: foundPos,
                     weight: parsedLine.weight || '',
                     contour: parsedLine.contour || '',
+                    isNoFit: !!parsedLine.isNoFit,
+                    isSpecialText: !!parsedLine.isSpecialText,
+                    specialText: parsedLine.specialText || '',
                     matchedPMC: null
                 });
             });
@@ -6310,6 +7065,7 @@ function refreshLSlotCache() {
 
             // 第一階段：完整 ULD 號碼精確比對
             manifestEntries.forEach(entry => {
+                if (!entry.fullPMCCode) return;
                 const exactMatch = currentPMCs.find(
                     p => !usedTrackerSlots.has(p.slotId) && p.fullCode === entry.fullPMCCode
                 );
@@ -6339,14 +7095,31 @@ function refreshLSlotCache() {
             let totalMatchedGlobal = 0;
 
             manifestEntries.forEach(entry => {
-                const { fullPMCCode, pmc5Digit, foundPos, weight, contour, matchedPMC } = entry;
+                const { fullPMCCode, pmc5Digit, foundPos, weight, contour, isNoFit, isSpecialText, specialText, matchedPMC } = entry;
                 const isCollision = pmc5Digit && duplicateNum5Set.has(pmc5Digit);
+
+                if (isNoFit && !foundPos) {
+                    manifestNoFitEntries.push(entry);
+                }
+
+                let anyManualNoFitAtPos = false;
+                if (foundPos) {
+                    anyManualNoFitAtPos = ['74Y', '74N', '333', '76F', '77L', '智能'].some(ac => {
+                        const cached = lSlotCache.get(`${ac}-${foundPos}`);
+                        return cached && cached.el.classList.contains('no-fit');
+                    });
+                }
+                const effectiveNoFit = isNoFit || anyManualNoFitAtPos;
 
                 if (matchedPMC) {
                     matchedPMC.element.classList.add('matched-pmc');
+                    if (effectiveNoFit) matchedPMC.element.classList.add('is-no-fit');
+                    const locTag = matchedPMC.element.querySelector('.pmc-loc-tag');
                     if (foundPos) {
-                        const locTag = matchedPMC.element.querySelector('.pmc-loc-tag');
-                        if (locTag) locTag.innerText = isCollision ? `⚠️${foundPos}` : foundPos;
+                        if (locTag) {
+                            const prefixWarn = isCollision ? '⚠️' : '';
+                            locTag.innerText = effectiveNoFit ? `${prefixWarn}NF ${foundPos}` : `${prefixWarn}${foundPos}`;
+                        }
                         if (currentManifestDiff && !currentManifestDiff.isDismissed && currentManifestDiff.byPos[foundPos]) {
                             const d = currentManifestDiff.byPos[foundPos];
                             const cDiffTag = matchedPMC.element.querySelector('.pmc-diff-tag');
@@ -6358,21 +7131,31 @@ function refreshLSlotCache() {
                                 if (cDiffTag) cDiffTag.innerText = '改';
                             }
                         }
+                    } else if (isNoFit && locTag) {
+                        locTag.innerText = isCollision ? '⚠️NO FIT' : 'NO FIT';
                     }
                 }
 
                 if (foundPos) {
                     let isMarkedGlobal = false;
-                    const displayCode = (showFullPMC || isCollision) ? fullPMCCode : pmc5Digit;
+                    const displayCode = fullPMCCode ? ((showFullPMC || isCollision) ? fullPMCCode : pmc5Digit) : '';
 
                     ['74Y', '74N', '333', '76F', '77L', '智能'].forEach(ac => {
                         const acid = `${ac}-${foundPos}`;
                         const cached = lSlotCache.get(acid);
                         if (cached) {
                             const { el: slot, trackerSpan, pmcSpan, weightSpan, contourSpan } = cached;
-                            counterData[ac].total++;
-                            if (isCollision) counterData[ac].collisions++;
-                            if (pmcSpan) pmcSpan.innerText = isCollision ? `⚠️${displayCode}` : displayCode;
+                            if (isSpecialText) {
+                                if (pmcSpan) pmcSpan.innerText = specialText || '';
+                                if (trackerSpan) trackerSpan.innerText = '';
+                            } else if (fullPMCCode) {
+                                counterData[ac].total++;
+                                if (isCollision) counterData[ac].collisions++;
+                                if (pmcSpan) pmcSpan.innerText = isCollision ? `⚠️${displayCode}` : displayCode;
+                            }
+                            if (isNoFit) {
+                                slot.classList.add('manifest-no-fit');
+                            }
                             slot.dataset.weight = weight || '';
                             slot.dataset.contour = contour || '';
                             if (weightSpan) {
@@ -6385,14 +7168,14 @@ function refreshLSlotCache() {
                             if (matchedPMC) {
                                 if (trackerSpan) trackerSpan.innerText = matchedPMC.slotId;
                                 slot.classList.add('matched-pmc');
-                                counterData[ac].matched++;
-                            } else {
+                                if (fullPMCCode) counterData[ac].matched++;
+                            } else if (fullPMCCode) {
                                 if (trackerSpan) trackerSpan.innerText = '';
                             }
                             isMarkedGlobal = true;
                         }
                     });
-                    if (isMarkedGlobal) totalMatchedGlobal++;
+                    if (isMarkedGlobal && fullPMCCode) totalMatchedGlobal++;
                 }
             });
 
@@ -6436,9 +7219,14 @@ function refreshLSlotCache() {
                     const collisionNote = counterData[ac].collisions > 0
                         ? ` | <span style="color:#d35400;">⚠️尾碼重複:${counterData[ac].collisions}</span>`
                         : '';
-                    container.innerHTML = `艙單：${total}  | 缺少 PMC：<span class="highlight-num">${missing}</span>${collisionNote}`;
+                    const nfCount = getNoFitCountForAircraft(ac);
+                    const noFitNote = nfCount > 0
+                        ? ` | <span class="nofit-counter-inline" style="color:#d63031; font-weight:900;">NO FIT:${nfCount}</span>`
+                        : '';
+                    container.innerHTML = `艙單：${total}  | 缺少 PMC：<span class="highlight-num">${missing}</span>${collisionNote}${noFitNote}`;
                 }
                 renderSequenceUI(ac);
+                renderNoFitUI(ac);
             });
 
             if (!isSilent) {
@@ -6471,6 +7259,7 @@ function refreshLSlotCache() {
             const loadedSlots = [];
             const unloadedManifestSlots = [];
             const swappedSlots = [];
+            const noFitSlots = [];
             let missingInTrackerCount = 0;
             let totalManifestWeight = 0;
             let totalLoadedWeight = 0;
@@ -6505,6 +7294,9 @@ function refreshLSlotCache() {
                 if (isSwapped) {
                     swappedSlots.push({ pos, uld, trackerId, weight, contour });
                 }
+                if (slot.classList.contains('no-fit') || slot.classList.contains('manifest-no-fit')) {
+                    noFitSlots.push({ pos, uld, trackerId, weight, contour });
+                }
             });
 
             const seqArr = loadedSequence[ac] || [];
@@ -6534,6 +7326,9 @@ function refreshLSlotCache() {
                 `• 已裝載貨板數：${orderedLoaded.length} 板`,
                 `• 艙單未裝載數：${unloadedManifestSlots.length} 板`,
                 `• 抄板未尋獲數：${missingInTrackerCount} 板`,
+                ...((noFitSlots.length + (manifestNoFitEntries || []).filter(e => !e.foundPos).length) > 0
+                    ? [`• NO FIT 數：${noFitSlots.length + (manifestNoFitEntries || []).filter(e => !e.foundPos).length} 板`]
+                    : []),
                 ...(hasAnyWeight ? [`• 重量統計：已裝載 ${Math.round(totalLoadedWeight * 10) / 10} kg / 艙單 ${Math.round(totalManifestWeight * 10) / 10} kg`] : []),
                 `----------------------------------------`,
                 `■ 裝載順序明細（共 ${orderedLoaded.length} 板）`
@@ -6567,6 +7362,20 @@ function refreshLSlotCache() {
                 });
             }
 
+            const unpositionedNoFits = (manifestNoFitEntries || []).filter(e => !e.foundPos);
+            if (noFitSlots.length > 0 || unpositionedNoFits.length > 0) {
+                lines.push(`----------------------------------------`);
+                lines.push(`■ NO FIT 位置明細（共 ${noFitSlots.length + unpositionedNoFits.length} 項）`);
+                noFitSlots.forEach(item => {
+                    const trackerText = item.trackerId ? ` [抄板:${item.trackerId}]` : '';
+                    lines.push(`• 艙位 ${item.pos} — ${item.uld || '無艙單號碼'}${formatMetaBracket(item)}${trackerText}`);
+                });
+                unpositionedNoFits.forEach(item => {
+                    const trackerText = item.matchedPMC ? ` [抄板:${item.matchedPMC.slotId}]` : '';
+                    lines.push(`• NO FIT — ${item.fullPMCCode}${formatMetaBracket(item)}${trackerText}`);
+                });
+            }
+
             if (swappedSlots.length > 0) {
                 lines.push(`----------------------------------------`);
                 lines.push(`■ 人工調位異動紀錄（紅框標記）`);
@@ -6590,7 +7399,9 @@ function refreshLSlotCache() {
                 unloadedCount: unloadedManifestSlots.length,
                 missingInTrackerCount,
                 orderedLoaded,
-                swappedSlots
+                swappedSlots,
+                noFitSlots,
+                unpositionedNoFits
             });
         }
 
@@ -6655,7 +7466,8 @@ function refreshLSlotCache() {
 
                 const clonedMap = locateContainer.cloneNode(true);
                 clonedMap.querySelectorAll('.seq-actions').forEach(el => el.remove());
-                clonedMap.querySelectorAll('.seq-list').forEach(el => {
+                clonedMap.querySelectorAll('.btn-clear-nofit').forEach(el => el.remove());
+                clonedMap.querySelectorAll('.seq-list, .nofit-list').forEach(el => {
                     el.style.maxHeight = 'none';
                     el.style.overflow = 'visible';
                 });
@@ -6663,6 +7475,17 @@ function refreshLSlotCache() {
                     el.classList.remove('sync-latest-cargo-flash');
                 });
                 captureHost.appendChild(clonedMap);
+
+                const allNoFits = [
+                    ...((stats.noFitSlots || []).map(s => `${s.pos}(${s.uld || '無號碼'})`)),
+                    ...((stats.unpositionedNoFits || []).map(s => `NO FIT(${s.fullPMCCode})`))
+                ];
+                if (allNoFits.length > 0) {
+                    const noFitCard = document.createElement('div');
+                    noFitCard.style.cssText = 'margin-top:6px;background:#ffe3e3;border:1.5px dashed #d63031;border-radius:6px;padding:6px 8px;font-size:10px;color:#b71c1c;font-weight:bold;';
+                    noFitCard.textContent = `NO FIT 位置：${allNoFits.join('、')}`;
+                    captureHost.appendChild(noFitCard);
+                }
 
                 if (stats.swappedSlots && stats.swappedSlots.length > 0) {
                     const swapCard = document.createElement('div');
@@ -6706,6 +7529,15 @@ function refreshLSlotCache() {
             const seqLines = stats.orderedLoaded.length > 0
                 ? stats.orderedLoaded.map((item, idx) => `${idx + 1}. 艙位 ${item.pos} — ${item.uld || '無艙單號碼'}${item.trackerId ? ` [抄板:${item.trackerId}]` : ''}`)
                 : ['（尚未標記任何已裝載貨板）'];
+            const fbNoFits = [
+                ...((stats.noFitSlots || []).map(s => `• 艙位 ${s.pos} — ${s.uld || '無艙單號碼'}`)),
+                ...((stats.unpositionedNoFits || []).map(s => `• NO FIT — ${s.fullPMCCode}`))
+            ];
+            if (fbNoFits.length > 0) {
+                seqLines.push('');
+                seqLines.push(`NO FIT 位置 (${fbNoFits.length})：`);
+                seqLines.push(...fbNoFits);
+            }
             const height = 280 + seqLines.length * 34;
             canvas.width = width;
             canvas.height = height;
@@ -6849,7 +7681,7 @@ function refreshLSlotCache() {
             const promptBox = document.getElementById('aiPromptText');
             const defaultTextToCopy = (promptBox && promptBox.value.trim())
                 ? promptBox.value
-                : "預設每次只提供貨板位置、完整的貨板號碼、重量（/C/後的數字）和板型（ZA/ZB'/ZC/Q6/Q7/A2/W2/H2/H3/X8），根據字母順序排序 例如：A1 PMC12345R9 2450 Q6 不用額外提供其他文字";
+                : "預設每次只提供貨板位置、完整的貨板號碼、重量（/C/後的數字）和板型（ZA/ZB'/ZC/Q6/Q7/A2/W2/H2/H3/X8），包括顯示板位NO FIT，根據字母順序排序 例如：A1 PMC12345R9 2450 Q6 不用額外提供其他文字";
 
             navigator.clipboard.writeText(defaultTextToCopy).then(() => {
                 window.open('https://gemini.google.com/app?hl=zh-TW', '_blank');
