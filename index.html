@@ -898,6 +898,24 @@
             font-weight: 900;
             margin: 0 0 8px;
         }
+        .home-brand-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 0 4px;
+            padding: 4px 0 0;
+        }
+        .home-brand-header h1 {
+            margin: 0;
+            line-height: 0;
+        }
+        .home-logo {
+            width: clamp(168px, 48vw, 224px);
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: contain;
+        }
         .home-subtitle {
             text-align: center;
             color: #78909c;
@@ -1435,10 +1453,13 @@
 <body>
 
     <div id="syncHome">
+        <div class="home-brand-header">
+            <h1>
+                <img class="home-logo" src="CargomapIcon.png" width="620" height="620" alt="貨機裝載系統 CARGOMAP LOADING SYSTEM">
+            </h1>
+        </div>
         <div class="home-card">
-            <h1 class="home-title">貨機裝載系統</h1>
-             <br>
-             <h3 style="margin:0 0 12px;color:#8e44ad;text-align:center;">👑 主控者登入</h3>
+            <h3 style="margin:0 0 12px;color:#8e44ad;text-align:center;">👑 主控者登入</h3>
             <button class="home-action home-host" onclick="enterHostMode()">登入抄板</button>
         </div>
         <div class="home-card">
