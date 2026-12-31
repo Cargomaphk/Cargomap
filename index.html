@@ -294,12 +294,13 @@
 
         /* === 小地圖 Modal 專屬樣式 === */
         .minimap-modal-box {
-            max-width: 440px !important;
-            width: 94% !important;
-            padding: 12px 10px !important;
+            max-width: 460px !important;
+            width: 96% !important;
+            padding: 12px 8px !important;
             gap: 8px !important;
             max-height: 92vh;
             overflow-y: auto;
+            box-sizing: border-box;
         }
         .minimap-header {
             text-align: center;
@@ -326,14 +327,16 @@
         }
         .minimap-board {
             display: grid;
-            grid-template-columns: 1fr 74px 1fr;
+            grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
             grid-template-rows: auto auto auto;
-            gap: 8px 4px;
+            gap: 8px 3px;
             align-items: center;
             background: #f8f9fa;
             border: 1px solid #e0e6ed;
             border-radius: 10px;
-            padding: 8px 6px;
+            padding: 8px 4px;
+            width: 100%;
+            box-sizing: border-box;
         }
         .minimap-plane-center {
             grid-column: 2;
@@ -345,19 +348,21 @@
             pointer-events: none;
         }
         .minimap-plane-center svg {
-            width: 72px;
-            height: 290px;
+            width: 54px;
+            height: 260px;
             overflow: visible;
         }
         .minimap-zone {
             background: #ffffff;
             border-radius: 8px;
-            padding: 5px 4px;
+            padding: 5px 3px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.06);
             border-top: 3px solid #ccc;
             display: flex;
             flex-direction: column;
             gap: 4px;
+            min-width: 0;
+            box-sizing: border-box;
         }
         .minimap-zone.zone-rw { border-top-color: #ff9f43; }
         .minimap-zone.zone-wing { border-top-color: #54a0ff; }
@@ -369,6 +374,7 @@
             text-align: center;
             border-bottom: 1px solid #f1f2f6;
             padding-bottom: 2px;
+            white-space: nowrap;
         }
         .minimap-cols {
             display: flex;
@@ -995,10 +1001,30 @@
             font-size: 13px;
         }
         .minimap-cols {
-            flex-wrap: wrap;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            gap: 2px;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
-        .minimap-chip {
-            min-width: 38px;
+        .minimap-cols .minimap-chip {
+            flex: 1 0 0;
+            min-width: 32px;
+            box-sizing: border-box;
+            padding: 4px 1px;
+        }
+        .minimap-cols .minimap-chip-name {
+            font-size: 10px;
+            white-space: nowrap;
+        }
+        .minimap-cols .minimap-chip-stat {
+            font-size: clamp(7.5px, 2.1vw, 9px);
+            letter-spacing: -0.3px;
+            white-space: nowrap;
         }
 
         /* 自定義行列 Modal */
@@ -1534,7 +1560,7 @@
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-74Y"></div>
-                <div class="missing-counter-bar" id="counter-74Y">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-74Y">艙單：0 片 | 缺少件數：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
                         <span class="seq-title">裝載順序</span>
@@ -1563,7 +1589,7 @@
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-74N"></div>
-                <div class="missing-counter-bar" id="counter-74N">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-74N">艙單：0 片 | 缺少件數：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
                         <span class="seq-title">裝載順序</span>
@@ -1592,7 +1618,7 @@
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-333"></div>
-                <div class="missing-counter-bar" id="counter-333">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-333">艙單：0 片 | 缺少件數：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
                         <span class="seq-title">已裝載順序</span>
@@ -1621,7 +1647,7 @@
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-76F"></div>
-                <div class="missing-counter-bar" id="counter-76F">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-76F">艙單：0 片 | 缺少件數：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
                         <span class="seq-title">裝載順序</span>
@@ -1650,7 +1676,7 @@
             <div class="deck-section lower">
                 <div class="deck-title">LOWER</div>
                 <div class="locate-grid" id="lower-77L"></div>
-                <div class="missing-counter-bar" id="counter-77L">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-77L">艙單：0 片 | 缺少件數：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
                         <span class="seq-title">裝載順序</span>
@@ -1679,7 +1705,7 @@
             <div class="deck-section lower">
                 <div class="deck-title">AUTO LOWER</div>
                 <div class="locate-grid" id="lower-智能"></div>
-                <div class="missing-counter-bar" id="counter-智能">艙單：0 片 | 缺少 PMC：<span class="highlight-num">0</span> 片</div>
+                <div class="missing-counter-bar" id="counter-智能">艙單：0 片 | 缺少件數：<span class="highlight-num">0</span> 片</div>
                 <div class="loading-sequence-section">
                     <div class="seq-header">
                         <span class="seq-title">裝載順序</span>
@@ -5500,18 +5526,28 @@ function refreshLSlotCache() {
             return upper;
         }
 
+        /* 移除 51/52/53/54 特別板位內容中以 TRO 開頭的字頭（不分大小寫，不影響字詞中間的 TRO） */
+        function stripTroPrefixFromSpecialText(text) {
+            if (!text || typeof text !== 'string') return text;
+            return text
+                .replace(/(^|[^A-Za-z0-9])TRO/gi, '$1')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+        }
+
         /* 解析單行艙單：支援「位置、完整貨板號碼、重量(/C/後數字)、板型(Q6/Q7/A2/H2/ZC/X8)」及舊版雙欄格式 */
         function parseManifestLine(rawLine, preferredPositionsSet = null) {
             if (!rawLine || typeof rawLine !== 'string') return null;
-            // 51, 52, 53, 54 為特別板位，直接保留艙單提供的原始文字內容
+            // 51, 52, 53, 54 為特別板位，直接保留艙單提供的原始文字內容；若出現 TRO 字頭則自動移除
             const specialMatch = rawLine.trim().match(/^(51|52|53|54)(?:[\s,，;；:：\/]+(.+))?$/);
             if (specialMatch) {
                 const spPos = specialMatch[1];
                 const spRest = (specialMatch[2] || '').trim();
                 const isNf = /(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/i.test(spRest);
-                const displayText = isNf
+                const rawDisplayText = isNf
                     ? spRest.replace(/(?:^|[\s,，;；\/])NO[\s-]?FIT(?=$|[\s,，;；\/])/ig, ' ').replace(/\s{2,}/g, ' ').trim()
                     : spRest;
+                const displayText = stripTroPrefixFromSpecialText(rawDisplayText);
                 return {
                     pos: spPos,
                     rawPos: spPos,
@@ -6521,7 +6557,12 @@ function refreshLSlotCache() {
                 const parsedLine = parseManifestLine(line);
                 if (parsedLine && parsedLine.rawPos && parsedLine.pos && parsedLine.rawPos !== parsedLine.pos) {
                     const escaped = parsedLine.rawPos.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                    return line.replace(new RegExp(`(^|[^A-Za-z0-9])${escaped}(?=$|[^A-Za-z0-9])`, 'i'), `$1${parsedLine.pos}`);
+                    line = line.replace(new RegExp(`(^|[^A-Za-z0-9])${escaped}(?=$|[^A-Za-z0-9])`, 'i'), `$1${parsedLine.pos}`);
+                }
+                const specialMatch = line.match(/^(\s*(?:51|52|53|54)[\s,，;；:：\/]+)([^\r\n]+)(\r?)$/);
+                if (specialMatch && /(^|[^A-Za-z0-9])TRO/i.test(specialMatch[2])) {
+                    const cleanedRest = stripTroPrefixFromSpecialText(specialMatch[2]);
+                    return (cleanedRest ? `${specialMatch[1]}${cleanedRest}` : specialMatch[1]) + specialMatch[3];
                 }
                 return line;
             }).join('\n');
